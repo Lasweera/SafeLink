@@ -47,6 +47,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Keep in step with the version used for development.
+          flutter-version: 3.44.7
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
