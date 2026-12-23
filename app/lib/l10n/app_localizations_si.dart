@@ -1,0 +1,646 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Sinhala Sinhalese (`si`).
+class AppLocalizationsSi extends AppLocalizations {
+  AppLocalizationsSi([String locale = 'si']) : super(locale);
+
+  @override
+  String get appName => 'SafeLink';
+
+  @override
+  String get tagline =>
+      'කාව විශ්වාස කළ යුතුද, කවදා නැවතිය යුතුද, කුමක් කළ යුතුද දැනගන්න.';
+
+  @override
+  String get welcomeBody =>
+      'මුදල් යැවීමට, කේතයක් බෙදා ගැනීමට හෝ කෙනෙකුට ප්‍රවේශය දීමට පෙර නැවතී පරීක්ෂා කිරීමට SafeLink උදව් කරයි. එයට වංචා අවහිර කිරීමට හෝ කිසිවක් ආරක්ෂිත බව සහතික කිරීමට නොහැක.';
+
+  @override
+  String get getStarted => 'ආරම්භ කරන්න';
+
+  @override
+  String get chooseLanguage => 'ඔබේ භාෂාව තෝරන්න';
+
+  @override
+  String get continueLabel => 'ඉදිරියට';
+
+  @override
+  String get tabHome => 'මුල් පිටුව';
+
+  @override
+  String get tabCheck => 'පරීක්ෂා';
+
+  @override
+  String get tabCircle => 'කවය';
+
+  @override
+  String get tabLearn => 'ඉගෙනීම';
+
+  @override
+  String get tabProfile => 'පැතිකඩ';
+
+  @override
+  String get prompt => 'ඔබ කරන්නට යන්නේ කුමක්ද?';
+
+  @override
+  String get capabilityTitle => 'මෙම උපාංගයේ SafeLink කළ හැකි දේ';
+
+  @override
+  String get capabilityActive =>
+      'ඇත: මඟ පෙන්වන ආරක්ෂක පරීක්ෂා, පණිවිඩ, ලින්ක් සහ තිරරූ පරීක්ෂා, විශ්වාසවන්ත කවය, පාඩම් සහ නොබැඳි ප්‍රතිසාධන පියවර.';
+
+  @override
+  String get capabilityInactive =>
+      'නැත: push දැනුම්දීම්, ඇමතුම් හෝ SMS ආරක්ෂාව. SafeLink ඔබේ ඇමතුම්, පණිවිඩ හෝ වෙනත් යෙදුම් නිරීක්ෂණය නොකරයි.';
+
+  @override
+  String get somethingHappened => 'දැනටමත් යමක් සිදු වී තිබේද?';
+
+  @override
+  String get getRecoverySteps => 'ප්‍රතිසාධන පියවර බලන්න';
+
+  @override
+  String get drafts => 'තවම විශ්ලේෂණය කර නැත';
+
+  @override
+  String get draftBody =>
+      'මෙම පරීක්ෂාව ඔබේ දුරකථනයේ සුරැකී ඇති අතර විශ්ලේෂණය කර නැත. එතෙක් කිසිදු කේතයක් බෙදා නොගන්න, මුදල් නොයවන්න, තිරය බෙදා නොගන්න, ඉල්ලූ කිසිවක් ස්ථාපනය නොකරන්න.';
+
+  @override
+  String get analyseNow => 'යවා විශ්ලේෂණය කරන්න';
+
+  @override
+  String get deleteLabel => 'මකන්න';
+
+  @override
+  String questionProgress(int current, int total) {
+    return 'ප්‍රශ්නය $current / $total';
+  }
+
+  @override
+  String get back => 'ආපසු';
+
+  @override
+  String get resultWhy => 'ඇයි';
+
+  @override
+  String get resultNow => 'දැන් කළ යුතු දේ';
+
+  @override
+  String get resultDoNot => 'නොකළ යුතු දේ';
+
+  @override
+  String get resultVerify => 'පරීක්ෂා කරන ආකාරය';
+
+  @override
+  String get resultLimits => 'මෙම ප්‍රතිඵලයෙන් කිව නොහැකි දේ';
+
+  @override
+  String get done => 'අවසන්';
+
+  @override
+  String get signIn => 'පිවිසෙන්න';
+
+  @override
+  String get createAccount => 'ගිණුමක් සාදන්න';
+
+  @override
+  String get signOut => 'පිටවෙන්න';
+
+  @override
+  String get signInToAnalyse =>
+      'ඔබේ පිළිතුරු විශ්ලේෂණයට පිවිසෙන්න. ඔබේ පරීක්ෂාව සුරැකී ඇත.';
+
+  @override
+  String get email => 'ඊමේල් ලිපිනය';
+
+  @override
+  String get password => 'මුරපදය (අවම වශයෙන් අක්ෂර 10)';
+
+  @override
+  String get verificationCode => 'ඔබේ ඊමේල් වෙත ආ ඉලක්කම් 6 කේතය';
+
+  @override
+  String get verify => 'තහවුරු කරන්න';
+
+  @override
+  String get privacyNotice =>
+      'SafeLink ඔබේ ඊමේල් ලිපිනය සහ ඔබ යවන පරීක්ෂා පිළිතුරු දින 90ක් දක්වා ගබඩා කරයි. පණිවිඩ සහ ලින්ක් සඳහා ප්‍රතිඵලය සහ අනතුරු ලකුණු පමණක් තබා ගනී, පෙළ නොවේ. පැතිකඩ යටතේ ඔබේ දත්ත හෝ ගිණුම මැකිය හැක.';
+
+  @override
+  String get errorFields => 'විස්තර පරීක්ෂා කර නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get errorOffline =>
+      'SafeLink වෙත සම්බන්ධ විය නොහැක. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get errorOutdated =>
+      'මෙම ප්‍රශ්න වෙනස් වී ඇත. යෙදුම යාවත්කාලීන කරන්න.';
+
+  @override
+  String get whatHappened => 'සිදු වූයේ කුමක්ද?';
+
+  @override
+  String get recoveryNote =>
+      'SafeLink හට ගෙවීමක් ආපසු හැරවීමට හෝ ප්‍රතිසාධනය සහතික කිරීමට නොහැක. ඔබේ ප්‍රගතිය මෙම දුරකථනයේ පමණක් රැඳේ.';
+
+  @override
+  String get language => 'භාෂාව';
+
+  @override
+  String get devices => 'පිවිසී ඇති උපාංග';
+
+  @override
+  String get thisDevice => 'මෙම උපාංගය';
+
+  @override
+  String get remove => 'ඉවත් කරන්න';
+
+  @override
+  String get confirmRemove => 'මෙම උපාංගය පිටවිය යුතුද?';
+
+  @override
+  String get cancel => 'අවලංගු කරන්න';
+
+  @override
+  String get checkSuspicious => 'පණිවිඩයක් හෝ ලින්ක් එකක් පරීක්ෂා කරන්න';
+
+  @override
+  String get pasteHere => 'පණිවිඩය හෝ ලින්ක් එක මෙහි අලවන්න';
+
+  @override
+  String get pasteButton => 'අලවන්න';
+
+  @override
+  String get previewTitle => 'යවන්නේ මෙයයි';
+
+  @override
+  String get previewNote =>
+      'දිගු අංක මුලින්ම සඟවනු ලැබේ. SafeLink වචන සහ ලින්ක් වල ස්වභාවය පරීක්ෂා කරයි. එය ලින්ක් විවෘත නොකරයි, පෙළ තබා නොගනී.';
+
+  @override
+  String get previewButton => 'පෙරදසුන';
+
+  @override
+  String get analyseButton => 'විශ්ලේෂණය කරන්න';
+
+  @override
+  String get editButton => 'සංස්කරණය';
+
+  @override
+  String get checking =>
+      'වචන සහ ලින්ක් ස්වභාවය පරීක්ෂා කරයි. ලින්ක් විවෘත නොකෙරේ.';
+
+  @override
+  String get signInForAnalysis => 'මෙය විශ්ලේෂණයට පිවිසෙන්න. කිසිවක් යවා නැත.';
+
+  @override
+  String get confirmedTitle => 'තර්ජන ලැයිස්තුවකින් තහවුරු වූ';
+
+  @override
+  String get suspiciousTitle => 'අනතුරු ලකුණු';
+
+  @override
+  String get unknownTitle => 'නොදන්නා දේ';
+
+  @override
+  String listedBy(String source, String date) {
+    return '$source, පරීක්ෂා කළේ $date';
+  }
+
+  @override
+  String get startCheck => 'මේ ගැන ප්‍රශ්න වලට පිළිතුරු දෙන්න';
+
+  @override
+  String get wasThisHelpful => 'මෙම ප්‍රතිඵලය නිවැරදිද?';
+
+  @override
+  String get feedbackYes => 'නිවැරදියි වගේ';
+
+  @override
+  String get feedbackNo => 'වැරදියි වගේ';
+
+  @override
+  String get thanks => 'ස්තුතියි.';
+
+  @override
+  String get circleIntro =>
+      'ඔබේ කවයේ අයට ඔබේ පරීක්ෂා නොපෙනේ. ඔවුන්ට පෙනෙන්නේ ඔබ පෙරදසුනෙන් පසු බෙදා ගැනීමට තෝරන දේ පමණි. ඕනෑම වේලාවක බෙදා ගැනීම නැවැත්විය හැක.';
+
+  @override
+  String get signInForCircle => 'විශ්වාසවන්ත කවය භාවිතයට පිවිසෙන්න.';
+
+  @override
+  String get sharedWithMe => 'මා සමඟ බෙදාගත්';
+
+  @override
+  String get sharedByMe => 'මා බෙදාගත්';
+
+  @override
+  String get myCircles => 'මගේ කව';
+
+  @override
+  String get createCircle => 'කවයක් සාදන්න';
+
+  @override
+  String get joinCircle => 'කේතයකින් එක්වන්න';
+
+  @override
+  String get circleName => 'කවයේ නම';
+
+  @override
+  String get yourName => 'සාමාජිකයින්ට පෙනෙන ඔබේ නම';
+
+  @override
+  String get invite => 'කෙනෙකුට ආරාධනා කරන්න';
+
+  @override
+  String get inviteExplain =>
+      'ඔබ ආරාධනා කිරීමට අදහස් කරන පුද්ගලයාට පමණක් මෙම කේතය දෙන්න. එය එක් වරක් ක්‍රියා කරයි, දින 7කින් කල් ඉකුත් වේ.';
+
+  @override
+  String get copy => 'පිටපත් කරන්න';
+
+  @override
+  String get close => 'වසන්න';
+
+  @override
+  String get invitationCode => 'ආරාධනා කේතය';
+
+  @override
+  String get checkCode => 'කේතය පරීක්ෂා කරන්න';
+
+  @override
+  String invitedBy(String name, String email, String circle) {
+    return '$name ($email) ඔබට “$circle” වෙත ආරාධනා කර ඇත.';
+  }
+
+  @override
+  String get joinExplain =>
+      'ඔබ මේ පුද්ගලයා දන්නේ නම් පමණක් එක්වන්න. සාමාජිකයින්ට ඔබේ නම සහ කොටසක් සැඟවූ ඊමේල් ලිපිනය පෙනේ. එක්වීමෙන් කිසිවෙකුට ඔබේ පරීක්ෂා නොපෙනේ.';
+
+  @override
+  String get accept => 'එක්වන්න';
+
+  @override
+  String get decline => 'ප්‍රතික්ෂේප කරන්න';
+
+  @override
+  String get codeInvalid => 'මෙම කේතය වලංගු නොවේ. අලුත් එකක් ඉල්ලන්න.';
+
+  @override
+  String get organizer => 'සංවිධායක';
+
+  @override
+  String get you => 'ඔබ';
+
+  @override
+  String removeMember(String name) {
+    return '$name ඉවත් කරන්නද? මෙම කවයේ බෙදාගත් දේවලට ඔවුන්ගේ ප්‍රවේශය නැති වේ.';
+  }
+
+  @override
+  String get leaveCircle => 'කවයෙන් ඉවත් වන්න';
+
+  @override
+  String get deleteCircle => 'කවය මකන්න';
+
+  @override
+  String get confirmCircle => 'මෙම කවයේ බෙදා ගැනීම අවසන් වේ. ඉදිරියට යන්නද?';
+
+  @override
+  String get askSomeone => 'මා විශ්වාස කරන කෙනෙකුගෙන් අසන්න';
+
+  @override
+  String get needMember =>
+      'බෙදා ගැනීමට පළමුව කවය ටැබ් එකේ කවයක් සාදා කෙනෙකුට ආරාධනා කරන්න.';
+
+  @override
+  String get shareWith => 'එය දැකිය යුත්තේ කවුද?';
+
+  @override
+  String get shareWhat => 'ඔවුන් දැකිය යුත්තේ කුමක්ද?';
+
+  @override
+  String get scopeSummary => 'සාරාංශය පමණයි';
+
+  @override
+  String get scopeAnswers => 'සාරාංශය සහ මා තෝරන පිළිතුරු';
+
+  @override
+  String get scopeFull => 'සම්පූර්ණ පරීක්ෂාව: සියලු පිළිතුරු සහ හේතු';
+
+  @override
+  String get howLong => 'කොපමණ කාලයකට?';
+
+  @override
+  String days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'දින $count',
+      one: 'දින 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get theyWillSee => 'ඔවුන් දකින්නේ හරියටම මෙයයි:';
+
+  @override
+  String get revokeExplain =>
+      'ඕනෑම වේලාවක බෙදා ගැනීම නැවැත්විය හැක. ඉන්පසු ඔවුන්ට එය විවෘත කළ නොහැක, නමුත් දුටු දේ මතක තබාගෙන හෝ පිටපත් කරගෙන තිබිය හැක.';
+
+  @override
+  String get send => 'බෙදාගන්න';
+
+  @override
+  String get advice => 'උපදෙස්';
+
+  @override
+  String get verdictStop => 'ඉදිරියට නොයන්න';
+
+  @override
+  String get verdictVerify => 'පළමුව තහවුරු කරන්න';
+
+  @override
+  String get verdictComment => 'අදහසක් පමණයි';
+
+  @override
+  String get message =>
+      'පණිවිඩය (අත්‍යවශ්‍ය නොවේ). කේත හෝ මුරපද කිසිවිටෙක ඇතුළත් නොකරන්න.';
+
+  @override
+  String get reply => 'උපදෙස් යවන්න';
+
+  @override
+  String get stopSharing => 'බෙදා ගැනීම නවත්වන්න';
+
+  @override
+  String get statusActive => 'බෙදාගෙන ඇත';
+
+  @override
+  String get statusRevoked => 'බෙදා ගැනීම නවත්වා ඇත';
+
+  @override
+  String get statusExpired => 'කල් ඉකුත් වී ඇත';
+
+  @override
+  String get unavailable => 'මෙය තවදුරටත් නොලැබේ.';
+
+  @override
+  String get nothingHere => 'තවම කිසිවක් නැත.';
+
+  @override
+  String get refresh => 'නැවුම් කරන්න';
+
+  @override
+  String get goToCircle => 'කවය වෙත යන්න';
+
+  @override
+  String get forgotPassword => 'මුරපදය අමතකද?';
+
+  @override
+  String get resetPassword => 'මුරපදය නැවත සකසන්න';
+
+  @override
+  String get sendCode => 'කේතය යවන්න';
+
+  @override
+  String get newPassword => 'නව මුරපදය (අවම වශයෙන් අක්ෂර 10)';
+
+  @override
+  String get passwordChanged => 'මුරපදය වෙනස් විය. නව මුරපදයෙන් පිවිසෙන්න.';
+
+  @override
+  String get securityCentre => 'ආරක්ෂාව';
+
+  @override
+  String get appLock => 'යෙදුම් අගුල';
+
+  @override
+  String get appLockExplain =>
+      'SafeLink විවෘත කිරීමට ඇඟිලි සලකුණ, මුහුණ හෝ තිර අගුල ඉල්ලන්න. මෙය මෙම දුරකථනය පමණක් ආරක්ෂා කරන අතර මුරපදය වෙනුවට නොවේ.';
+
+  @override
+  String get appLockUnavailable => 'පළමුව මෙම උපාංගයේ තිර අගුලක් සකසන්න.';
+
+  @override
+  String get unlock => 'අගුළු හරින්න';
+
+  @override
+  String get locked => 'SafeLink අගුළු දමා ඇත';
+
+  @override
+  String get signOutOthers => 'අනෙක් සියලු උපාංග පිටකරන්න';
+
+  @override
+  String get recentActivity => 'මෑත ආරක්ෂක ක්‍රියාකාරකම්';
+
+  @override
+  String get eventSignedIn => 'පිවිසුණා';
+
+  @override
+  String get eventReuse =>
+      'භාවිත කළ පිවිසුම් ටෝකනයක් නැවත ඉදිරිපත් විය. එම උපාංගය පිටකරන ලදී.';
+
+  @override
+  String get eventReset => 'මුරපදය නැවත සකසන ලදී';
+
+  @override
+  String get eventSignedOutOthers => 'අනෙක් උපාංග පිටකරන ලදී';
+
+  @override
+  String get privacyCentre => 'පෞද්ගලිකත්වය සහ දත්ත';
+
+  @override
+  String get retentionExplain =>
+      'පරීක්ෂා දින 90කට පසු මකනු ලැබේ. බෙදාගත් සමාලෝචන දින 7ක් ඇතුළත කල් ඉකුත් වූ විට මකනු ලැබේ. උපස්ථ ඉවත් වීමට වැඩි කාලයක් ගත විය හැක.';
+
+  @override
+  String get keepHistory => 'මගේ ඉතිහාසය තබාගන්න';
+
+  @override
+  String get keepHistoryOff => 'අක්‍රිය විට, පරීක්ෂා දිනකට පසු මකනු ලැබේ.';
+
+  @override
+  String get recentChecks => 'මෑත පරීක්ෂා';
+
+  @override
+  String get deleteCheck => 'මෙම පරීක්ෂාව මකන්නද? එයින් බෙදාගත් දේද ඉවත් වේ.';
+
+  @override
+  String get exportData => 'මගේ දත්ත පිටපත් කරන්න';
+
+  @override
+  String get exportDone =>
+      'ඔබේ දත්ත පිටපත් විය. එය පෞද්ගලිකයි: ඔබ විශ්වාස කරන තැනක පමණක් අලවන්න.';
+
+  @override
+  String get deleteAccount => 'මගේ ගිණුම මකන්න';
+
+  @override
+  String get deleteAccountExplain =>
+      'මෙය ඔබේ ගිණුම, පරීක්ෂා සහ බෙදාගැනීම් වහාම මකයි. ඔබ සංවිධානය කරන කව මැකේ. ආපසු හැරවිය නොහැක.';
+
+  @override
+  String get currentPassword => 'ඔබේ මුරපදය';
+
+  @override
+  String get notifications => 'දැනුම්දීම්';
+
+  @override
+  String get reviewWaiting => 'කෙනෙක් ඔබේ උපදෙස් ඉල්ලයි';
+
+  @override
+  String get reviewAnswered => 'ඔබට උපදෙස් ලැබී ඇත';
+
+  @override
+  String newNotifications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'නව දැනුම්දීම් $count',
+      one: 'නව දැනුම්දීම් 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tipTitle => 'ආරක්ෂක උපදෙසක්';
+
+  @override
+  String get tip =>
+      'සැබෑ බැංකුවක් ඔබේ OTP කිසිවෙකුට කියන්නැයි කිසිවිටෙක නොඉල්ලයි.';
+
+  @override
+  String get reportThreat => 'හානිකර ලින්ක් එකක් වාර්තා කරන්න';
+
+  @override
+  String get reportExplain =>
+      'පරිපාලකයෙකු වාර්තා සමාලෝචනය කරයි. වෙබ් අඩවි නම පමණක් ගබඩා වේ. පෞද්ගලික විස්තර ඇතුළත් නොකරන්න.';
+
+  @override
+  String get linkField => 'ලින්ක් එක';
+
+  @override
+  String get categoryLabel => 'කුමන වර්ගයේ වංචාවක්ද?';
+
+  @override
+  String get catBank => 'ව්‍යාජ බැංකුව';
+
+  @override
+  String get catDelivery => 'පාර්සල් හෝ බෙදාහැරීම';
+
+  @override
+  String get catJob => 'රැකියා අවස්ථාව';
+
+  @override
+  String get catInvestment => 'ආයෝජන හෝ ණය';
+
+  @override
+  String get catShopping => 'මාර්ගගත සාප්පු සවාරි';
+
+  @override
+  String get catOther => 'වෙනත්';
+
+  @override
+  String get noteField => 'සටහන (අත්‍යවශ්‍ය නොවේ)';
+
+  @override
+  String get reportConsent => 'සමාලෝචනය සඳහා මෙය SafeLink වෙත යවන්න';
+
+  @override
+  String get submit => 'යොමු කරන්න';
+
+  @override
+  String get myReports => 'මගේ වාර්තා';
+
+  @override
+  String get statusPending => 'සමාලෝචනය බලාපොරොත්තුවෙන්';
+
+  @override
+  String get statusApproved => 'පිළිගන්නා ලදී';
+
+  @override
+  String get statusRejected => 'පිළිගනු නොලැබීය';
+
+  @override
+  String get chooseScreenshot => 'තිරරුවක් තෝරන්න';
+
+  @override
+  String get readText => 'මෙම දුරකථනයේම පෙළ කියවන්න';
+
+  @override
+  String get screenshotExplain =>
+      'රූපය මෙම දුරකථනයේම රැඳේ; උඩුගත නොකෙරේ. ඉංග්‍රීසි අකුරු පමණක් කියවිය හැක; රූපවල සිංහල සහ දෙමළ අකුරු කියවිය නොහැක.';
+
+  @override
+  String get noTextFound => 'මෙම රූපයේ කියවිය හැකි පෙළක් හමු නොවීය.';
+
+  @override
+  String get howTitle => 'SafeLink ක්‍රියා කරන ආකාරය';
+
+  @override
+  String get howChecks => 'ක්‍රියා කිරීමට පෙර ප්‍රශ්න කිහිපයකට පිළිතුරු දෙන්න.';
+
+  @override
+  String get howAnalysis => 'ඔබ තෝරන පණිවිඩයක් හෝ ලින්ක් එකක් පරීක්ෂා කරන්න.';
+
+  @override
+  String get howHelp => 'ඔබ තීරණය කළ විට පමණක් විශ්වාසවන්ත කෙනෙකුගෙන් අසන්න.';
+
+  @override
+  String get howRecovery => 'යමක් සිදු වූයේ නම් ප්‍රතිසාධන පියවර ලබාගන්න.';
+
+  @override
+  String get lessonDone => 'සම්පූර්ණයි';
+
+  @override
+  String get quizTitle => 'ඔබේ අවබෝධය පරීක්ෂා කරන්න';
+
+  @override
+  String get quizRight => 'නිවැරදියි.';
+
+  @override
+  String get quizWrong => 'නිවැරදි නැත. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get verifyIdentity => 'ඉල්ලන්නේ කවුදැයි තහවුරු කරන්න';
+
+  @override
+  String get verifyExplain =>
+      'ඇමතුම්කරුවෙකුගේ නම, අංකය, ඡායාරූපය හෝ හඬ ව්‍යාජ විය හැක. සංවාදය අවසන් කර, ඔබ සතුව කලින් තිබූ අංකයකින් හෝ වෙබ් අඩවියකින් ඔබම සම්බන්ධ වන්න.';
+
+  @override
+  String get officialSites => 'නිල වෙබ් අඩවි';
+
+  @override
+  String get notVerifiedYet =>
+      'මූලාශ්‍රය: SafeLink පිරිවිතර, 2026 දෙසැම්බර් 23. තවම ස්වාධීනව තහවුරු කර නැත.';
+
+  @override
+  String get familyPhrase => 'පවුලේ රහස් වැකිය';
+
+  @override
+  String get familyPhraseExplain =>
+      'පවුලේ අය සමඟ මුහුණට මුහුණ වැකියක් තීරණය කරන්න. හදිසි ඇමතුමකදී එය අසන්න. එය මෙම දුරකථනයේ පමණක් ගබඩා වේ. මුරපදයක් හෝ PIN අංකයක් කිසිවිටෙක භාවිත නොකරන්න.';
+
+  @override
+  String get save => 'සුරකින්න';
+
+  @override
+  String get show => 'පෙන්වන්න';
+
+  @override
+  String get saved => 'සුරැකිණි.';
+
+  @override
+  String get noNotifications =>
+      'ඔබේ උදව්කරුට මෙය SafeLink තුළ පෙනේ, නමුත් ඔවුන්ගේ දුරකථනය ඇඟවීමක් නොදෙයි. යෙදුම විවෘත කරන්න යැයි ඔවුන්ට කියන්න.';
+}

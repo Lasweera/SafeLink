@@ -1,0 +1,373 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import 'content_safety.dart';
+
+/// Set with --dart-define=API_URL=https://... for anything but local development.
+const _configuredUrl = String.fromEnvironment('API_URL');
+
+String get apiUrl {
+  if (_configuredUrl.isNotEmpty) return _configuredUrl;
+  if (kReleaseMode) throw StateError('API_URL must be set for release builds');
+  // The Android emulator reaches the development machine on 10.0.2.2.
+  final host = defaultTargetPlatform == TargetPlatform.android
+      ? '10.0.2.2'
+      : 'localhost';
+  return 'http://$host:3000/api/v1';
+}
+
+abstract interface class TokenStore {
+  Future<String?> read(String key);
+  Future<void> write(String key, String? value);
+}
+
+/// Keychain on iOS, Keystore-backed storage on Android.
+class SecureTokenStore implements TokenStore {
+  const SecureTokenStore();
+  static const _storage = FlutterSecureStorage();
+
+  @override
+  Future<String?> read(String key) => _storage.read(key: key);
+
+  @override
+  Future<void> write(String key, String? value) => value == null
+      ? _storage.delete(key: key)
+      : _storage.write(key: key, value: value);
+}
+
+class SignedOutException implements Exception {}
+
+class OfflineException implements Exception {}
+
+class OutdatedException implements Exception {}
+
+class Api {
+  Api(this._tokens, {Dio? dio}) : _dio = dio ?? Dio() {
+    _dio.options
+      ..baseUrl = apiUrl
+      ..connectTimeout = const Duration(seconds: 8)
+      ..receiveTimeout = const Duration(seconds: 15);
+  }
+
+  final Dio _dio;
+  final TokenStore _tokens;
+  Future<bool>? _refreshing;
+
+  Future<bool> get signedIn async => await _tokens.read('refresh') != null;
+
+  Future<void> register(String email, String password, String language) =>
+      _send(
+        'POST',
+        '/auth/register',
+        data: {'email': email, 'password': password, 'language': language},
+        auth: false,
+      );
+
+  Future<void> verify(String email, String password, String code) => _send(
+    'POST',
+    '/auth/verify',
+    data: {'email': email, 'password': password, 'code': code},
+    auth: false,
+  );
+
+  Future<void> login(String email, String password) async {
+    final body = await _send(
+      'POST',
+      '/auth/login',
+      data: {
+        'email': email,
+        'password': password,
+        'deviceName': switch (defaultTargetPlatform) {
+          TargetPlatform.android => 'Android',
+          TargetPlatform.iOS => 'iPhone or iPad',
+          TargetPlatform.windows => 'Windows',
+          final other => other.name,
+        },
+      },
+      auth: false,
+    );
+    await _keep(body as Map<String, dynamic>);
+  }
+
+  Future<void> logout() async {
+    try {
+      await _send('POST', '/auth/logout');
+    } on Exception {
+      // The local sign-out below must happen even when the server is unreachable.
+    }
+    await _clear();
+  }
+
+  /// Creates, answers and evaluates one assessment.
+  Future<Map<String, dynamic>> analyse({
+    required String action,
+    required String protocolVersion,
+    required Map<String, String> answers,
+    required String language,
+  }) async {
+    final created =
+        await _send('POST', '/assessments', data: {'action': action})
+            as Map<String, dynamic>;
+    final id = created['id'] as String;
+    if (created['protocolVersion'] != protocolVersion) {
+      throw OutdatedException();
+    }
+    await _send(
+      'POST',
+      '/assessments/$id/answers',
+      data: {
+        'answers': [
+          for (final e in answers.entries)
+            {'questionId': e.key, 'optionId': e.value},
+        ],
+      },
+    );
+    final done =
+        await _send('POST', '/assessments/$id/evaluate?lang=$language')
+            as Map<String, dynamic>;
+    return {...done['result'] as Map<String, dynamic>, 'assessmentId': id};
+  }
+
+  Future<String> assessmentAction(String id) async =>
+      (await _send('GET', '/assessments/$id') as Map)['action'] as String;
+
+  Future<List<Map<String, dynamic>>> circles() => _list('/circles');
+
+  Future<void> createCircle(String name, String displayName) => _send(
+    'POST',
+    '/circles',
+    data: {'name': name, 'displayName': displayName},
+  );
+
+  Future<String> invite(String circleId) async =>
+      (await _send('POST', '/circles/$circleId/invitations') as Map)['code']
+          as String;
+
+  Future<Map<String, dynamic>> invitation(String code) async =>
+      await _send('GET', '/invitations/${Uri.encodeComponent(code)}')
+          as Map<String, dynamic>;
+
+  Future<void> accept(String code, String displayName) => _send(
+    'POST',
+    '/invitations/${Uri.encodeComponent(code)}/accept',
+    data: {'displayName': displayName},
+  );
+
+  Future<void> decline(String code) =>
+      _send('POST', '/invitations/${Uri.encodeComponent(code)}/decline');
+
+  Future<void> removeMember(String circleId, String userId) =>
+      _send('DELETE', '/circles/$circleId/members/$userId');
+
+  Future<void> deleteCircle(String circleId) =>
+      _send('DELETE', '/circles/$circleId');
+
+  Future<Map<String, dynamic>> previewShare(
+    String assessmentId,
+    Map<String, Object> share,
+    String language,
+  ) async =>
+      await _send(
+            'POST',
+            '/assessments/$assessmentId/share-preview?lang=$language',
+            data: share,
+          )
+          as Map<String, dynamic>;
+
+  /// [requestKey] is reused on retry, so one confirmation shares only once.
+  Future<void> share(
+    String assessmentId,
+    Map<String, Object> share,
+    String requestKey,
+  ) => _send(
+    'POST',
+    '/assessments/$assessmentId/share-review',
+    data: share,
+    requestKey: requestKey,
+  );
+
+  Future<List<Map<String, dynamic>>> inbox(String language) =>
+      _list('/reviews/inbox?lang=$language');
+
+  Future<List<Map<String, dynamic>>> outbox(String language) =>
+      _list('/reviews/outbox?lang=$language');
+
+  Future<Map<String, dynamic>> review(String id, String language) async =>
+      await _send('GET', '/reviews/$id?lang=$language') as Map<String, dynamic>;
+
+  Future<void> respond(
+    String id,
+    String verdict,
+    String message,
+    String requestKey,
+  ) => _send(
+    'POST',
+    '/reviews/$id/responses',
+    data: {'verdict': verdict, 'message': message},
+    requestKey: requestKey,
+  );
+
+  Future<void> revokeShare(String id) => _send('DELETE', '/reviews/$id');
+
+  Future<void> forgotPassword(String email) => _send(
+    'POST',
+    '/auth/password/forgot',
+    data: {'email': email},
+    auth: false,
+  );
+
+  Future<void> resetPassword(String email, String code, String password) =>
+      _send(
+        'POST',
+        '/auth/password/reset',
+        data: {'email': email, 'code': code, 'password': password},
+        auth: false,
+      );
+
+  Future<Map<String, dynamic>> me() async =>
+      await _send('GET', '/users/me') as Map<String, dynamic>;
+
+  Future<void> setHistory(bool enabled) =>
+      _send('PATCH', '/users/me', data: {'historyEnabled': enabled});
+
+  Future<List<Map<String, dynamic>>> history() => _list('/assessments');
+
+  Future<Map<String, dynamic>> pastResult(String id, String language) async {
+    final body = await _send('GET', '/assessments/$id?lang=$language') as Map;
+    return {...body['result'] as Map<String, dynamic>, 'assessmentId': id};
+  }
+
+  Future<void> deleteCheck(String id) => _send('DELETE', '/assessments/$id');
+
+  Future<Object?> exportData() async => await _send('POST', '/privacy/export');
+
+  Future<void> deleteAccount(String password) async {
+    await _send('POST', '/privacy/deletion', data: {'password': password});
+    await _clear();
+  }
+
+  Future<List<Map<String, dynamic>>> securityEvents() =>
+      _list('/security/events');
+
+  Future<void> signOutOthers() => _send('POST', '/security/sign-out-others');
+
+  Future<List<Map<String, dynamic>>> notifications() => _list('/notifications');
+
+  Future<void> markRead(String id) => _send('POST', '/notifications/$id/read');
+
+  Future<void> report(String url, String category, String note) => _send(
+    'POST',
+    '/threat-reports',
+    data: {'url': url, 'category': category, 'note': note, 'consent': true},
+  );
+
+  Future<List<Map<String, dynamic>>> myReports() =>
+      _list('/threat-reports/mine');
+
+  Future<List<Map<String, dynamic>>> _list(String path) async => [
+    for (final item in await _send('GET', path) as List)
+      item as Map<String, dynamic>,
+  ];
+
+  Future<Map<String, dynamic>> analyseContent(
+    String content,
+    String language,
+  ) async {
+    final link = looksLikeLink(content);
+    return await _send(
+          'POST',
+          '/threat-analysis/${link ? 'url' : 'text'}?lang=$language',
+          data: {link ? 'url' : 'text': content},
+        )
+        as Map<String, dynamic>;
+  }
+
+  Future<void> sendFeedback(String id, {required bool right}) => _send(
+    'POST',
+    '/threat-analysis/$id/feedback',
+    data: {'verdict': right ? 'helpful' : 'wrong'},
+  );
+
+  Future<List<Map<String, dynamic>>> devices() async => [
+    for (final d in await _send('GET', '/devices') as List)
+      d as Map<String, dynamic>,
+  ];
+
+  Future<void> revokeDevice(String id) => _send('DELETE', '/devices/$id');
+
+  Future<dynamic> _send(
+    String method,
+    String path, {
+    Object? data,
+    bool auth = true,
+    bool retried = false,
+    String? requestKey,
+  }) async {
+    final access = auth ? await _tokens.read('access') : null;
+    if (auth && access == null) throw SignedOutException();
+    try {
+      final response = await _dio.request<dynamic>(
+        path,
+        data: data,
+        options: Options(
+          method: method,
+          headers: {
+            if (access != null) 'Authorization': 'Bearer $access',
+            'Idempotency-Key': ?requestKey,
+          },
+        ),
+      );
+      return response.data;
+    } on DioException catch (e) {
+      final status = e.response?.statusCode;
+      if (status == null || status >= 500) throw OfflineException();
+      if (auth && status == 401) {
+        if (!retried && await _refresh()) {
+          return _send(
+            method,
+            path,
+            data: data,
+            retried: true,
+            requestKey: requestKey,
+          );
+        }
+        throw SignedOutException();
+      }
+      rethrow;
+    }
+  }
+
+  /// Shared between concurrent requests: using a refresh token twice would
+  /// look like theft to the server and end the session.
+  Future<bool> _refresh() =>
+      _refreshing ??= _rotate().whenComplete(() => _refreshing = null);
+
+  Future<bool> _rotate() async {
+    final refresh = await _tokens.read('refresh');
+    if (refresh == null) return false;
+    try {
+      final body = await _send(
+        'POST',
+        '/auth/refresh',
+        data: {'refreshToken': refresh},
+        auth: false,
+      );
+      await _keep(body as Map<String, dynamic>);
+      return true;
+    } on DioException {
+      await _clear();
+      return false;
+    }
+  }
+
+  Future<void> _keep(Map<String, dynamic> body) async {
+    await _tokens.write('access', body['accessToken'] as String);
+    await _tokens.write('refresh', body['refreshToken'] as String);
+  }
+
+  Future<void> _clear() async {
+    await _tokens.write('access', null);
+    await _tokens.write('refresh', null);
+  }
+}

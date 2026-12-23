@@ -1,0 +1,387 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:safelink/app.dart';
+import 'package:safelink/core/api.dart';
+import 'package:safelink/core/app_lock.dart';
+import 'package:safelink/core/content_safety.dart';
+import 'package:safelink/core/providers.dart';
+import 'package:safelink/core/screenshot.dart';
+import 'package:safelink/core/storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class FakeApi extends Api {
+  FakeApi(this.failure) : super(_NoTokens());
+
+  Exception? failure;
+
+  final sent = <String>[];
+  final shared = <Map<String, Object>>[];
+  bool revoked = false;
+
+  final deleted = <String>[];
+
+  @override
+  Future<Map<String, dynamic>> me() async => {'historyEnabled': true};
+
+  @override
+  Future<List<Map<String, dynamic>>> history() async => [
+    if (!deleted.contains('a9'))
+      {
+        'id': 'a9',
+        'action': 'send_money',
+        'evaluatedAt': '2026-12-20T10:00:00Z',
+      },
+  ];
+
+  @override
+  Future<void> deleteCheck(String id) async => deleted.add(id);
+
+  @override
+  Future<List<Map<String, dynamic>>> notifications() async => [];
+
+  static const helper = {'id': 'h', 'name': 'Amma', 'email': 'a***@x.test'};
+  static const content = {
+    'action': 'Share a code',
+    'label': 'Critical risk',
+    'reasons': ['A code was requested.'],
+    'answers': <Object>[],
+  };
+
+  @override
+  Future<List<Map<String, dynamic>>> circles() async => [
+    {
+      'id': 'c',
+      'name': 'Family',
+      'role': 'organizer',
+      'members': [
+        {...helper, 'id': 'me', 'name': 'Me', 'you': true, 'role': 'organizer'},
+        {...helper, 'you': false, 'role': 'member'},
+      ],
+    },
+  ];
+
+  @override
+  Future<List<Map<String, dynamic>>> inbox(String language) async => [];
+
+  @override
+  Future<List<Map<String, dynamic>>> outbox(String language) async => [];
+
+  @override
+  Future<String> assessmentAction(String id) async => 'share_code';
+
+  @override
+  Future<Map<String, dynamic>> previewShare(
+    String assessmentId,
+    Map<String, Object> share,
+    String language,
+  ) async => {
+    'to': [helper],
+    'content': content,
+  };
+
+  @override
+  Future<void> share(
+    String assessmentId,
+    Map<String, Object> share,
+    String requestKey,
+  ) async => shared.add(share);
+
+  @override
+  Future<Map<String, dynamic>> review(String id, String language) async => {
+    'mine': true,
+    'status': revoked ? 'revoked' : 'active',
+    'from': helper,
+    'to': [helper],
+    'content': revoked ? null : content,
+    'responses': <Object>[],
+  };
+
+  @override
+  Future<void> revokeShare(String id) async => revoked = true;
+
+  @override
+  Future<Map<String, dynamic>> analyseContent(
+    String content,
+    String language,
+  ) async {
+    if (failure != null) throw failure!;
+    sent.add(content);
+    return {
+      'id': '1',
+      'band': 'critical',
+      'label': 'Critical risk',
+      'advice': 'Do not reply.',
+      'confirmed': <Object>[],
+      'suspicious': ['It asks for a code.'],
+      'unknowns': ['The sender is unknown.'],
+      'suggestedAction': 'share_code',
+    };
+  }
+
+  @override
+  Future<Map<String, dynamic>> analyse({
+    required String action,
+    required String protocolVersion,
+    required Map<String, String> answers,
+    required String language,
+  }) async {
+    if (failure != null) throw failure!;
+    return {
+      'assessmentId': 'a1',
+      'band': 'critical',
+      'label': 'Critical risk',
+      'immediateAction': 'Stop.',
+      'reasons': ['A code was requested.'],
+      'doNot': ['Do not share it.'],
+      'verification': 'Call your bank.',
+      'limitations': ['Based on your answers.'],
+    };
+  }
+}
+
+class FakeAuthenticator implements Authenticator {
+  bool allow = false;
+
+  @override
+  Future<bool> authenticate(String reason) async => allow;
+}
+
+class FakeReader extends ScreenshotReader {
+  const FakeReader();
+
+  @override
+  bool get supported => true;
+  @override
+  Future<String?> pick() async => 'missing.png';
+  @override
+  Future<String> read(String path) async => 'Send your OTP now';
+  @override
+  Future<void> discard(String path) async {}
+}
+
+class _NoTokens implements TokenStore {
+  @override
+  Future<String?> read(String key) async => null;
+  @override
+  Future<void> write(String key, String? value) async {}
+}
+
+void main() {
+  late LocalStore store;
+  late FakeApi api;
+  late FakeAuthenticator authenticator;
+
+  Future<void> pump(
+    WidgetTester tester, {
+    Exception? failure,
+    String? language = 'en',
+    bool locked = false,
+  }) async {
+    // The cached asset future belongs to the previous test's fake clock.
+    rootBundle.clear();
+    SharedPreferences.setMockInitialValues({
+      'language': ?language,
+      'appLock': locked,
+    });
+    store = LocalStore(await SharedPreferences.getInstance());
+    // Tall enough that the whole page is built.
+    tester.view.physicalSize = const Size(600, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storeProvider.overrideWithValue(store),
+          apiProvider.overrideWithValue(api = FakeApi(failure)),
+          authenticatorProvider.overrideWithValue(
+            authenticator = FakeAuthenticator(),
+          ),
+          screenshotReaderProvider.overrideWithValue(const FakeReader()),
+        ],
+        child: const SafeLinkApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tap(WidgetTester tester, String text) async {
+    await tester.tap(find.text(text));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> answerShareCode(WidgetTester tester) async {
+    await tap(tester, 'Share a code');
+    expect(find.text('Question 1 of 4'), findsOneWidget);
+    await tap(tester, 'OTP, PIN or password');
+    await tap(tester, 'I did, and I expected it');
+    await tap(tester, 'No');
+    await tap(tester, 'Yes, and it was confirmed');
+  }
+
+  testWidgets('first launch asks for a language', (tester) async {
+    await pump(tester, language: null);
+    await tap(tester, 'தமிழ்');
+    await tap(tester, 'தொடங்குங்கள்');
+    expect(store.language, 'ta');
+    expect(find.text('நீங்கள் என்ன செய்யப் போகிறீர்கள்?'), findsOneWidget);
+  });
+
+  testWidgets('a completed check shows the result and clears the draft', (
+    tester,
+  ) async {
+    await pump(tester);
+    await answerShareCode(tester);
+    expect(find.text('Critical risk'), findsOneWidget);
+    expect(find.text('Stop.'), findsOneWidget);
+    expect(store.drafts, isEmpty);
+  });
+
+  testWidgets('offline keeps a draft labelled as not analysed', (tester) async {
+    await pump(tester, failure: OfflineException());
+    await answerShareCode(tester);
+    expect(find.text('Not yet analysed'), findsOneWidget);
+    expect(find.textContaining('Cannot reach SafeLink'), findsOneWidget);
+    expect(store.drafts.single.answers['code_type'], 'secret');
+  });
+
+  testWidgets('recovery steps work signed out and remember progress', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Get recovery steps');
+    await tap(tester, 'I sent money to a scammer');
+    await tester.tap(find.byType(CheckboxListTile).first);
+    await tester.pumpAndSettle();
+    expect(store.doneSteps('sent_money'), {'0'});
+  });
+
+  testWidgets('a message is previewed with numbers hidden before sending', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Check a message or link');
+    await tester.enterText(
+      find.byType(TextField),
+      'Send OTP 483920 to bit.ly/a12345',
+    );
+    await tap(tester, 'Preview');
+    expect(api.sent, isEmpty);
+    await tap(tester, 'Analyse');
+    expect(api.sent, ['Send OTP •••• to bit.ly/a12345']);
+    expect(find.textContaining('It asks for a code.'), findsOneWidget);
+  });
+
+  testWidgets('text shared from another app waits for the user', (
+    tester,
+  ) async {
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('safelink/share'),
+      (_) async => 'You have won a prize',
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('safelink/share'),
+        null,
+      ),
+    );
+    await pump(tester);
+    expect(find.text('You have won a prize'), findsOneWidget);
+    expect(api.sent, isEmpty);
+  });
+
+  testWidgets('a check is shared only after the preview', (tester) async {
+    await pump(tester);
+    await answerShareCode(tester);
+    await tap(tester, 'Ask someone I trust');
+    await tap(tester, 'Amma (a***@x.test)');
+    await tap(tester, 'Preview');
+    expect(find.text('They will see exactly this:'), findsOneWidget);
+    expect(api.shared, isEmpty);
+    await tap(tester, 'Share');
+    expect(api.shared.single['scope'], 'summary');
+    expect(api.shared.single['recipientIds'], ['h']);
+  });
+
+  testWidgets('stopping a share asks first and removes the content', (
+    tester,
+  ) async {
+    await pump(tester);
+    GoRouter.of(
+      tester.element(find.text('What are you about to do?')),
+    ).push('/review/r1');
+    await tester.pumpAndSettle();
+    await tap(tester, 'Stop sharing');
+    expect(api.revoked, isFalse);
+    await tester.tap(find.text('Stop sharing').last);
+    await tester.pumpAndSettle();
+    expect(api.revoked, isTrue);
+    expect(
+      find.text('A code was requested.', findRichText: true),
+      findsNothing,
+    );
+    expect(find.text('Sharing stopped'), findsOneWidget);
+  });
+
+  testWidgets('the app lock stays until the owner unlocks', (tester) async {
+    await pump(tester, locked: true);
+    await tap(tester, 'Unlock');
+    expect(find.text('SafeLink is locked'), findsOneWidget);
+    authenticator.allow = true;
+    await tap(tester, 'Unlock');
+    expect(find.text('SafeLink is locked'), findsNothing);
+  });
+
+  testWidgets('a screenshot is read only after consent, and not sent', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Check a message or link');
+    await tap(tester, 'Choose a screenshot');
+    expect(find.text('Send your OTP now'), findsNothing);
+    await tap(tester, 'Read the text on this phone');
+    expect(find.text('Send your OTP now'), findsOneWidget);
+    expect(api.sent, isEmpty);
+  });
+
+  testWidgets('deleting a check from history asks first', (tester) async {
+    await pump(tester);
+    GoRouter.of(
+      tester.element(find.text('What are you about to do?')),
+    ).push('/privacy');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete'));
+    await tester.pumpAndSettle();
+    expect(api.deleted, isEmpty);
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(api.deleted, ['a9']);
+  });
+
+  testWidgets('a lesson is completed by the right answer, offline', (
+    tester,
+  ) async {
+    await pump(tester, failure: OfflineException());
+    await tap(tester, 'Learn');
+    await tap(tester, 'The "bank" that needs your OTP');
+    await tap(tester, 'Read the code quickly');
+    expect(store.doneLessons, isEmpty);
+    await tap(tester, 'Hang up and call the number on your card');
+    expect(store.doneLessons, {'otp'});
+  });
+
+  test('redaction hides codes and card numbers but keeps links', () {
+    expect(
+      redact('PIN 1234, card 4111 1111 1111 1111.'),
+      'PIN ••••, card ••••.',
+    );
+    expect(
+      redact('see http://10.20.30.40/1234'),
+      'see http://10.20.30.40/1234',
+    );
+    expect(looksLikeLink('https://example.com/a'), isTrue);
+    expect(looksLikeLink('open example.com now'), isFalse);
+  });
+}

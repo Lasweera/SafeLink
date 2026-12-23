@@ -1,0 +1,237 @@
+[
+ {
+  "id": "shared_code",
+  "title": {
+   "en": "I shared an OTP, PIN or password",
+   "si": "මම OTP, PIN හෝ මුරපදයක් බෙදා ගත්තා",
+   "ta": "OTP, PIN அல்லது கடவுச்சொல்லைப் பகிர்ந்தேன்"
+  },
+  "steps": [
+   {
+    "en": "Call your bank using the number on your card or its official website. Never use a number from the message or caller.",
+    "si": "ඔබේ කාඩ්පතේ හෝ නිල වෙබ් අඩවියේ ඇති අංකයෙන් බැංකුවට අමතන්න. පණිවිඩයෙන් හෝ ඇමතූ අයගෙන් ලැබුණු අංකයක් කිසිවිටෙක භාවිත නොකරන්න.",
+    "ta": "உங்கள் அட்டையில் அல்லது அதிகாரப்பூர்வ இணையதளத்தில் உள்ள எண்ணில் வங்கியை அழையுங்கள். செய்தியில் அல்லது அழைத்தவர் தந்த எண்ணைப் பயன்படுத்த வேண்டாம்."
+   },
+   {
+    "en": "From a device you trust, change the password. Change it anywhere else you used the same one.",
+    "si": "ඔබ විශ්වාස කරන උපාංගයකින් මුරපදය වෙනස් කරන්න. එම මුරපදයම භාවිත කළ අනෙක් තැන්වලද වෙනස් කරන්න.",
+    "ta": "நம்பகமான சாதனத்திலிருந்து கடவுச்சொல்லை மாற்றுங்கள். அதே கடவுச்சொல்லைப் பயன்படுத்திய பிற இடங்களிலும் மாற்றுங்கள்."
+   },
+   {
+    "en": "Sign out all other devices and check the recovery email and phone number on the account.",
+    "si": "අනෙක් සියලු උපාංග පිටකර, ගිණුමේ ප්‍රතිසාධන ඊමේල් සහ දුරකථන අංකය පරීක්ෂා කරන්න.",
+    "ta": "பிற சாதனங்கள் அனைத்தையும் வெளியேற்றி, கணக்கின் மீட்பு மின்னஞ்சல் மற்றும் தொலைபேசி எண்ணைச் சரிபார்க்கவும்."
+   },
+   {
+    "en": "Keep evidence: take screenshots of messages, numbers, receipts and times. Do not delete them.",
+    "si": "සාක්ෂි තබාගන්න: පණිවිඩ, අංක, රිසිට්පත් සහ වේලාවන්හි තිරරූ ගන්න. ඒවා මකන්න එපා.",
+    "ta": "ஆதாரங்களை வைத்திருங்கள்: செய்திகள், எண்கள், ரசீதுகள், நேரங்களைத் திரைப்பிடிப்பு எடுங்கள். அவற்றை நீக்க வேண்டாம்."
+   },
+   {
+    "en": "Report it to the police and to Sri Lanka CERT (cert.gov.lk).",
+    "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT (cert.gov.lk) වෙත වාර්තා කරන්න.",
+    "ta": "காவல்துறைக்கும் இலங்கை CERT-க்கும் (cert.gov.lk) தெரிவியுங்கள்."
+   }
+  ]
+ },
+ {
+  "id": "installed_app",
+  "title": {
+   "en": "I installed an app someone asked me to",
+   "si": "කෙනෙක් කී යෙදුමක් ස්ථාපනය කළා",
+   "ta": "ஒருவர் சொன்ன செயலியை நிறுவினேன்"
+  },
+  "steps": [
+   {
+    "en": "Disconnect the phone from the internet (turn off mobile data and Wi-Fi).",
+    "si": "දුරකථනය අන්තර්ජාලයෙන් විසන්ධි කරන්න (මොබයිල් ඩේටා සහ Wi-Fi අක්‍රිය කරන්න).",
+    "ta": "தொலைபேசியை இணையத்திலிருந்து துண்டிக்கவும் (மொபைல் டேட்டா, Wi-Fi ஐ அணைக்கவும்)."
+   },
+   {
+    "en": "Remove the app they asked you to install, and check which apps have accessibility or screen-control permission.",
+    "si": "ඔවුන් ස්ථාපනය කරන්නට කී යෙදුම ඉවත් කර, ප්‍රවේශ්‍යතා හෝ තිර පාලන අවසර ඇති යෙදුම් පරීක්ෂා කරන්න.",
+    "ta": "அவர்கள் நிறுவச் சொன்ன செயலியை அகற்றி, அணுகல்தன்மை அல்லது திரைக் கட்டுப்பாட்டு அனுமதி உள்ள செயலிகளைச் சரிபார்க்கவும்."
+   },
+   {
+    "en": "Call your bank using the number on your card or its official website. Never use a number from the message or caller.",
+    "si": "ඔබේ කාඩ්පතේ හෝ නිල වෙබ් අඩවියේ ඇති අංකයෙන් බැංකුවට අමතන්න. පණිවිඩයෙන් හෝ ඇමතූ අයගෙන් ලැබුණු අංකයක් කිසිවිටෙක භාවිත නොකරන්න.",
+    "ta": "உங்கள் அட்டையில் அல்லது அதிகாரப்பூர்வ இணையதளத்தில் உள்ள எண்ணில் வங்கியை அழையுங்கள். செய்தியில் அல்லது அழைத்தவர் தந்த எண்ணைப் பயன்படுத்த வேண்டாம்."
+   },
+   {
+    "en": "From a device you trust, change the password. Change it anywhere else you used the same one.",
+    "si": "ඔබ විශ්වාස කරන උපාංගයකින් මුරපදය වෙනස් කරන්න. එම මුරපදයම භාවිත කළ අනෙක් තැන්වලද වෙනස් කරන්න.",
+    "ta": "நம்பகமான சாதனத்திலிருந்து கடவுச்சொல்லை மாற்றுங்கள். அதே கடவுச்சொல்லைப் பயன்படுத்திய பிற இடங்களிலும் மாற்றுங்கள்."
+   },
+   {
+    "en": "Keep evidence: take screenshots of messages, numbers, receipts and times. Do not delete them.",
+    "si": "සාක්ෂි තබාගන්න: පණිවිඩ, අංක, රිසිට්පත් සහ වේලාවන්හි තිරරූ ගන්න. ඒවා මකන්න එපා.",
+    "ta": "ஆதாரங்களை வைத்திருங்கள்: செய்திகள், எண்கள், ரசீதுகள், நேரங்களைத் திரைப்பிடிப்பு எடுங்கள். அவற்றை நீக்க வேண்டாம்."
+   },
+   {
+    "en": "Report it to the police and to Sri Lanka CERT (cert.gov.lk).",
+    "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT (cert.gov.lk) වෙත වාර්තා කරන්න.",
+    "ta": "காவல்துறைக்கும் இலங்கை CERT-க்கும் (cert.gov.lk) தெரிவியுங்கள்."
+   }
+  ]
+ },
+ {
+  "id": "remote_access",
+  "title": {
+   "en": "Someone had access to my screen or device",
+   "si": "කෙනෙකුට මගේ තිරයට හෝ උපාංගයට ප්‍රවේශය තිබුණා",
+   "ta": "ஒருவருக்கு என் திரை அல்லது சாதன அணுகல் இருந்தது"
+  },
+  "steps": [
+   {
+    "en": "Disconnect the phone from the internet (turn off mobile data and Wi-Fi).",
+    "si": "දුරකථනය අන්තර්ජාලයෙන් විසන්ධි කරන්න (මොබයිල් ඩේටා සහ Wi-Fi අක්‍රිය කරන්න).",
+    "ta": "தொலைபேசியை இணையத்திலிருந்து துண்டிக்கவும் (மொபைல் டேட்டா, Wi-Fi ஐ அணைக்கவும்)."
+   },
+   {
+    "en": "Remove the app they asked you to install, and check which apps have accessibility or screen-control permission.",
+    "si": "ඔවුන් ස්ථාපනය කරන්නට කී යෙදුම ඉවත් කර, ප්‍රවේශ්‍යතා හෝ තිර පාලන අවසර ඇති යෙදුම් පරීක්ෂා කරන්න.",
+    "ta": "அவர்கள் நிறுவச் சொன்ன செயலியை அகற்றி, அணுகல்தன்மை அல்லது திரைக் கட்டுப்பாட்டு அனுமதி உள்ள செயலிகளைச் சரிபார்க்கவும்."
+   },
+   {
+    "en": "Call your bank using the number on your card or its official website. Never use a number from the message or caller.",
+    "si": "ඔබේ කාඩ්පතේ හෝ නිල වෙබ් අඩවියේ ඇති අංකයෙන් බැංකුවට අමතන්න. පණිවිඩයෙන් හෝ ඇමතූ අයගෙන් ලැබුණු අංකයක් කිසිවිටෙක භාවිත නොකරන්න.",
+    "ta": "உங்கள் அட்டையில் அல்லது அதிகாரப்பூர்வ இணையதளத்தில் உள்ள எண்ணில் வங்கியை அழையுங்கள். செய்தியில் அல்லது அழைத்தவர் தந்த எண்ணைப் பயன்படுத்த வேண்டாம்."
+   },
+   {
+    "en": "From a device you trust, change the password. Change it anywhere else you used the same one.",
+    "si": "ඔබ විශ්වාස කරන උපාංගයකින් මුරපදය වෙනස් කරන්න. එම මුරපදයම භාවිත කළ අනෙක් තැන්වලද වෙනස් කරන්න.",
+    "ta": "நம்பகமான சாதனத்திலிருந்து கடவுச்சொல்லை மாற்றுங்கள். அதே கடவுச்சொல்லைப் பயன்படுத்திய பிற இடங்களிலும் மாற்றுங்கள்."
+   },
+   {
+    "en": "Sign out all other devices and check the recovery email and phone number on the account.",
+    "si": "අනෙක් සියලු උපාංග පිටකර, ගිණුමේ ප්‍රතිසාධන ඊමේල් සහ දුරකථන අංකය පරීක්ෂා කරන්න.",
+    "ta": "பிற சாதனங்கள் அனைத்தையும் வெளியேற்றி, கணக்கின் மீட்பு மின்னஞ்சல் மற்றும் தொலைபேசி எண்ணைச் சரிபார்க்கவும்."
+   },
+   {
+    "en": "Keep evidence: take screenshots of messages, numbers, receipts and times. Do not delete them.",
+    "si": "සාක්ෂි තබාගන්න: පණිවිඩ, අංක, රිසිට්පත් සහ වේලාවන්හි තිරරූ ගන්න. ඒවා මකන්න එපා.",
+    "ta": "ஆதாரங்களை வைத்திருங்கள்: செய்திகள், எண்கள், ரசீதுகள், நேரங்களைத் திரைப்பிடிப்பு எடுங்கள். அவற்றை நீக்க வேண்டாம்."
+   },
+   {
+    "en": "Report it to the police and to Sri Lanka CERT (cert.gov.lk).",
+    "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT (cert.gov.lk) වෙත වාර්තා කරන්න.",
+    "ta": "காவல்துறைக்கும் இலங்கை CERT-க்கும் (cert.gov.lk) தெரிவியுங்கள்."
+   }
+  ]
+ },
+ {
+  "id": "account_takeover",
+  "title": {
+   "en": "Someone took over my account",
+   "si": "කෙනෙක් මගේ ගිණුම අත්පත් කරගත්තා",
+   "ta": "ஒருவர் என் கணக்கைக் கைப்பற்றினார்"
+  },
+  "steps": [
+   {
+    "en": "Use the service's official account recovery page.",
+    "si": "සේවාවේ නිල ගිණුම් ප්‍රතිසාධන පිටුව භාවිත කරන්න.",
+    "ta": "சேவையின் அதிகாரப்பூர்வ கணக்கு மீட்புப் பக்கத்தைப் பயன்படுத்துங்கள்."
+   },
+   {
+    "en": "From a device you trust, change the password. Change it anywhere else you used the same one.",
+    "si": "ඔබ විශ්වාස කරන උපාංගයකින් මුරපදය වෙනස් කරන්න. එම මුරපදයම භාවිත කළ අනෙක් තැන්වලද වෙනස් කරන්න.",
+    "ta": "நம்பகமான சாதனத்திலிருந்து கடவுச்சொல்லை மாற்றுங்கள். அதே கடவுச்சொல்லைப் பயன்படுத்திய பிற இடங்களிலும் மாற்றுங்கள்."
+   },
+   {
+    "en": "Sign out all other devices and check the recovery email and phone number on the account.",
+    "si": "අනෙක් සියලු උපාංග පිටකර, ගිණුමේ ප්‍රතිසාධන ඊමේල් සහ දුරකථන අංකය පරීක්ෂා කරන්න.",
+    "ta": "பிற சாதனங்கள் அனைத்தையும் வெளியேற்றி, கணக்கின் மீட்பு மின்னஞ்சல் மற்றும் தொலைபேசி எண்ணைச் சரிபார்க்கவும்."
+   },
+   {
+    "en": "Tell family and contacts that messages from you may not be genuine.",
+    "si": "ඔබගෙන් එන පණිවිඩ සැබෑ නොවිය හැකි බව පවුලේ අයට සහ හඳුනන අයට දන්වන්න.",
+    "ta": "உங்களிடமிருந்து வரும் செய்திகள் உண்மையானவை அல்லாமல் இருக்கலாம் என குடும்பத்தினருக்கும் தொடர்புகளுக்கும் தெரிவியுங்கள்."
+   },
+   {
+    "en": "Keep evidence: take screenshots of messages, numbers, receipts and times. Do not delete them.",
+    "si": "සාක්ෂි තබාගන්න: පණිවිඩ, අංක, රිසිට්පත් සහ වේලාවන්හි තිරරූ ගන්න. ඒවා මකන්න එපා.",
+    "ta": "ஆதாரங்களை வைத்திருங்கள்: செய்திகள், எண்கள், ரசீதுகள், நேரங்களைத் திரைப்பிடிப்பு எடுங்கள். அவற்றை நீக்க வேண்டாம்."
+   },
+   {
+    "en": "Report it to the police and to Sri Lanka CERT (cert.gov.lk).",
+    "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT (cert.gov.lk) වෙත වාර්තා කරන්න.",
+    "ta": "காவல்துறைக்கும் இலங்கை CERT-க்கும் (cert.gov.lk) தெரிவியுங்கள்."
+   }
+  ]
+ },
+ {
+  "id": "sent_money",
+  "title": {
+   "en": "I sent money to a scammer",
+   "si": "මම වංචාකාරයෙකුට මුදල් යැව්වා",
+   "ta": "மோசடிக்காரருக்குப் பணம் அனுப்பினேன்"
+  },
+  "steps": [
+   {
+    "en": "Call your bank using the number on your card or its official website. Never use a number from the message or caller.",
+    "si": "ඔබේ කාඩ්පතේ හෝ නිල වෙබ් අඩවියේ ඇති අංකයෙන් බැංකුවට අමතන්න. පණිවිඩයෙන් හෝ ඇමතූ අයගෙන් ලැබුණු අංකයක් කිසිවිටෙක භාවිත නොකරන්න.",
+    "ta": "உங்கள் அட்டையில் அல்லது அதிகாரப்பூர்வ இணையதளத்தில் உள்ள எண்ணில் வங்கியை அழையுங்கள். செய்தியில் அல்லது அழைத்தவர் தந்த எண்ணைப் பயன்படுத்த வேண்டாம்."
+   },
+   {
+    "en": "Ask the bank to try to stop or trace the transfer, and write down the reference number.",
+    "si": "ගනුදෙනුව නැවැත්වීමට හෝ සොයා බැලීමට බැංකුවෙන් ඉල්ලා, යොමු අංකය සටහන් කරගන්න.",
+    "ta": "பரிமாற்றத்தை நிறுத்த அல்லது கண்டறிய வங்கியிடம் கேட்டு, குறிப்பு எண்ணைக் குறித்துக் கொள்ளுங்கள்."
+   },
+   {
+    "en": "Keep evidence: take screenshots of messages, numbers, receipts and times. Do not delete them.",
+    "si": "සාක්ෂි තබාගන්න: පණිවිඩ, අංක, රිසිට්පත් සහ වේලාවන්හි තිරරූ ගන්න. ඒවා මකන්න එපා.",
+    "ta": "ஆதாரங்களை வைத்திருங்கள்: செய்திகள், எண்கள், ரசீதுகள், நேரங்களைத் திரைப்பிடிப்பு எடுங்கள். அவற்றை நீக்க வேண்டாம்."
+   },
+   {
+    "en": "Report it to the police and to Sri Lanka CERT (cert.gov.lk).",
+    "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT (cert.gov.lk) වෙත වාර්තා කරන්න.",
+    "ta": "காவல்துறைக்கும் இலங்கை CERT-க்கும் (cert.gov.lk) தெரிவியுங்கள்."
+   },
+   {
+    "en": "Do not pay anyone who promises to get your money back.",
+    "si": "මුදල් ආපසු ගෙන දෙන බවට පොරොන්දු වන කිසිවෙකුට නොගෙවන්න.",
+    "ta": "பணத்தைத் திரும்பப் பெற்றுத் தருவதாகச் சொல்லும் எவருக்கும் பணம் செலுத்த வேண்டாம்."
+   }
+  ]
+ },
+ {
+  "id": "shared_details",
+  "title": {
+   "en": "I shared personal or card details",
+   "si": "මම පෞද්ගලික හෝ කාඩ්පත් විස්තර බෙදා ගත්තා",
+   "ta": "தனிப்பட்ட அல்லது அட்டை விவரங்களைப் பகிர்ந்தேன்"
+  },
+  "steps": [
+   {
+    "en": "Call your bank using the number on your card or its official website. Never use a number from the message or caller.",
+    "si": "ඔබේ කාඩ්පතේ හෝ නිල වෙබ් අඩවියේ ඇති අංකයෙන් බැංකුවට අමතන්න. පණිවිඩයෙන් හෝ ඇමතූ අයගෙන් ලැබුණු අංකයක් කිසිවිටෙක භාවිත නොකරන්න.",
+    "ta": "உங்கள் அட்டையில் அல்லது அதிகாரப்பூர்வ இணையதளத்தில் உள்ள எண்ணில் வங்கியை அழையுங்கள். செய்தியில் அல்லது அழைத்தவர் தந்த எண்ணைப் பயன்படுத்த வேண்டாம்."
+   },
+   {
+    "en": "If card details were shared, ask the bank to block the card.",
+    "si": "කාඩ්පත් විස්තර බෙදා ගත්තේ නම්, කාඩ්පත අවහිර කරන්න බැංකුවෙන් ඉල්ලන්න.",
+    "ta": "அட்டை விவரங்கள் பகிரப்பட்டிருந்தால், அட்டையைத் தடுக்க வங்கியிடம் கேளுங்கள்."
+   },
+   {
+    "en": "From a device you trust, change the password. Change it anywhere else you used the same one.",
+    "si": "ඔබ විශ්වාස කරන උපාංගයකින් මුරපදය වෙනස් කරන්න. එම මුරපදයම භාවිත කළ අනෙක් තැන්වලද වෙනස් කරන්න.",
+    "ta": "நம்பகமான சாதனத்திலிருந்து கடவுச்சொல்லை மாற்றுங்கள். அதே கடவுச்சொல்லைப் பயன்படுத்திய பிற இடங்களிலும் மாற்றுங்கள்."
+   },
+   {
+    "en": "Tell family and contacts that messages from you may not be genuine.",
+    "si": "ඔබගෙන් එන පණිවිඩ සැබෑ නොවිය හැකි බව පවුලේ අයට සහ හඳුනන අයට දන්වන්න.",
+    "ta": "உங்களிடமிருந்து வரும் செய்திகள் உண்மையானவை அல்லாமல் இருக்கலாம் என குடும்பத்தினருக்கும் தொடர்புகளுக்கும் தெரிவியுங்கள்."
+   },
+   {
+    "en": "Keep evidence: take screenshots of messages, numbers, receipts and times. Do not delete them.",
+    "si": "සාක්ෂි තබාගන්න: පණිවිඩ, අංක, රිසිට්පත් සහ වේලාවන්හි තිරරූ ගන්න. ඒවා මකන්න එපා.",
+    "ta": "ஆதாரங்களை வைத்திருங்கள்: செய்திகள், எண்கள், ரசீதுகள், நேரங்களைத் திரைப்பிடிப்பு எடுங்கள். அவற்றை நீக்க வேண்டாம்."
+   },
+   {
+    "en": "Report it to the police and to Sri Lanka CERT (cert.gov.lk).",
+    "si": "පොලිසියට සහ ශ්‍රී ලංකා CERT (cert.gov.lk) වෙත වාර්තා කරන්න.",
+    "ta": "காவல்துறைக்கும் இலங்கை CERT-க்கும் (cert.gov.lk) தெரிவியுங்கள்."
+   }
+  ]
+ }
+]

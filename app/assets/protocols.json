@@ -1,0 +1,1679 @@
+{
+ "en": {
+  "version": "1.0.0",
+  "protocols": [
+   {
+    "action": "send_money",
+    "title": "Send money",
+    "questions": [
+     {
+      "id": "initiator",
+      "text": "Who started this?",
+      "options": [
+       {
+        "id": "me",
+        "label": "I did, and I expected it"
+       },
+       {
+        "id": "them",
+        "label": "Someone contacted me unexpectedly"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "Are you being rushed, threatened or told it must happen now?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "Were you asked to keep it secret?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "details_changed",
+      "text": "Have the account or payment details changed?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "asked_for_code",
+      "text": "Have they also asked for an OTP, PIN or password?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "Have you checked using a number or website you already had?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "Yes, and it was confirmed"
+       },
+       {
+        "id": "mismatch",
+        "label": "Yes, but something did not match"
+       },
+       {
+        "id": "no",
+        "label": "No, or only using details they gave me"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_code",
+    "title": "Share a code",
+    "questions": [
+     {
+      "id": "code_type",
+      "text": "What kind of code is it? Do not type the code here.",
+      "options": [
+       {
+        "id": "secret",
+        "label": "OTP, PIN or password"
+       },
+       {
+        "id": "other",
+        "label": "Something else, such as a parcel tracking number"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "Who started this?",
+      "options": [
+       {
+        "id": "me",
+        "label": "I did, and I expected it"
+       },
+       {
+        "id": "them",
+        "label": "Someone contacted me unexpectedly"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "Are you being rushed, threatened or told it must happen now?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "Have you checked using a number or website you already had?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "Yes, and it was confirmed"
+       },
+       {
+        "id": "mismatch",
+        "label": "Yes, but something did not match"
+       },
+       {
+        "id": "no",
+        "label": "No, or only using details they gave me"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "install_app",
+    "title": "Install an app",
+    "questions": [
+     {
+      "id": "source",
+      "text": "Why are you installing it?",
+      "options": [
+       {
+        "id": "own_choice",
+        "label": "My own choice, from the official app store"
+       },
+       {
+        "id": "asked",
+        "label": "Someone asked me to, or sent me a link or file"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "gives_control",
+      "text": "Would it let someone else see or control your screen?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "Are you being rushed, threatened or told it must happen now?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "Were you asked to keep it secret?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_screen",
+    "title": "Share my screen",
+    "questions": [
+     {
+      "id": "requester",
+      "text": "Who wants to see your screen?",
+      "options": [
+       {
+        "id": "known",
+        "label": "Someone I know well and contacted myself"
+       },
+       {
+        "id": "approached",
+        "label": "Someone who contacted me, such as a caller offering help"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "Are you being rushed, threatened or told it must happen now?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "Were you asked to keep it secret?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "Have you checked using a number or website you already had?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "Yes, and it was confirmed"
+       },
+       {
+        "id": "mismatch",
+        "label": "Yes, but something did not match"
+       },
+       {
+        "id": "no",
+        "label": "No, or only using details they gave me"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_details",
+    "title": "Share my details",
+    "questions": [
+     {
+      "id": "details_type",
+      "text": "What are you being asked to share? Do not type it here.",
+      "options": [
+       {
+        "id": "secret",
+        "label": "OTP, PIN or password"
+       },
+       {
+        "id": "identity",
+        "label": "ID card, bank or card details"
+       },
+       {
+        "id": "basic",
+        "label": "Only my name or general contact details"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "Who started this?",
+      "options": [
+       {
+        "id": "me",
+        "label": "I did, and I expected it"
+       },
+       {
+        "id": "them",
+        "label": "Someone contacted me unexpectedly"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "Are you being rushed, threatened or told it must happen now?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "Have you checked using a number or website you already had?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "Yes, and it was confirmed"
+       },
+       {
+        "id": "mismatch",
+        "label": "Yes, but something did not match"
+       },
+       {
+        "id": "no",
+        "label": "No, or only using details they gave me"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "something_else",
+    "title": "Something else",
+    "questions": [
+     {
+      "id": "request",
+      "text": "What are you being asked to do?",
+      "options": [
+       {
+        "id": "money",
+        "label": "Pay or send money"
+       },
+       {
+        "id": "code",
+        "label": "Give an OTP, PIN or password"
+       },
+       {
+        "id": "remote",
+        "label": "Let someone into my device"
+       },
+       {
+        "id": "other",
+        "label": "Something different"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "Who started this?",
+      "options": [
+       {
+        "id": "me",
+        "label": "I did, and I expected it"
+       },
+       {
+        "id": "them",
+        "label": "Someone contacted me unexpectedly"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "Are you being rushed, threatened or told it must happen now?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "Were you asked to keep it secret?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "Have you checked using a number or website you already had?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "Yes, and it was confirmed"
+       },
+       {
+        "id": "mismatch",
+        "label": "Yes, but something did not match"
+       },
+       {
+        "id": "no",
+        "label": "No, or only using details they gave me"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "si": {
+  "version": "1.0.0",
+  "protocols": [
+   {
+    "action": "send_money",
+    "title": "මුදල් යැවීම",
+    "questions": [
+     {
+      "id": "initiator",
+      "text": "මෙය ආරම්භ කළේ කවුද?",
+      "options": [
+       {
+        "id": "me",
+        "label": "මම, මම එය බලාපොරොත්තු වුණා"
+       },
+       {
+        "id": "them",
+        "label": "කෙනෙක් අනපේක්ෂිතව මාව සම්බන්ධ කරගත්තා"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "ඔබව ඉක්මන් කරනවාද, තර්ජනය කරනවාද, නැතිනම් දැන්ම කළ යුතු යැයි කියනවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "එය රහසක් ලෙස තබා ගන්නා ලෙස කීවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "details_changed",
+      "text": "ගිණුම් හෝ ගෙවීම් විස්තර වෙනස් වී තිබේද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "asked_for_code",
+      "text": "ඔවුන් OTP, PIN හෝ මුරපදයක්ද ඉල්ලුවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ඔබ සතුව කලින් තිබූ අංකයක් හෝ වෙබ් අඩවියක් භාවිත කර පරීක්ෂා කළාද?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ඔව්, තහවුරු වුණා"
+       },
+       {
+        "id": "mismatch",
+        "label": "ඔව්, නමුත් යමක් නොගැළපුණා"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ, නැතිනම් ඔවුන් දුන් විස්තර පමණයි"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_code",
+    "title": "කේතයක් බෙදා ගැනීම",
+    "questions": [
+     {
+      "id": "code_type",
+      "text": "එය කුමන වර්ගයේ කේතයක්ද? කේතය මෙහි ටයිප් නොකරන්න.",
+      "options": [
+       {
+        "id": "secret",
+        "label": "OTP, PIN හෝ මුරපදය"
+       },
+       {
+        "id": "other",
+        "label": "පාර්සල් ලුහුබැඳීමේ අංකයක් වැනි වෙනත් දෙයක්"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "මෙය ආරම්භ කළේ කවුද?",
+      "options": [
+       {
+        "id": "me",
+        "label": "මම, මම එය බලාපොරොත්තු වුණා"
+       },
+       {
+        "id": "them",
+        "label": "කෙනෙක් අනපේක්ෂිතව මාව සම්බන්ධ කරගත්තා"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "ඔබව ඉක්මන් කරනවාද, තර්ජනය කරනවාද, නැතිනම් දැන්ම කළ යුතු යැයි කියනවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ඔබ සතුව කලින් තිබූ අංකයක් හෝ වෙබ් අඩවියක් භාවිත කර පරීක්ෂා කළාද?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ඔව්, තහවුරු වුණා"
+       },
+       {
+        "id": "mismatch",
+        "label": "ඔව්, නමුත් යමක් නොගැළපුණා"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ, නැතිනම් ඔවුන් දුන් විස්තර පමණයි"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "install_app",
+    "title": "යෙදුමක් ස්ථාපනය",
+    "questions": [
+     {
+      "id": "source",
+      "text": "ඔබ එය ස්ථාපනය කරන්නේ ඇයි?",
+      "options": [
+       {
+        "id": "own_choice",
+        "label": "මගේම තීරණයක්, නිල යෙදුම් ගබඩාවෙන්"
+       },
+       {
+        "id": "asked",
+        "label": "කෙනෙක් ඉල්ලුවා, නැතිනම් ලින්ක් හෝ ගොනුවක් එව්වා"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "gives_control",
+      "text": "එමඟින් වෙන කෙනෙකුට ඔබේ තිරය බැලීමට හෝ පාලනය කිරීමට හැකිද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "ඔබව ඉක්මන් කරනවාද, තර්ජනය කරනවාද, නැතිනම් දැන්ම කළ යුතු යැයි කියනවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "එය රහසක් ලෙස තබා ගන්නා ලෙස කීවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_screen",
+    "title": "මගේ තිරය බෙදා ගැනීම",
+    "questions": [
+     {
+      "id": "requester",
+      "text": "ඔබේ තිරය බැලීමට අවශ්‍ය කාටද?",
+      "options": [
+       {
+        "id": "known",
+        "label": "මා හොඳින් දන්නා, මා විසින්ම සම්බන්ධ කරගත් කෙනෙක්"
+       },
+       {
+        "id": "approached",
+        "label": "මාව සම්බන්ධ කරගත් කෙනෙක්, උදා. උදව් දෙන්නම් කියා ගත් ඇමතුමක්"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "ඔබව ඉක්මන් කරනවාද, තර්ජනය කරනවාද, නැතිනම් දැන්ම කළ යුතු යැයි කියනවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "එය රහසක් ලෙස තබා ගන්නා ලෙස කීවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ඔබ සතුව කලින් තිබූ අංකයක් හෝ වෙබ් අඩවියක් භාවිත කර පරීක්ෂා කළාද?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ඔව්, තහවුරු වුණා"
+       },
+       {
+        "id": "mismatch",
+        "label": "ඔව්, නමුත් යමක් නොගැළපුණා"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ, නැතිනම් ඔවුන් දුන් විස්තර පමණයි"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_details",
+    "title": "මගේ විස්තර බෙදා ගැනීම",
+    "questions": [
+     {
+      "id": "details_type",
+      "text": "ඔබෙන් බෙදා ගැනීමට ඉල්ලන්නේ කුමක්ද? එය මෙහි ටයිප් නොකරන්න.",
+      "options": [
+       {
+        "id": "secret",
+        "label": "OTP, PIN හෝ මුරපදය"
+       },
+       {
+        "id": "identity",
+        "label": "හැඳුනුම්පත, බැංකු හෝ කාඩ්පත් විස්තර"
+       },
+       {
+        "id": "basic",
+        "label": "මගේ නම හෝ සාමාන්‍ය සම්බන්ධතා විස්තර පමණයි"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "මෙය ආරම්භ කළේ කවුද?",
+      "options": [
+       {
+        "id": "me",
+        "label": "මම, මම එය බලාපොරොත්තු වුණා"
+       },
+       {
+        "id": "them",
+        "label": "කෙනෙක් අනපේක්ෂිතව මාව සම්බන්ධ කරගත්තා"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "ඔබව ඉක්මන් කරනවාද, තර්ජනය කරනවාද, නැතිනම් දැන්ම කළ යුතු යැයි කියනවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ඔබ සතුව කලින් තිබූ අංකයක් හෝ වෙබ් අඩවියක් භාවිත කර පරීක්ෂා කළාද?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ඔව්, තහවුරු වුණා"
+       },
+       {
+        "id": "mismatch",
+        "label": "ඔව්, නමුත් යමක් නොගැළපුණා"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ, නැතිනම් ඔවුන් දුන් විස්තර පමණයි"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "something_else",
+    "title": "වෙනත් දෙයක්",
+    "questions": [
+     {
+      "id": "request",
+      "text": "ඔබට කිරීමට කියන්නේ කුමක්ද?",
+      "options": [
+       {
+        "id": "money",
+        "label": "මුදල් ගෙවීමට හෝ යැවීමට"
+       },
+       {
+        "id": "code",
+        "label": "OTP, PIN හෝ මුරපදයක් දීමට"
+       },
+       {
+        "id": "remote",
+        "label": "මගේ උපාංගයට කෙනෙකුට ඇතුළු වීමට ඉඩ දීමට"
+       },
+       {
+        "id": "other",
+        "label": "වෙනත් දෙයක්"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "මෙය ආරම්භ කළේ කවුද?",
+      "options": [
+       {
+        "id": "me",
+        "label": "මම, මම එය බලාපොරොත්තු වුණා"
+       },
+       {
+        "id": "them",
+        "label": "කෙනෙක් අනපේක්ෂිතව මාව සම්බන්ධ කරගත්තා"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "ඔබව ඉක්මන් කරනවාද, තර්ජනය කරනවාද, නැතිනම් දැන්ම කළ යුතු යැයි කියනවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "එය රහසක් ලෙස තබා ගන්නා ලෙස කීවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ඔබ සතුව කලින් තිබූ අංකයක් හෝ වෙබ් අඩවියක් භාවිත කර පරීක්ෂා කළාද?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ඔව්, තහවුරු වුණා"
+       },
+       {
+        "id": "mismatch",
+        "label": "ඔව්, නමුත් යමක් නොගැළපුණා"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ, නැතිනම් ඔවුන් දුන් විස්තර පමණයි"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ta": {
+  "version": "1.0.0",
+  "protocols": [
+   {
+    "action": "send_money",
+    "title": "பணம் அனுப்ப",
+    "questions": [
+     {
+      "id": "initiator",
+      "text": "இதைத் தொடங்கியது யார்?",
+      "options": [
+       {
+        "id": "me",
+        "label": "நான், இதை எதிர்பார்த்தேன்"
+       },
+       {
+        "id": "them",
+        "label": "ஒருவர் எதிர்பாராமல் என்னைத் தொடர்பு கொண்டார்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "உங்களை அவசரப்படுத்துகிறார்களா, மிரட்டுகிறார்களா அல்லது இப்போதே செய்ய வேண்டும் என்கிறார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "இதை இரகசியமாக வைக்கச் சொன்னார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "details_changed",
+      "text": "கணக்கு அல்லது கட்டண விவரங்கள் மாறியுள்ளனவா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "asked_for_code",
+      "text": "OTP, PIN அல்லது கடவுச்சொல்லையும் கேட்டார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ஏற்கனவே உங்களிடம் இருந்த எண் அல்லது இணையதளம் மூலம் சரிபார்த்தீர்களா?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ஆம், உறுதிப்படுத்தப்பட்டது"
+       },
+       {
+        "id": "mismatch",
+        "label": "ஆம், ஆனால் ஏதோ பொருந்தவில்லை"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை, அல்லது அவர்கள் தந்த விவரங்கள் மட்டும்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_code",
+    "title": "குறியீட்டைப் பகிர",
+    "questions": [
+     {
+      "id": "code_type",
+      "text": "இது எந்த வகைக் குறியீடு? குறியீட்டை இங்கே தட்டச்சு செய்ய வேண்டாம்.",
+      "options": [
+       {
+        "id": "secret",
+        "label": "OTP, PIN அல்லது கடவுச்சொல்"
+       },
+       {
+        "id": "other",
+        "label": "பார்சல் கண்காணிப்பு எண் போன்ற வேறொன்று"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "இதைத் தொடங்கியது யார்?",
+      "options": [
+       {
+        "id": "me",
+        "label": "நான், இதை எதிர்பார்த்தேன்"
+       },
+       {
+        "id": "them",
+        "label": "ஒருவர் எதிர்பாராமல் என்னைத் தொடர்பு கொண்டார்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "உங்களை அவசரப்படுத்துகிறார்களா, மிரட்டுகிறார்களா அல்லது இப்போதே செய்ய வேண்டும் என்கிறார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ஏற்கனவே உங்களிடம் இருந்த எண் அல்லது இணையதளம் மூலம் சரிபார்த்தீர்களா?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ஆம், உறுதிப்படுத்தப்பட்டது"
+       },
+       {
+        "id": "mismatch",
+        "label": "ஆம், ஆனால் ஏதோ பொருந்தவில்லை"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை, அல்லது அவர்கள் தந்த விவரங்கள் மட்டும்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "install_app",
+    "title": "செயலியை நிறுவ",
+    "questions": [
+     {
+      "id": "source",
+      "text": "ஏன் இதை நிறுவுகிறீர்கள்?",
+      "options": [
+       {
+        "id": "own_choice",
+        "label": "என் சொந்த விருப்பம், அதிகாரப்பூர்வ ஆப் ஸ்டோரிலிருந்து"
+       },
+       {
+        "id": "asked",
+        "label": "ஒருவர் கேட்டார் அல்லது இணைப்பு அல்லது கோப்பை அனுப்பினார்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "gives_control",
+      "text": "இது வேறொருவர் உங்கள் திரையைப் பார்க்க அல்லது கட்டுப்படுத்த அனுமதிக்குமா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "உங்களை அவசரப்படுத்துகிறார்களா, மிரட்டுகிறார்களா அல்லது இப்போதே செய்ய வேண்டும் என்கிறார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "இதை இரகசியமாக வைக்கச் சொன்னார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_screen",
+    "title": "என் திரையைப் பகிர",
+    "questions": [
+     {
+      "id": "requester",
+      "text": "உங்கள் திரையைப் பார்க்க விரும்புவது யார்?",
+      "options": [
+       {
+        "id": "known",
+        "label": "எனக்கு நன்கு தெரிந்த, நானே தொடர்பு கொண்டவர்"
+       },
+       {
+        "id": "approached",
+        "label": "என்னைத் தொடர்பு கொண்டவர், உதவுவதாக அழைத்தவர் போன்று"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "உங்களை அவசரப்படுத்துகிறார்களா, மிரட்டுகிறார்களா அல்லது இப்போதே செய்ய வேண்டும் என்கிறார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "இதை இரகசியமாக வைக்கச் சொன்னார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ஏற்கனவே உங்களிடம் இருந்த எண் அல்லது இணையதளம் மூலம் சரிபார்த்தீர்களா?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ஆம், உறுதிப்படுத்தப்பட்டது"
+       },
+       {
+        "id": "mismatch",
+        "label": "ஆம், ஆனால் ஏதோ பொருந்தவில்லை"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை, அல்லது அவர்கள் தந்த விவரங்கள் மட்டும்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "share_details",
+    "title": "என் விவரங்களைப் பகிர",
+    "questions": [
+     {
+      "id": "details_type",
+      "text": "எதைப் பகிரக் கேட்கிறார்கள்? அதை இங்கே தட்டச்சு செய்ய வேண்டாம்.",
+      "options": [
+       {
+        "id": "secret",
+        "label": "OTP, PIN அல்லது கடவுச்சொல்"
+       },
+       {
+        "id": "identity",
+        "label": "அடையாள அட்டை, வங்கி அல்லது அட்டை விவரங்கள்"
+       },
+       {
+        "id": "basic",
+        "label": "என் பெயர் அல்லது பொதுவான தொடர்பு விவரங்கள் மட்டும்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "இதைத் தொடங்கியது யார்?",
+      "options": [
+       {
+        "id": "me",
+        "label": "நான், இதை எதிர்பார்த்தேன்"
+       },
+       {
+        "id": "them",
+        "label": "ஒருவர் எதிர்பாராமல் என்னைத் தொடர்பு கொண்டார்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "உங்களை அவசரப்படுத்துகிறார்களா, மிரட்டுகிறார்களா அல்லது இப்போதே செய்ய வேண்டும் என்கிறார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ஏற்கனவே உங்களிடம் இருந்த எண் அல்லது இணையதளம் மூலம் சரிபார்த்தீர்களா?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ஆம், உறுதிப்படுத்தப்பட்டது"
+       },
+       {
+        "id": "mismatch",
+        "label": "ஆம், ஆனால் ஏதோ பொருந்தவில்லை"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை, அல்லது அவர்கள் தந்த விவரங்கள் மட்டும்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "something_else",
+    "title": "வேறு ஏதாவது",
+    "questions": [
+     {
+      "id": "request",
+      "text": "என்ன செய்யச் சொல்கிறார்கள்?",
+      "options": [
+       {
+        "id": "money",
+        "label": "பணம் செலுத்த அல்லது அனுப்ப"
+       },
+       {
+        "id": "code",
+        "label": "OTP, PIN அல்லது கடவுச்சொல் தர"
+       },
+       {
+        "id": "remote",
+        "label": "என் சாதனத்தை ஒருவர் அணுக அனுமதிக்க"
+       },
+       {
+        "id": "other",
+        "label": "வேறொன்று"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "initiator",
+      "text": "இதைத் தொடங்கியது யார்?",
+      "options": [
+       {
+        "id": "me",
+        "label": "நான், இதை எதிர்பார்த்தேன்"
+       },
+       {
+        "id": "them",
+        "label": "ஒருவர் எதிர்பாராமல் என்னைத் தொடர்பு கொண்டார்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "உங்களை அவசரப்படுத்துகிறார்களா, மிரட்டுகிறார்களா அல்லது இப்போதே செய்ய வேண்டும் என்கிறார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "இதை இரகசியமாக வைக்கச் சொன்னார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ஏற்கனவே உங்களிடம் இருந்த எண் அல்லது இணையதளம் மூலம் சரிபார்த்தீர்களா?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ஆம், உறுதிப்படுத்தப்பட்டது"
+       },
+       {
+        "id": "mismatch",
+        "label": "ஆம், ஆனால் ஏதோ பொருந்தவில்லை"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை, அல்லது அவர்கள் தந்த விவரங்கள் மட்டும்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import { Language } from '../common/i18n';
+import { PrismaService } from '../prisma/prisma.service';
+import { Evaluation } from '../risk-engine/risk-engine';
+import { RespondDto, ShareDto } from './circles.dto';
+import { CirclesService } from './circles.service';
+import { person, personSelect } from './people';
+import { buildContent, renderContent, ShareContent } from './share-content';
+
+const include = {
+  owner: { select: personSelect },
+  recipients: { include: { user: { select: personSelect } } },
+  responses: { include: { author: { select: personSelect } }, orderBy: { createdAt: 'asc' } },
+} satisfies Prisma.SharedReviewInclude;
+
+type Review = Prisma.SharedReviewGetPayload<{ include: typeof include }>;
+
+/** Hides long numbers, so a code typed into a reply is not kept. */
+const hideNumbers = (text: string) => text.replace(/\d(?:[ -]?\d){3,}/g, '••••');
+
+@Injectable()
+export class ReviewsService {
+  constructor(private readonly db: PrismaService, private readonly circles: CirclesService) {}
+
+  async preview(ownerId: string, assessmentId: string, dto: ShareDto, language: Language) {
+    const { content, recipients } = await this.prepare(ownerId, assessmentId, dto);
+    return { to: recipients.map(person), expiresInHours: dto.expiresInHours, content: renderContent(content, language) };
+  }
+
+  /** The request key makes a retried share return the first one instead of a copy. */
+  async share(ownerId: string, assessmentId: string, dto: ShareDto, requestKey: string) {
+    const where = { ownerId_requestKey: { ownerId, requestKey } };
+    const earlier = await this.db.sharedReview.findUnique({ where });
+    if (earlier) return { id: earlier.id };
+
+    const { content, recipients } = await this.prepare(ownerId, assessmentId, dto);
+    const review = await this.db.sharedReview.upsert({
+      where,
+      update: {},
+      create: {
+        ownerId,
+        requestKey,
+        assessmentId,
+        circleId: dto.circleId,
+        scope: dto.scope,
+        content: { ...content },
+        expiresAt: new Date(Date.now() + dto.expiresInHours * 60 * 60_000),
+        recipients: { create: recipients.map((r) => ({ userId: r.id })) },
+      },
+    });
+    await this.db.notification.createMany({
+      data: recipients.map((r) => ({ userId: r.id, type: 'review_waiting', subjectId: review.id })),
+    });
+    await this.audit(ownerId, 'share.created', review.id);
+    return { id: review.id };
+  }
+
+  async inbox(userId: string, language: Language) {
+    const reviews = await this.db.sharedReview.findMany({
+      where: { recipients: { some: { userId } }, revokedAt: null, expiresAt: { gt: new Date() } },
+      include,
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+    });
+    return reviews.map((r) => this.view(r, userId, language));
+  }
+
+  async outbox(ownerId: string, language: Language) {
+    const reviews = await this.db.sharedReview.findMany({
+      where: { ownerId },
+      include,
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+    });
+    return reviews.map((r) => this.view(r, ownerId, language));
+  }
+
+  async read(userId: string, id: string, language: Language) {
+    const review = await this.visible(userId, id);
+    if (review.ownerId !== userId) await this.audit(userId, 'share.accessed', id);
+    return this.view(review, userId, language);
+  }
+
+  async respond(userId: string, id: string, dto: RespondDto, requestKey: string) {
+    const review = await this.visible(userId, id);
+    // Only a named recipient of a live share can respond.
+    if (review.ownerId === userId) throw new BadRequestException('Only a helper can respond');
+    await this.db.reviewResponse.upsert({
+      where: { authorId_requestKey: { authorId: userId, requestKey } },
+      update: {},
+      create: { reviewId: id, authorId: userId, requestKey, verdict: dto.verdict, message: hideNumbers(dto.message) },
+    });
+    await this.db.notification.create({ data: { userId: review.ownerId, type: 'review_answered', subjectId: id } });
+    await this.audit(userId, 'share.responded', id);
+  }
+
+  async revoke(ownerId: string, id: string) {
+    const { count } = await this.db.sharedReview.updateMany({
+      where: { id, ownerId, revokedAt: null },
+      data: { revokedAt: new Date(), content: {} },
+    });
+    if (count !== 1) throw new NotFoundException();
+    await this.audit(ownerId, 'share.revoked', id);
+  }
+
+  private async prepare(ownerId: string, assessmentId: string, dto: ShareDto) {
+    const assessment = await this.db.assessment.findFirst({
+      where: { id: assessmentId, ownerId },
+      include: { answers: true },
+    });
+    if (!assessment) throw new NotFoundException();
+    if (!assessment.result) throw new BadRequestException('Finish the check before sharing it');
+    await this.circles.membership(ownerId, dto.circleId);
+    const members = await this.db.circleMembership.findMany({
+      where: { circleId: dto.circleId, userId: { in: dto.recipientIds, not: ownerId } },
+      include: { user: { select: personSelect } },
+    });
+    if (members.length !== dto.recipientIds.length) throw new BadRequestException('Choose people in this circle');
+    return {
+      content: buildContent(assessment.action, assessment.result as unknown as Evaluation, assessment.answers, dto.scope, dto.questionIds),
+      recipients: members.map((m) => m.user),
+    };
+  }
+
+  /** The owner always; a recipient only while the share is live. Everyone else: not found. */
+  private async visible(userId: string, id: string): Promise<Review> {
+    const review = await this.db.sharedReview.findFirst({
+      where: {
+        id,
+        OR: [
+          { ownerId: userId },
+          { revokedAt: null, expiresAt: { gt: new Date() }, recipients: { some: { userId } } },
+        ],
+      },
+      include,
+    });
+    if (!review) throw new NotFoundException();
+    return review;
+  }
+
+  private view(review: Review, viewerId: string, language: Language) {
+    const mine = review.ownerId === viewerId;
+    return {
+      id: review.id,
+      mine,
+      status: review.revokedAt ? 'revoked' : review.expiresAt <= new Date() ? 'expired' : 'active',
+      expiresAt: review.expiresAt,
+      from: person(review.owner),
+      // A helper does not learn who else was asked.
+      to: mine ? review.recipients.map((r) => person(r.user)) : [],
+      content: review.revokedAt ? null : renderContent(review.content as unknown as ShareContent, language),
+      responses: review.responses
+        .filter((r) => mine || r.authorId === viewerId)
+        .map((r) => ({ from: person(r.author), verdict: r.verdict, message: r.message })),
+    };
+  }
+
+  private audit(actorId: string, type: string, subjectId: string) {
+    return this.db.auditEvent.create({ data: { actorId, type, subjectId } });
+  }
+}

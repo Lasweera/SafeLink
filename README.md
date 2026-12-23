@@ -1,0 +1,83 @@
+# SafeLink
+
+Personal digital safety companion. The baseline is *SafeLink Full Product Specification v1.0*.
+
+## Layout
+
+| Folder | What it is |
+| --- | --- |
+| `backend/` | NestJS + Prisma + PostgreSQL API, including the deterministic risk engine |
+| `app/` | Flutter app (Riverpod, GoRouter, Dio) |
+
+## Run locally (PowerShell)
+
+Start Docker Desktop first. In `backend/`:
+
+```powershell
+docker compose -f ../docker-compose.yml up -d --wait
+```
+```powershell
+npm install
+```
+```powershell
+Copy-Item .env.example .env
+```
+
+Set `JWT_SECRET` in `.env` (32 or more random characters; skip the copy if `.env` already exists). Then:
+
+```powershell
+npx prisma migrate deploy
+```
+```powershell
+npx prisma generate
+```
+```powershell
+npm run start:dev
+```
+
+API docs: http://localhost:3000/api/docs. Without `SMTP_URL`, codes are printed in the server log in development.
+
+In `app/`, with an Android emulator running:
+
+```powershell
+flutter run
+```
+
+A physical phone needs `--dart-define=API_URL=...` pointing at a server it can reach.
+
+## Tests
+
+`npm test` in `backend/` (needs the database), `flutter test` in `app/`.
+
+After changing `backend/src/protocols`, run `npm run export:protocols` so the app's bundled
+questions match, and bump `PROTOCOL_VERSION` if answers or meaning changed.
+
+## Status against the specification
+
+Built:
+- Six Safe Action protocols, versioned rules, critical overrides, explained results
+- Registration, verification, login, refresh rotation with reuse detection, password reset, sign out other devices
+- Check history, deleting checks, history off, data export, account deletion, hourly retention cleanup
+- Text and link analysis (no link is ever requested, submitted content is not stored); screenshot text is read
+  on the phone (English letters only); Android share sheet
+- Trusted Circle with scoped, expiring shares and in-app notifications
+- Reporting a harmful website, with moderator approval before it counts (`npm run grant:moderator -- address`;
+  moderation is through the API, there is no moderator screen)
+- App lock, security events, lessons with quizzes, identity check guidance, family phrase, offline recovery
+- SMTP email (set `SMTP_URL`, `MAIL_FROM`), Android release signing, CI workflow, backend Dockerfile
+
+Not built:
+- Push notifications (helpers see requests only inside the app)
+- iOS share extension; nothing has been built or run on iOS
+- A moderator screen, appeals, and an external threat-intelligence provider
+- Look-alike domain detection (needs a verified list of official domains)
+- Sharing a message analysis or an attachment with a circle
+- Official telephone numbers (none are listed until verified)
+- Android call and SMS features (spec: later phase)
+
+See [docs/before-launch.md](docs/before-launch.md), [docs/threat-model.md](docs/threat-model.md) and
+[docs/privacy-notice-draft.md](docs/privacy-notice-draft.md).
+
+Without `SMTP_URL`, development prints codes in the server log. The Sinhala and Tamil text, recovery steps,
+lessons, risk weights and detection patterns are unreviewed drafts. Registration is by email only (an
+assumption; spec 21.3 leaves it open).

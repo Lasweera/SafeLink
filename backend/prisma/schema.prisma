@@ -1,0 +1,271 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String
+  language     String   @default("en")
+  verifiedAt   DateTime?
+  createdAt    DateTime @default(now())
+
+  verification  VerificationCode?
+  sessions      Session[]
+  assessments   Assessment[]
+  sessionEvents SessionEvent[]
+  analyses      ThreatAnalysis[]
+  displayName   String?
+  memberships   CircleMembership[]
+  invitations   CircleInvitation[]
+  sharedReviews SharedReview[]
+  received      ReviewRecipient[]
+  responses     ReviewResponse[]
+  role           String         @default("user")
+  historyEnabled Boolean        @default(true)
+  passwordReset  PasswordReset?
+  notifications  Notification[]
+  reports        ThreatReport[]
+}
+
+model VerificationCode {
+  userId    String   @id @db.Uuid
+  codeHash  String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// One signed-in device. Its refresh tokens form one token family.
+model Session {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  deviceName String
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime  @default(now())
+  revokedAt  DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokens     RefreshToken[]
+
+  @@index([userId])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  sessionId String    @db.Uuid
+  tokenHash String    @unique
+  usedAt    DateTime?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  session   Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([expiresAt])
+}
+
+model SessionEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  type      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Assessment {
+  id              String    @id @default(uuid()) @db.Uuid
+  ownerId         String    @db.Uuid
+  action          String
+  protocolVersion String
+  engineVersion   String?
+  band            String?
+  result          Json?
+  createdAt       DateTime  @default(now())
+  evaluatedAt     DateTime?
+  owner           User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  answers         AssessmentAnswer[]
+  reviews         SharedReview[]
+
+  @@index([ownerId, createdAt])
+}
+
+model AssessmentAnswer {
+  assessmentId String     @db.Uuid
+  questionId   String
+  optionId     String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+
+  @@id([assessmentId, questionId])
+}
+
+/// What was found, never what was submitted (spec 9.4).
+model ThreatAnalysis {
+  id            String   @id @default(uuid()) @db.Uuid
+  ownerId       String   @db.Uuid
+  kind          String
+  band          String
+  findings      String[]
+  engineVersion String
+  feedback      String?
+  createdAt     DateTime @default(now())
+  owner         User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, createdAt])
+}
+
+model ThreatSource {
+  id         String            @id @default(uuid()) @db.Uuid
+  name       String            @unique
+  url        String?
+  indicators ThreatIndicator[]
+}
+
+/// A reviewed, expiring indicator. Only hostnames for now.
+model ThreatIndicator {
+  id         String       @id @default(uuid()) @db.Uuid
+  hostname   String
+  sourceId   String       @db.Uuid
+  verifiedAt DateTime
+  expiresAt  DateTime
+  source     ThreatSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@unique([hostname, sourceId])
+  @@index([expiresAt])
+}
+
+model TrustedCircle {
+  id          String             @id @default(uuid()) @db.Uuid
+  name        String
+  createdAt   DateTime           @default(now())
+  members     CircleMembership[]
+  invitations CircleInvitation[]
+  reviews     SharedReview[]
+}
+
+/// Membership alone never grants access to anyone's assessments (spec 9.6).
+model CircleMembership {
+  circleId String        @db.Uuid
+  userId   String        @db.Uuid
+  role     String
+  joinedAt DateTime      @default(now())
+  circle   TrustedCircle @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([circleId, userId])
+  @@index([userId])
+}
+
+model CircleInvitation {
+  id          String        @id @default(uuid()) @db.Uuid
+  circleId    String        @db.Uuid
+  invitedById String        @db.Uuid
+  tokenHash   String        @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  circle      TrustedCircle @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  invitedBy   User          @relation(fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@index([circleId])
+  @@index([expiresAt])
+}
+
+model SharedReview {
+  id           String            @id @default(uuid()) @db.Uuid
+  ownerId      String            @db.Uuid
+  circleId     String            @db.Uuid
+  assessmentId String            @db.Uuid
+  scope        String
+  /// Snapshot of exactly what the owner previewed, as ids. Emptied on revocation.
+  content      Json
+  requestKey   String
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  createdAt    DateTime          @default(now())
+  owner        User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  circle       TrustedCircle     @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  assessment   Assessment        @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  recipients   ReviewRecipient[]
+  responses    ReviewResponse[]
+
+  @@unique([ownerId, requestKey])
+  @@index([expiresAt])
+}
+
+model ReviewRecipient {
+  reviewId String       @db.Uuid
+  userId   String       @db.Uuid
+  review   SharedReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([reviewId, userId])
+  @@index([userId])
+}
+
+model ReviewResponse {
+  id         String       @id @default(uuid()) @db.Uuid
+  reviewId   String       @db.Uuid
+  authorId   String       @db.Uuid
+  verdict    String
+  message    String
+  requestKey String
+  createdAt  DateTime     @default(now())
+  review     SharedReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  author     User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@unique([authorId, requestKey])
+  @@index([reviewId])
+}
+
+/// Who did what to which record. Never holds content.
+model AuditEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String   @db.Uuid
+  type      String
+  subjectId String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  @@index([subjectId, createdAt])
+}
+
+model PasswordReset {
+  userId    String   @id @db.Uuid
+  codeHash  String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// In-app only. Holds a type and an id, never content.
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  type      String
+  subjectId String    @db.Uuid
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+/// A user's explicit submission. Separate from private assessments (spec 9.5).
+model ThreatReport {
+  id          String    @id @default(uuid()) @db.Uuid
+  reporterId  String    @db.Uuid
+  hostname    String
+  category    String
+  note        String
+  status      String    @default("pending")
+  createdAt   DateTime  @default(now())
+  decidedAt   DateTime?
+  decidedById String?   @db.Uuid
+  reporter    User      @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+}

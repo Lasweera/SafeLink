@@ -1,0 +1,185 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'core/app_lock.dart';
+import 'core/providers.dart';
+import 'core/share.dart';
+import 'core/theme.dart';
+import 'features/analysis/analyse.dart';
+import 'features/auth/sign_in.dart';
+import 'features/check/assessment.dart';
+import 'features/check/question_flow.dart';
+import 'features/circle/circle.dart';
+import 'features/circle/join.dart';
+import 'features/circle/review.dart';
+import 'features/circle/share.dart';
+import 'features/home/home.dart';
+import 'features/learning/learning.dart';
+import 'features/notifications/notifications.dart';
+import 'features/privacy/privacy.dart';
+import 'features/reports/report.dart';
+import 'features/security/security.dart';
+import 'features/verify/verify.dart';
+import 'features/onboarding/onboarding.dart';
+import 'features/profile/profile.dart';
+import 'features/recovery/recovery.dart';
+import 'l10n/app_localizations.dart';
+
+GoRouter _router(bool onboarded) {
+  StatefulShellBranch tab(String path, WidgetBuilder build) =>
+      StatefulShellBranch(
+        routes: [GoRoute(path: path, builder: (context, _) => build(context))],
+      );
+
+  return GoRouter(
+    initialLocation: onboarded ? '/home' : '/welcome',
+    routes: [
+      GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, _, shell) => _Tabs(shell: shell),
+        branches: [
+          tab('/home', (_) => const HomeScreen()),
+          tab('/check', (_) => const CheckScreen()),
+          tab('/circle', (_) => const CircleScreen()),
+          tab('/learn', (_) => const LearnScreen()),
+          tab('/profile', (_) => const ProfileScreen()),
+        ],
+      ),
+      GoRoute(
+        path: '/check/:action',
+        builder: (_, s) =>
+            QuestionFlowScreen(action: s.pathParameters['action']!),
+      ),
+      GoRoute(
+        path: '/draft/:action',
+        builder: (_, s) => AssessmentScreen(
+          action: s.pathParameters['action']!,
+          sendNow: s.uri.queryParameters['send'] == '1',
+        ),
+      ),
+      GoRoute(path: '/recovery', builder: (_, _) => const RecoveryScreen()),
+      GoRoute(
+        path: '/recovery/:id',
+        builder: (_, s) => ChecklistScreen(guideId: s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/analyse', builder: (_, _) => const AnalyseScreen()),
+      GoRoute(path: '/join', builder: (_, _) => const JoinScreen()),
+      GoRoute(
+        path: '/share/:id',
+        builder: (_, s) => ShareScreen(assessmentId: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/review/:id',
+        builder: (_, s) => ReviewScreen(reviewId: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(path: '/security', builder: (_, _) => const SecurityScreen()),
+      GoRoute(path: '/privacy', builder: (_, _) => const PrivacyScreen()),
+      GoRoute(
+        path: '/delete-account',
+        builder: (_, _) => const DeleteAccountScreen(),
+      ),
+      GoRoute(path: '/report', builder: (_, _) => const ReportScreen()),
+      GoRoute(path: '/verify', builder: (_, _) => const VerifyScreen()),
+      GoRoute(
+        path: '/reset-password',
+        builder: (_, _) => const ResetPasswordScreen(),
+      ),
+      GoRoute(
+        path: '/result/:id',
+        builder: (_, s) => PastResultScreen(id: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/lesson/:id',
+        builder: (_, s) => LessonScreen(id: s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
+    ],
+  );
+}
+
+class _Tabs extends ConsumerWidget {
+  const _Tabs({required this.shell});
+
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      body: shell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: shell.currentIndex,
+        onDestinationSelected: (i) {
+          // Sharing can change on other people's phones, so fetch it again.
+          if (i == 2) ref.invalidate(circleDataProvider);
+          if (i == 0) {
+            ref.invalidate(notificationsProvider);
+            ref.invalidate(historyProvider);
+          }
+          shell.goBranch(i, initialLocation: i == shell.currentIndex);
+        },
+        destinations: [
+          for (final (icon, label) in [
+            (Icons.home_outlined, l.tabHome),
+            (Icons.fact_check_outlined, l.tabCheck),
+            (Icons.group_outlined, l.tabCircle),
+            (Icons.school_outlined, l.tabLearn),
+            (Icons.person_outline, l.tabProfile),
+          ])
+            NavigationDestination(icon: Icon(icon), label: label),
+        ],
+      ),
+    );
+  }
+}
+
+class SafeLinkApp extends ConsumerStatefulWidget {
+  const SafeLinkApp({super.key});
+
+  @override
+  ConsumerState<SafeLinkApp> createState() => _SafeLinkAppState();
+}
+
+class _SafeLinkAppState extends ConsumerState<SafeLinkApp> {
+  late final _routes = _router(ref.read(storeProvider).language != null);
+
+  @override
+  void initState() {
+    super.initState();
+    listenForSharedText(_receive);
+  }
+
+  /// Shared content only fills the input. Nothing is sent without a preview.
+  void _receive(String text) {
+    if (!mounted) return;
+    ref.read(sharedTextProvider.notifier).set(text);
+    // Before onboarding it waits until the screen is opened.
+    if (ref.read(storeProvider).language != null &&
+        _routes.state.uri.path != '/analyse') {
+      _routes.push('/analyse');
+    }
+  }
+
+  @override
+  void dispose() {
+    _routes.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+    onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+    debugShowCheckedModeBanner: false,
+    theme: safeLinkTheme(),
+    locale: Locale(ref.watch(languageProvider)),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    routerConfig: _routes,
+    builder: (context, child) => LockGate(child: child!),
+  );
+}
