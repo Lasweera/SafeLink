@@ -652,4 +652,29 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get noNotifications =>
       'உங்கள் உதவியாளர் இதை SafeLink இல் பார்ப்பார், ஆனால் அவர்களின் தொலைபேசி எச்சரிக்காது. செயலியைத் திறக்கச் சொல்லுங்கள்.';
+
+  @override
+  String get moderation => 'மதிப்பீடு';
+
+  @override
+  String get pendingReports => 'ஆய்வுக்குக் காத்திருக்கும் புகார்கள்';
+
+  @override
+  String get listFor => 'இந்தத் தளத்தைப் பட்டியலிடும் காலம்';
+
+  @override
+  String get approve => 'அங்கீகரி';
+
+  @override
+  String get reject => 'நிராகரி';
+
+  @override
+  String get approveConfirm =>
+      'இந்தத் தளம் தீங்கானது என அனைவரையும் எச்சரிக்கவா? நீங்கள் சரிபார்த்ததை மட்டுமே அங்கீகரிக்கவும்.';
+
+  @override
+  String get listedSites => 'பட்டியலிடப்பட்ட தளங்கள்';
+
+  @override
+  String get removeListing => 'இந்தத் தளத்தைப் பற்றிய எச்சரிக்கையை நிறுத்தவா?';
 }

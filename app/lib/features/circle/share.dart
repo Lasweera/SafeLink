@@ -12,9 +12,15 @@ import 'common.dart';
 
 /// Choose, preview, then share. Nothing leaves without the preview (CIR-03).
 class ShareScreen extends ConsumerStatefulWidget {
-  const ShareScreen({super.key, required this.assessmentId});
+  const ShareScreen({
+    super.key,
+    required this.subjectId,
+    this.analysis = false,
+  });
 
-  final String assessmentId;
+  /// A guided check, or with [analysis] a message or link check.
+  final String subjectId;
+  final bool analysis;
 
   @override
   ConsumerState<ShareScreen> createState() => _ShareState();
@@ -62,8 +68,11 @@ class _ShareState extends ConsumerState<ShareScreen> {
       'expiresInHours': _days * 24,
     };
     await _run((api) async {
-      final preview = await api.previewShare(
-        widget.assessmentId,
+      final send = widget.analysis
+          ? api.previewAnalysisShare
+          : api.previewShare;
+      final preview = await send(
+        widget.subjectId,
         request,
         ref.read(languageProvider),
       );
@@ -79,11 +88,12 @@ class _ShareState extends ConsumerState<ShareScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.analysis) return;
     // The questions of this check, for choosing which answers to include.
     Future.microtask(() async {
       try {
         final api = ref.read(apiProvider);
-        final action = await api.assessmentAction(widget.assessmentId);
+        final action = await api.assessmentAction(widget.subjectId);
         if (mounted) setState(() => _action = action);
       } catch (_) {
         // Summary and full sharing still work without the question list.
@@ -207,11 +217,10 @@ class _ShareState extends ConsumerState<ShareScreen> {
               onPressed: _busy
                   ? null
                   : () => _run((api) async {
-                      await api.share(
-                        widget.assessmentId,
-                        _request!,
-                        _requestKey,
-                      );
+                      final send = widget.analysis
+                          ? api.shareAnalysis
+                          : api.share;
+                      await send(widget.subjectId, _request!, _requestKey);
                       ref.invalidate(circleDataProvider);
                       if (context.mounted) context.go('/circle');
                     }),

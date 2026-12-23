@@ -34,8 +34,7 @@ jobs:
       - run: npx prisma migrate deploy
       - run: npm run build
       - run: npm test -- --runInBand
-      # Known high findings sit in the Prisma CLI's dependencies; the fix is a major upgrade.
-      - run: npm audit --omit=dev --audit-level=critical
+      - run: npm audit --omit=dev --audit-level=high
 
   app:
     runs-on: ubuntu-latest

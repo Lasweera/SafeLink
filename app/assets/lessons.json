@@ -162,5 +162,87 @@
    }
   ],
   "answer": 0
+ },
+ {
+  "id": "job",
+  "title": {
+   "en": "The easy online job",
+   "si": "පහසු මාර්ගගත රැකියාව",
+   "ta": "எளிதான இணைய வேலை"
+  },
+  "scenario": {
+   "en": "A message offers good daily pay for simple tasks. After a few days you are asked to deposit money to unlock your earnings.",
+   "si": "සරල වැඩ සඳහා දිනපතා හොඳ ගෙවීමක් පොරොන්දු වන පණිවිඩයක් එයි. දින කිහිපයකට පසු ඔබේ ඉපැයීම් ලබාගැනීමට මුදල් තැන්පත් කරන්නැයි ඉල්ලයි.",
+   "ta": "எளிய பணிகளுக்கு நல்ல தினசரி ஊதியம் என்று செய்தி வருகிறது. சில நாட்களுக்குப் பிறகு வருமானத்தைப் பெற பணம் செலுத்தச் சொல்கிறார்கள்."
+  },
+  "explanation": {
+   "en": "Paying to receive your own pay is the trap. Each payment is followed by another.",
+   "si": "ඔබේම වැටුප ලැබීමට ගෙවීම උගුලයි. එක් ගෙවීමකට පසු තවත් එකක් එයි.",
+   "ta": "உங்கள் ஊதியத்தைப் பெற பணம் கட்டுவதே பொறி. ஒவ்வொரு கட்டணத்துக்குப் பின் இன்னொன்று வரும்."
+  },
+  "question": {
+   "en": "What is the warning sign?",
+   "si": "අනතුරු ලකුණ කුමක්ද?",
+   "ta": "எச்சரிக்கை அறிகுறி எது?"
+  },
+  "options": [
+   {
+    "en": "The work is done online",
+    "si": "වැඩ මාර්ගගතව කිරීම",
+    "ta": "வேலை இணையத்தில் செய்யப்படுவது"
+   },
+   {
+    "en": "You must pay before you are paid",
+    "si": "ගෙවීමක් ලැබීමට පෙර ඔබ ගෙවිය යුතු වීම",
+    "ta": "ஊதியம் பெறும் முன் நீங்கள் பணம் கட்ட வேண்டும்"
+   },
+   {
+    "en": "They send messages in the evening",
+    "si": "සවස පණිවිඩ එවීම",
+    "ta": "மாலையில் செய்தி அனுப்புவது"
+   }
+  ],
+  "answer": 1
+ },
+ {
+  "id": "investment",
+  "title": {
+   "en": "The guaranteed return",
+   "si": "සහතික ලාභය",
+   "ta": "உறுதியான லாபம்"
+  },
+  "scenario": {
+   "en": "A group chat shows members earning quickly. An organiser promises your money will double within a month.",
+   "si": "සමූහ කතාබහක සාමාජිකයන් ඉක්මනින් උපයන බව පෙන්වයි. මාසයක් ඇතුළත ඔබේ මුදල දෙගුණ වන බව සංවිධායකයෙක් පොරොන්දු වේ.",
+   "ta": "ஒரு குழு உரையாடலில் உறுப்பினர்கள் விரைவாக சம்பாதிப்பதாகக் காட்டுகிறார்கள். ஒரு மாதத்தில் பணம் இரட்டிப்பாகும் என ஒருங்கிணைப்பாளர் உறுதியளிக்கிறார்."
+  },
+  "explanation": {
+   "en": "No real investment can guarantee that. The screenshots and happy members can be faked.",
+   "si": "සැබෑ ආයෝජනයකට එසේ සහතික විය නොහැක. තිරරූ සහ සතුටු සාමාජිකයන් ව්‍යාජ විය හැක.",
+   "ta": "உண்மையான முதலீடு அப்படி உறுதியளிக்க முடியாது. திரைப்பிடிப்புகளும் மகிழ்ச்சியான உறுப்பினர்களும் போலியாக இருக்கலாம்."
+  },
+  "question": {
+   "en": "What should you do first?",
+   "si": "ඔබ මුලින්ම කළ යුත්තේ කුමක්ද?",
+   "ta": "முதலில் என்ன செய்ய வேண்டும்?"
+  },
+  "options": [
+   {
+    "en": "Invest a little to test it",
+    "si": "පරීක්ෂා කිරීමට ටිකක් ආයෝජනය කරන්න",
+    "ta": "சோதிக்கச் சிறிது முதலீடு செய்யவும்"
+   },
+   {
+    "en": "Ask the group members if it works",
+    "si": "එය ක්‍රියා කරන්නේදැයි සමූහයෙන් අසන්න",
+    "ta": "குழு உறுப்பினர்களிடம் கேட்கவும்"
+   },
+   {
+    "en": "Check with the official regulator that the company is authorised",
+    "si": "සමාගමට අවසර ඇත්දැයි නිල නියාමකයාගෙන් තහවුරු කරගන්න",
+    "ta": "நிறுவனம் அங்கீகரிக்கப்பட்டதா என அதிகாரப்பூர்வ ஒழுங்குமுறையாளரிடம் சரிபார்க்கவும்"
+   }
+  ],
+  "answer": 2
  }
 ]

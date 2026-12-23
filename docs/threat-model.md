@@ -18,7 +18,7 @@ the family phrase (device only) and submitted reports.
 | Helper keeps shared content | Preview before sharing, expiry, revoke | A screenshot cannot be prevented |
 | Fake advice from a helper | Only invited members can respond | A compromised helper account |
 | Malicious links in input | No link is ever opened or fetched | |
-| Poisoned threat list | Only a moderator creates indicators; they expire; audited | One moderator can decide alone; no appeal route |
+| Poisoned threat list | Only a moderator creates indicators; they expire; audited | One moderator can decide alone; no appeal route for site owners |
 | Report spam | Signed-in only, throttled, hostname only | |
 | Lost or borrowed phone | Optional app lock; tokens in Keystore or Keychain | Screenshots and the app switcher preview are not blocked |
 | Sensitive data in logs | Message text is not logged or stored | Confirm at the hosting and proxy layer |

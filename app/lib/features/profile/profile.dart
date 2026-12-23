@@ -13,6 +13,12 @@ final signedInProvider = FutureProvider.autoDispose((ref) {
   return ref.read(apiProvider).signedIn;
 });
 
+/// The server enforces the role; this only decides whether to show the entry.
+final moderatorProvider = FutureProvider.autoDispose((ref) async {
+  ref.watch(sessionProvider);
+  return (await ref.read(apiProvider).me())['role'] == 'moderator';
+}, retry: (_, _) => null);
+
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -31,6 +37,8 @@ class ProfileScreen extends ConsumerWidget {
           (Icons.notifications_outlined, l.notifications, '/notifications'),
           (Icons.person_search_outlined, l.verifyIdentity, '/verify'),
           (Icons.flag_outlined, l.reportThreat, '/report'),
+          if (ref.watch(moderatorProvider).value == true)
+            (Icons.gavel_outlined, l.moderation, '/moderation'),
         ])
           ListTile(
             leading: Icon(icon),

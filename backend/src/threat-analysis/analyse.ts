@@ -3,7 +3,7 @@ import { Band, BAND_LABEL } from '../risk-engine/risk-engine';
 import { extractLinks, inspectLink, inspectText, isReadable, Link } from './detectors';
 import { FindingDefinition, FindingId, FINDINGS } from './findings';
 
-export const ANALYSIS_VERSION = '1.0.0';
+export const ANALYSIS_VERSION = '1.1.0';
 
 export type Input = { kind: 'text'; text: string } | { kind: 'url'; link: Link };
 

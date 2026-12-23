@@ -1,3 +1,4 @@
+import { inspectText } from './detectors';
 import { analyse } from './analyse';
 import { extractLinks, parseLink } from './detectors';
 
@@ -62,5 +63,28 @@ describe('link analysis', () => {
     expect(parseLink('file:///etc/passwd')).toBeNull();
     expect(parseLink('javascript:alert(1)')).toBeNull();
     expect(extractLinks('Write to nimal@example.com today')).toEqual([]);
+  });
+});
+
+describe('delivery-fee pressure and requests for details', () => {
+  const found = (text: string) => inspectText(text);
+
+  it('flags them', () => {
+    expect(found('Your parcel is held. Pay the delivery fee today.')).toEqual(expect.arrayContaining(['urgency', 'payment_request']));
+    expect(found('Final notice: your electricity will be disconnected.')).toContain('urgency');
+    expect(found('Please enter your card details to release the package.')).toContain('details_request');
+    expect(found('Send a copy of your NIC and bank details.')).toContain('details_request');
+  });
+
+  it('leaves ordinary messages and warnings alone', () => {
+    for (const text of [
+      'See you today at the office for lunch.',
+      'Never share your card details with anyone.',
+      'We will never ask you to send your bank details.',
+      'We will never ask you to share your OTP.',
+      'Your monthly statement is ready to view in the app.',
+    ]) {
+      expect(found(text)).toEqual([]);
+    }
   });
 });

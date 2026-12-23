@@ -247,5 +247,13 @@
    }
   }
  },
- "noNotifications": "Your helper sees this in SafeLink, but their phone will not alert them. Tell them to open the app."
+ "noNotifications": "Your helper sees this in SafeLink, but their phone will not alert them. Tell them to open the app.",
+ "moderation": "Moderation",
+ "pendingReports": "Reports waiting for review",
+ "listFor": "List this site for",
+ "approve": "Approve",
+ "reject": "Reject",
+ "approveConfirm": "Warn everyone that this site is harmful? Approve only what you have checked.",
+ "listedSites": "Listed sites",
+ "removeListing": "Stop warning about this site?"
 }

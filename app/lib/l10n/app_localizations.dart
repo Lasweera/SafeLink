@@ -1263,6 +1263,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your helper sees this in SafeLink, but their phone will not alert them. Tell them to open the app.'**
   String get noNotifications;
+
+  /// No description provided for @moderation.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation'**
+  String get moderation;
+
+  /// No description provided for @pendingReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports waiting for review'**
+  String get pendingReports;
+
+  /// No description provided for @listFor.
+  ///
+  /// In en, this message translates to:
+  /// **'List this site for'**
+  String get listFor;
+
+  /// No description provided for @approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @approveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn everyone that this site is harmful? Approve only what you have checked.'**
+  String get approveConfirm;
+
+  /// No description provided for @listedSites.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed sites'**
+  String get listedSites;
+
+  /// No description provided for @removeListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop warning about this site?'**
+  String get removeListing;
 }
 
 class _AppLocalizationsDelegate

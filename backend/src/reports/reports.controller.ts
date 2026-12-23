@@ -1,4 +1,4 @@
-import { BadRequestException, Body, CanActivate, Controller, ExecutionContext, ForbiddenException, Get, HttpCode, Injectable, NotFoundException, Param, ParseUUIDPipe, Post, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, CanActivate, Controller, Delete, ExecutionContext, ForbiddenException, Get, HttpCode, Injectable, NotFoundException, Param, ParseUUIDPipe, Post, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { Equals, IsIn, IsInt, IsString, Length, Max, Min } from 'class-validator';
 import { AuthGuard, CurrentUser, Principal } from '../auth/auth.guard';
@@ -65,12 +65,12 @@ export class ReportsController {
   }
 }
 
-@Controller('moderation/reports')
+@Controller('moderation')
 @UseGuards(AuthGuard, ModeratorGuard)
 export class ModerationController {
   constructor(private readonly db: PrismaService) {}
 
-  @Get()
+  @Get('reports')
   pending() {
     return this.db.threatReport.findMany({
       where: { status: 'pending' },
@@ -81,7 +81,7 @@ export class ModerationController {
   }
 
   /** Only a moderator's decision turns a report into an indicator, and it expires. */
-  @Post(':id/decision')
+  @Post('reports/:id/decision')
   @HttpCode(204)
   async decide(@CurrentUser() user: Principal, @Param('id', ParseUUIDPipe) id: string, @Body() dto: DecisionDto) {
     const report = await this.db.threatReport.findFirst({ where: { id, status: 'pending' } });
@@ -102,5 +102,25 @@ export class ModerationController {
       }
       await tx.auditEvent.create({ data: { actorId: user.userId, type: `report.${dto.decision}`, subjectId: id } });
     });
+  }
+
+  @Get('indicators')
+  async indicators() {
+    const rows = await this.db.threatIndicator.findMany({
+      where: { expiresAt: { gt: new Date() } },
+      include: { source: true },
+      orderBy: { verifiedAt: 'desc' },
+      take: 200,
+    });
+    return rows.map((r) => ({ id: r.id, hostname: r.hostname, source: r.source.name, expiresAt: r.expiresAt }));
+  }
+
+  /** Takes a wrongly listed site off the list at once. */
+  @Delete('indicators/:id')
+  @HttpCode(204)
+  async withdraw(@CurrentUser() user: Principal, @Param('id', ParseUUIDPipe) id: string) {
+    const { count } = await this.db.threatIndicator.deleteMany({ where: { id } });
+    if (count !== 1) throw new NotFoundException();
+    await this.db.auditEvent.create({ data: { actorId: user.userId, type: 'indicator.withdrawn', subjectId: id } });
   }
 }

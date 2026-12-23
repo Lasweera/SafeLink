@@ -24,7 +24,10 @@ class FakeApi extends Api {
   final deleted = <String>[];
 
   @override
-  Future<Map<String, dynamic>> me() async => {'historyEnabled': true};
+  Future<Map<String, dynamic>> me() async => {
+    'historyEnabled': true,
+    'role': role,
+  };
 
   @override
   Future<List<Map<String, dynamic>>> history() async => [
@@ -41,6 +44,36 @@ class FakeApi extends Api {
 
   @override
   Future<List<Map<String, dynamic>>> notifications() async => [];
+
+  String role = 'user';
+  final decisions = <(String, bool, int)>[];
+
+  @override
+  Future<List<Map<String, dynamic>>> pendingReports() async => [
+    if (decisions.isEmpty)
+      {'id': 'r9', 'hostname': 'bad.example', 'category': 'job', 'note': ''},
+  ];
+
+  @override
+  Future<List<Map<String, dynamic>>> indicators() async => [];
+
+  @override
+  Future<void> decideReport(String id, bool approve, int days) async =>
+      decisions.add((id, approve, days));
+
+  @override
+  Future<Map<String, dynamic>> previewAnalysisShare(
+    String analysisId,
+    Map<String, Object> share,
+    String language,
+  ) async => previewShare(analysisId, share, language);
+
+  @override
+  Future<void> shareAnalysis(
+    String analysisId,
+    Map<String, Object> share,
+    String requestKey,
+  ) async => shared.add({...share, 'analysisId': analysisId});
 
   static const helper = {'id': 'h', 'name': 'Amma', 'email': 'a***@x.test'};
   static const content = {
@@ -370,6 +403,36 @@ void main() {
     expect(store.doneLessons, isEmpty);
     await tap(tester, 'Hang up and call the number on your card');
     expect(store.doneLessons, {'otp'});
+  });
+
+  testWidgets('a message check is shared only after the preview', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Check a message or link');
+    await tester.enterText(find.byType(TextField), 'Send your OTP now');
+    await tap(tester, 'Preview');
+    await tap(tester, 'Analyse');
+    await tap(tester, 'Ask someone I trust');
+    await tap(tester, 'Amma (a***@x.test)');
+    await tap(tester, 'Preview');
+    expect(api.shared, isEmpty);
+    await tap(tester, 'Share');
+    expect(api.shared.single['analysisId'], '1');
+  });
+
+  testWidgets('a moderator approves a report only after confirming', (
+    tester,
+  ) async {
+    await pump(tester);
+    api.role = 'moderator';
+    await tap(tester, 'Profile');
+    await tap(tester, 'Moderation');
+    await tap(tester, 'Approve');
+    expect(api.decisions, isEmpty);
+    await tester.tap(find.text('Approve').last);
+    await tester.pumpAndSettle();
+    expect(api.decisions, [('r9', true, 30)]);
   });
 
   test('redaction hides codes and card numbers but keeps links', () {

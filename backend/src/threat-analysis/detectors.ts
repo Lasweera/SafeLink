@@ -47,7 +47,7 @@ export function inspectLink(link: Link): FindingId[] {
 
 // Warnings such as "never share your OTP" are removed before looking for a request.
 const WARNINGS = [
-  /\b(?:do not|don'?t|never|will never)\s+(?:\w+\s+){0,3}?(?:share|tell|send|give|disclose|ask(?: you)?(?: for)?)\b/g,
+  /\b(?:do not|don'?t|never|will never)\s+(?:\w+\s+){0,3}?(?:share|tell|send|give|disclose|ask(?: you)?(?: (?:for|to \w+))?)\b/g,
   /(?:share|tell|send|give)\s+(?:\w+\s+){0,3}?with (?:anyone|no ?one)/g,
   /(?:බෙදා ?නොගන්න|නොකියන්න|නොදෙන්න|නොයවන්න)/g,
   /(?:பகிர|சொல்ல|கொடுக்க|அனுப்ப)\s*வேண்டாம்/g,
@@ -56,7 +56,7 @@ const CODE_WORD = /\b(?:otp|pin|password|passcode|cvv|verification code|security
 const ASK = /\b(?:send|share|tell|reply|give|enter|provide|confirm|forward|submit|evanna|ewanna|kiyanna|denna|anuppu|anuppunga|sollunga)\b|එවන්න|කියන්න|දෙන්න|ඇතුළත් කරන්න|அனுப்ப|சொல்ல|கொடு|உள்ளிட/;
 
 const PATTERNS: [FindingId, RegExp][] = [
-  ['urgency', /\b(?:urgent(?:ly)?|immediately|right now|act now|within \d+ ?(?:minutes?|hours?|hrs?)|expires? (?:today|soon)|last chance|(?:account|card|sim)\b[^.!?\n]{0,30}\b(?:block(?:ed)?|suspend(?:ed)?|clos(?:ed)?|deactivat\w*)|ikmanin|udaney?|seekiram)\b|දැන්ම|හදිසි|ඉක්මනින්|உடனடியாக|உடனே|அவசர/],
+  ['urgency', /\b(?:urgent(?:ly)?|immediately|right now|act now|within \d+ ?(?:minutes?|hours?|hrs?)|expires? (?:today|soon)|last chance|(?:account|card|sim)\b[^.!?\n]{0,30}\b(?:block(?:ed)?|suspend(?:ed)?|clos(?:ed)?|deactivat\w*)|ikmanin|udaney?|seekiram|final (?:notice|warning)|before (?:midnight|it is too late)|or (?:it|your \w+) will be (?:returned|cancelled|canceled|blocked|suspended|closed))\b|\b(?:pay|send|transfer|verify|confirm|update|claim|click)\b[^.!?\n]{0,50}\b(?:today|tonight|now)\b|අදම|இன்றே|දැන්ම|හදිසි|ඉක්මනින්|உடனடியாக|உடனே|அவசர/],
   ['secrecy', /\b(?:do not|don'?t) tell (?:anyone|anybody|your)|\bkeep (?:this|it) (?:a )?secret|\bconfidential between us|කාටවත් කියන්න එපා|රහසක්|யாரிடமும் சொல்ல|இரகசிய|ரகசிய/],
   ['remote_access_app', /\b(?:any ?desk|team ?viewer|quick ?support|rust ?desk|air ?droid|screen[- ]?shar(?:e|ing))\b|තිරය බෙදා|திரைப் பகிர/],
   ['payment_request', /\b(?:send|transfer|deposit|pay)\b[^.!?\n]{0,40}(?:\b(?:money|fee|charge|amount|rs\.?|lkr|rupees|advance)\b|රු)|\b(?:salli|kaasu|panam) (?:evanna|ewanna|danna|anuppu)|මුදල්[^.!?\n]{0,30}(?:එවන්න|ගෙවන්න|දාන්න)|ගාස්තුවක්[^.!?\n]{0,20}ගෙවන්න|பணம்[^.!?\n]{0,30}(?:அனுப்ப|செலுத்த)|கட்டணம்[^.!?\n]{0,20}செலுத்த/],
@@ -64,16 +64,19 @@ const PATTERNS: [FindingId, RegExp][] = [
   ['too_good_offer', /\b(?:you (?:have )?won|lottery|jackpot|claim your (?:prize|reward)|(?:part[- ]?time|online) job[^.!?\n]{0,50}(?:earn|daily|salary)|earn [^.!?\n]{0,25}(?:per day|daily)|guaranteed (?:returns?|profit|income)|double your money)\b|ඔබ දිනා|ත්‍යාගයක් දිනා|பரிசு வென்ற|நீங்கள் வென்ற/],
 ];
 
+const DETAILS = /\b(?:send|share|tell|reply|give|enter|provide|confirm|submit|update|verify)\b[^.!?\n]{0,40}\b(?:card (?:number|details)|nic(?: number| copy)?|national id(?:entity)?(?: card)?|bank details|account (?:number|details)|date of birth|login details)\b|(?:කාඩ්පත් විස්තර|ජාතික හැඳුනුම්පත|ගිණුම් විස්තර)[^.!?\n]{0,30}(?:එවන්න|කියන්න|දෙන්න|ඇතුළත් කරන්න)|(?:அட்டை விவரங்கள்|அடையாள அட்டை|கணக்கு விவரங்கள்)[^.!?\n]{0,30}(?:அனுப்ப|சொல்ல|கொடு|உள்ளிட)/;
+
 export function inspectText(text: string): FindingId[] {
   // Zero-width characters are used to slip past matching.
   const clean = text.normalize('NFC').toLowerCase().replace(/\u200b|\u200c|\u200d|\ufeff/g, '');
   const patterns = PATTERNS.map(([id, p]) => [id, new RegExp(p.source.replace(/\u200d/g, ''))] as const);
   const found = new Set<FindingId>(patterns.filter(([, p]) => p.test(clean)).map(([id]) => id));
-  const asksForCode = clean
+  const requests = clean
     .split(/[.!?\n]+/)
-    .map((sentence) => WARNINGS.reduce((s, w) => s.replace(w, ' '), sentence))
-    .some((sentence) => CODE_WORD.test(sentence) && ASK.test(sentence));
-  if (asksForCode) found.add('code_request');
+    .map((sentence) => WARNINGS.reduce((s, w) => s.replace(w, ' '), sentence));
+  if (requests.some((sentence) => CODE_WORD.test(sentence) && ASK.test(sentence))) found.add('code_request');
+  const details = new RegExp(DETAILS.source.replace(/\u200d/g, ''));
+  if (requests.some((sentence) => details.test(sentence))) found.add('details_request');
   return [...found];
 }
 

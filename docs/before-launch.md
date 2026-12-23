@@ -12,7 +12,7 @@
 - [ ] Native-speaker review of all Sinhala and Tamil text, including `recovery.json` and `lessons.json`
 - [ ] Verify and date recovery steps, official websites and any telephone numbers
 - [ ] A scenario corpus to tune detection and risk weights
-- [ ] Upgrade Prisma to clear 4 high audit findings in its CLI dependencies, then tighten the CI audit level
+- [ ] Drop the `effect` and `deepmerge-ts` overrides in `backend/package.json` once Prisma ships patched versions
 - [ ] Independent security test; review `threat-model.md`
 - [ ] Privacy policy, terms, age limit, legal review
 - [ ] Pilot with real users

@@ -6,13 +6,15 @@ import { Evaluation } from '../risk-engine/risk-engine';
 import { RespondDto, ShareDto } from './circles.dto';
 import { CirclesService } from './circles.service';
 import { person, personSelect } from './people';
-import { buildContent, renderContent, ShareContent } from './share-content';
+import { buildAnalysisContent, buildContent, renderContent, ShareContent } from './share-content';
 
 const include = {
   owner: { select: personSelect },
   recipients: { include: { user: { select: personSelect } } },
   responses: { include: { author: { select: personSelect } }, orderBy: { createdAt: 'asc' } },
 } satisfies Prisma.SharedReviewInclude;
+
+export type Subject = { assessmentId: string } | { analysisId: string };
 
 type Review = Prisma.SharedReviewGetPayload<{ include: typeof include }>;
 
@@ -23,25 +25,25 @@ const hideNumbers = (text: string) => text.replace(/\d(?:[ -]?\d){3,}/g, '••
 export class ReviewsService {
   constructor(private readonly db: PrismaService, private readonly circles: CirclesService) {}
 
-  async preview(ownerId: string, assessmentId: string, dto: ShareDto, language: Language) {
-    const { content, recipients } = await this.prepare(ownerId, assessmentId, dto);
+  async preview(ownerId: string, subject: Subject, dto: ShareDto, language: Language) {
+    const { content, recipients } = await this.prepare(ownerId, subject, dto);
     return { to: recipients.map(person), expiresInHours: dto.expiresInHours, content: renderContent(content, language) };
   }
 
   /** The request key makes a retried share return the first one instead of a copy. */
-  async share(ownerId: string, assessmentId: string, dto: ShareDto, requestKey: string) {
+  async share(ownerId: string, subject: Subject, dto: ShareDto, requestKey: string) {
     const where = { ownerId_requestKey: { ownerId, requestKey } };
     const earlier = await this.db.sharedReview.findUnique({ where });
     if (earlier) return { id: earlier.id };
 
-    const { content, recipients } = await this.prepare(ownerId, assessmentId, dto);
+    const { content, recipients } = await this.prepare(ownerId, subject, dto);
     const review = await this.db.sharedReview.upsert({
       where,
       update: {},
       create: {
         ownerId,
         requestKey,
-        assessmentId,
+        ...subject,
         circleId: dto.circleId,
         scope: dto.scope,
         content: { ...content },
@@ -104,23 +106,31 @@ export class ReviewsService {
     await this.audit(ownerId, 'share.revoked', id);
   }
 
-  private async prepare(ownerId: string, assessmentId: string, dto: ShareDto) {
-    const assessment = await this.db.assessment.findFirst({
-      where: { id: assessmentId, ownerId },
-      include: { answers: true },
-    });
-    if (!assessment) throw new NotFoundException();
-    if (!assessment.result) throw new BadRequestException('Finish the check before sharing it');
+  private async prepare(ownerId: string, subject: Subject, dto: ShareDto) {
+    const content = await this.content(ownerId, subject, dto);
     await this.circles.membership(ownerId, dto.circleId);
     const members = await this.db.circleMembership.findMany({
       where: { circleId: dto.circleId, userId: { in: dto.recipientIds, not: ownerId } },
       include: { user: { select: personSelect } },
     });
     if (members.length !== dto.recipientIds.length) throw new BadRequestException('Choose people in this circle');
-    return {
-      content: buildContent(assessment.action, assessment.result as unknown as Evaluation, assessment.answers, dto.scope, dto.questionIds),
-      recipients: members.map((m) => m.user),
-    };
+    return { content, recipients: members.map((m) => m.user) };
+  }
+
+  private async content(ownerId: string, subject: Subject, dto: ShareDto): Promise<ShareContent> {
+    if ('analysisId' in subject) {
+      const analysis = await this.db.threatAnalysis.findFirst({ where: { id: subject.analysisId, ownerId } });
+      if (!analysis) throw new NotFoundException();
+      if (dto.scope === 'selected_answers') throw new BadRequestException('This check has no answers to choose');
+      return buildAnalysisContent(analysis.kind, analysis.band, analysis.findings, dto.scope);
+    }
+    const assessment = await this.db.assessment.findFirst({
+      where: { id: subject.assessmentId, ownerId },
+      include: { answers: true },
+    });
+    if (!assessment) throw new NotFoundException();
+    if (!assessment.result) throw new BadRequestException('Finish the check before sharing it');
+    return buildContent(assessment.action, assessment.result as unknown as Evaluation, assessment.answers, dto.scope, dto.questionIds);
   }
 
   /** The owner always; a recipient only while the share is live. Everyone else: not found. */

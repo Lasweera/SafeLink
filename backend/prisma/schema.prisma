@@ -116,6 +116,8 @@ model ThreatAnalysis {
   createdAt     DateTime @default(now())
   owner         User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
 
+  shares        SharedReview[]
+
   @@index([ownerId, createdAt])
 }
 
@@ -179,7 +181,9 @@ model SharedReview {
   id           String            @id @default(uuid()) @db.Uuid
   ownerId      String            @db.Uuid
   circleId     String            @db.Uuid
-  assessmentId String            @db.Uuid
+  /// Exactly one of assessmentId and analysisId is set.
+  assessmentId String?           @db.Uuid
+  analysisId   String?           @db.Uuid
   scope        String
   /// Snapshot of exactly what the owner previewed, as ids. Emptied on revocation.
   content      Json
@@ -189,7 +193,8 @@ model SharedReview {
   createdAt    DateTime          @default(now())
   owner        User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   circle       TrustedCircle     @relation(fields: [circleId], references: [id], onDelete: Cascade)
-  assessment   Assessment        @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  assessment   Assessment?       @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  analysis     ThreatAnalysis?   @relation(fields: [analysisId], references: [id], onDelete: Cascade)
   recipients   ReviewRecipient[]
   responses    ReviewResponse[]
 

@@ -643,4 +643,29 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get noNotifications =>
       'ඔබේ උදව්කරුට මෙය SafeLink තුළ පෙනේ, නමුත් ඔවුන්ගේ දුරකථනය ඇඟවීමක් නොදෙයි. යෙදුම විවෘත කරන්න යැයි ඔවුන්ට කියන්න.';
+
+  @override
+  String get moderation => 'පරිපාලනය';
+
+  @override
+  String get pendingReports => 'සමාලෝචනය බලාපොරොත්තුවෙන් ඇති වාර්තා';
+
+  @override
+  String get listFor => 'මෙම අඩවිය ලැයිස්තුගත කරන කාලය';
+
+  @override
+  String get approve => 'අනුමත කරන්න';
+
+  @override
+  String get reject => 'ප්‍රතික්ෂේප කරන්න';
+
+  @override
+  String get approveConfirm =>
+      'මෙම අඩවිය හානිකර බව සැමට අනතුරු අඟවන්නද? ඔබ පරීක්ෂා කළ දේ පමණක් අනුමත කරන්න.';
+
+  @override
+  String get listedSites => 'ලැයිස්තුගත අඩවි';
+
+  @override
+  String get removeListing => 'මෙම අඩවිය ගැන අනතුරු ඇඟවීම නවත්වන්නද?';
 }

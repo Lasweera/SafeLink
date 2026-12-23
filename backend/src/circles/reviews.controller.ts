@@ -17,12 +17,23 @@ export class ReviewsController {
   @Post('assessments/:id/share-preview')
   @HttpCode(200)
   preview(@CurrentUser() user: Principal, @Param('id', ParseUUIDPipe) id: string, @Body() dto: ShareDto, @Query('lang') lang?: string) {
-    return this.reviews.preview(user.userId, id, dto, toLanguage(lang));
+    return this.reviews.preview(user.userId, { assessmentId: id }, dto, toLanguage(lang));
   }
 
   @Post('assessments/:id/share-review')
   share(@CurrentUser() user: Principal, @Param('id', ParseUUIDPipe) id: string, @Body() dto: ShareDto, @Headers('idempotency-key') key?: string) {
-    return this.reviews.share(user.userId, id, dto, requestKey(key));
+    return this.reviews.share(user.userId, { assessmentId: id }, dto, requestKey(key));
+  }
+
+  @Post('threat-analysis/:id/share-preview')
+  @HttpCode(200)
+  previewAnalysis(@CurrentUser() user: Principal, @Param('id', ParseUUIDPipe) id: string, @Body() dto: ShareDto, @Query('lang') lang?: string) {
+    return this.reviews.preview(user.userId, { analysisId: id }, dto, toLanguage(lang));
+  }
+
+  @Post('threat-analysis/:id/share-review')
+  shareAnalysis(@CurrentUser() user: Principal, @Param('id', ParseUUIDPipe) id: string, @Body() dto: ShareDto, @Headers('idempotency-key') key?: string) {
+    return this.reviews.share(user.userId, { analysisId: id }, dto, requestKey(key));
   }
 
   @Get('reviews/inbox')

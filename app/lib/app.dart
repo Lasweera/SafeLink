@@ -16,6 +16,7 @@ import 'features/circle/review.dart';
 import 'features/circle/share.dart';
 import 'features/home/home.dart';
 import 'features/learning/learning.dart';
+import 'features/moderation/moderation.dart';
 import 'features/notifications/notifications.dart';
 import 'features/privacy/privacy.dart';
 import 'features/reports/report.dart';
@@ -67,7 +68,10 @@ GoRouter _router(bool onboarded) {
       GoRoute(path: '/join', builder: (_, _) => const JoinScreen()),
       GoRoute(
         path: '/share/:id',
-        builder: (_, s) => ShareScreen(assessmentId: s.pathParameters['id']!),
+        builder: (_, s) => ShareScreen(
+          subjectId: s.pathParameters['id']!,
+          analysis: s.uri.queryParameters['type'] == 'analysis',
+        ),
       ),
       GoRoute(
         path: '/review/:id',
@@ -84,6 +88,7 @@ GoRouter _router(bool onboarded) {
         builder: (_, _) => const DeleteAccountScreen(),
       ),
       GoRoute(path: '/report', builder: (_, _) => const ReportScreen()),
+      GoRoute(path: '/moderation', builder: (_, _) => const ModerationScreen()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyScreen()),
       GoRoute(
         path: '/reset-password',

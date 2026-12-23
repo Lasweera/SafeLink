@@ -643,4 +643,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noNotifications =>
       'Your helper sees this in SafeLink, but their phone will not alert them. Tell them to open the app.';
+
+  @override
+  String get moderation => 'Moderation';
+
+  @override
+  String get pendingReports => 'Reports waiting for review';
+
+  @override
+  String get listFor => 'List this site for';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get approveConfirm =>
+      'Warn everyone that this site is harmful? Approve only what you have checked.';
+
+  @override
+  String get listedSites => 'Listed sites';
+
+  @override
+  String get removeListing => 'Stop warning about this site?';
 }

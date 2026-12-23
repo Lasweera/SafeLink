@@ -97,6 +97,12 @@ describe('Account, privacy, reports and retention', () => {
     await db.user.update({ where: { id: moderator.id }, data: { role: 'moderator' } });
     await http().post(decide).set(bearer(moderator.token)).send(approve).expect(204);
     expect((await analyse()).body.confirmed).toHaveLength(1);
+
+    const list = await http().get('/api/v1/moderation/indicators').set(bearer(moderator.token)).expect(200);
+    const listed = list.body.find((i: { hostname: string }) => i.hostname === `report-${run}.example.com`);
+    await http().delete(`/api/v1/moderation/indicators/${listed.id}`).set(bearer(reporter.token)).expect(403);
+    await http().delete(`/api/v1/moderation/indicators/${listed.id}`).set(bearer(moderator.token)).expect(204);
+    expect((await analyse()).body.confirmed).toEqual([]);
   });
 
   it('notifies a helper and purges data past retention', async () => {
@@ -112,6 +118,27 @@ describe('Account, privacy, reports and retention', () => {
       .set({ ...bearer(owner.token), 'Idempotency-Key': randomUUID() })
       .send({ circleId: circle.body.id, recipientIds: [helper.id], scope: 'summary', expiresInHours: 1 })
       .expect(201);
+
+    const analysis = await http()
+      .post('/api/v1/threat-analysis/text')
+      .set(bearer(owner.token))
+      .send({ text: 'Send your OTP to me now' })
+      .expect(200);
+    const share = { circleId: circle.body.id, recipientIds: [helper.id], scope: 'full', expiresInHours: 1 };
+    const path = `/api/v1/threat-analysis/${analysis.body.id}`;
+    await http().post(`${path}/share-preview`).set(bearer(helper.token)).send(share).expect(404);
+    await http().post(`${path}/share-preview`).set(bearer(owner.token)).send({ ...share, scope: 'selected_answers', questionIds: ['x'] }).expect(400);
+    const shared = await http()
+      .post(`${path}/share-review`)
+      .set({ ...bearer(owner.token), 'Idempotency-Key': randomUUID() })
+      .send(share)
+      .expect(201);
+    const seen = await http().get(`/api/v1/reviews/${shared.body.id}`).set(bearer(helper.token)).expect(200);
+    expect(seen.body.content).toMatchObject({ action: 'Message check', label: expect.any(String), answers: [] });
+    expect(seen.body.content.reasons.length).toBeGreaterThan(0);
+    expect(JSON.stringify(seen.body)).not.toContain('to me now');
+    await db.sharedReview.delete({ where: { id: shared.body.id } });
+    await db.notification.deleteMany({ where: { subjectId: shared.body.id } });
 
     const list = await http().get('/api/v1/notifications').set(bearer(helper.token)).expect(200);
     expect(list.body).toEqual([expect.objectContaining({ type: 'review_waiting' })]);

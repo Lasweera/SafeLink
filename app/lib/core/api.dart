@@ -187,6 +187,44 @@ class Api {
     requestKey: requestKey,
   );
 
+  Future<Map<String, dynamic>> previewAnalysisShare(
+    String analysisId,
+    Map<String, Object> share,
+    String language,
+  ) async =>
+      await _send(
+            'POST',
+            '/threat-analysis/$analysisId/share-preview?lang=$language',
+            data: share,
+          )
+          as Map<String, dynamic>;
+
+  Future<void> shareAnalysis(
+    String analysisId,
+    Map<String, Object> share,
+    String requestKey,
+  ) => _send(
+    'POST',
+    '/threat-analysis/$analysisId/share-review',
+    data: share,
+    requestKey: requestKey,
+  );
+
+  Future<List<Map<String, dynamic>>> pendingReports() =>
+      _list('/moderation/reports');
+
+  Future<void> decideReport(String id, bool approve, int days) => _send(
+    'POST',
+    '/moderation/reports/$id/decision',
+    data: {'decision': approve ? 'approve' : 'reject', 'expiresInDays': days},
+  );
+
+  Future<List<Map<String, dynamic>>> indicators() =>
+      _list('/moderation/indicators');
+
+  Future<void> withdrawIndicator(String id) =>
+      _send('DELETE', '/moderation/indicators/$id');
+
   Future<List<Map<String, dynamic>>> inbox(String language) =>
       _list('/reviews/inbox?lang=$language');
 

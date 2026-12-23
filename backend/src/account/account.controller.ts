@@ -15,7 +15,7 @@ export class DeleteAccountDto {
   @IsString() @Length(1, 128) password: string;
 }
 
-const profile = { email: true, language: true, displayName: true, historyEnabled: true } as const;
+const profile = { email: true, language: true, displayName: true, historyEnabled: true, role: true } as const;
 
 @Controller()
 @UseGuards(AuthGuard)

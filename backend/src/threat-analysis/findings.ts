@@ -46,6 +46,10 @@ export const FINDINGS = {
     weight: 40, action: 'send_money',
     reason: t('It says payment or account details have changed.', 'ගෙවීම් හෝ ගිණුම් විස්තර වෙනස් වූ බව එහි කියයි.', 'கட்டணம் அல்லது கணக்கு விவரங்கள் மாறியதாகக் கூறுகிறது.'),
   },
+  details_request: {
+    weight: 40, action: 'share_details',
+    reason: t('It asks for your card, bank or identity details.', 'එය ඔබේ කාඩ්පත්, බැංකු හෝ හැඳුනුම් විස්තර ඉල්ලයි.', 'இது உங்கள் அட்டை, வங்கி அல்லது அடையாள விவரங்களைக் கேட்கிறது.'),
+  },
   too_good_offer: {
     weight: 30,
     reason: t('It offers a prize, easy job or guaranteed earnings.', 'එය ත්‍යාගයක්, පහසු රැකියාවක් හෝ සහතික ආදායමක් පොරොන්දු වේ.', 'பரிசு, எளிதான வேலை அல்லது உறுதியான வருமானம் தருவதாகக் கூறுகிறது.'),

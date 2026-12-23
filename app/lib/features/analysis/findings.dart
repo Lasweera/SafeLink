@@ -87,6 +87,12 @@ class _FindingsState extends ConsumerState<FindingsView> {
           ),
           const Gap(8),
         ],
+        OutlinedButton.icon(
+          onPressed: () => context.push('/share/${result['id']}?type=analysis'),
+          icon: const Icon(Icons.group_outlined),
+          label: Text(l.askSomeone),
+        ),
+        const Gap(8),
         TextButton(
           onPressed: () => context.push('/report'),
           child: Text(l.reportThreat),

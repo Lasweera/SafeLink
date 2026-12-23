@@ -60,18 +60,18 @@ Built:
 - Check history, deleting checks, history off, data export, account deletion, hourly retention cleanup
 - Text and link analysis (no link is ever requested, submitted content is not stored); screenshot text is read
   on the phone (English letters only); Android share sheet
-- Trusted Circle with scoped, expiring shares and in-app notifications
-- Reporting a harmful website, with moderator approval before it counts (`npm run grant:moderator -- address`;
-  moderation is through the API, there is no moderator screen)
+- Trusted Circle with scoped, expiring shares of guided, message and link checks, and in-app notifications
+- Reporting a harmful website, with a moderator screen to approve, reject and withdraw listings
+  (`npm run grant:moderator -- address`)
 - App lock, security events, lessons with quizzes, identity check guidance, family phrase, offline recovery
 - SMTP email (set `SMTP_URL`, `MAIL_FROM`), Android release signing, CI workflow, backend Dockerfile
 
 Not built:
 - Push notifications (helpers see requests only inside the app)
 - iOS share extension; nothing has been built or run on iOS
-- A moderator screen, appeals, and an external threat-intelligence provider
+- Appeals against a listing, and an external threat-intelligence provider
 - Look-alike domain detection (needs a verified list of official domains)
-- Sharing a message analysis or an attachment with a circle
+- Sharing the message text or an attachment with a circle (only warning signs are shared)
 - Official telephone numbers (none are listed until verified)
 - Android call and SMS features (spec: later phase)
 
