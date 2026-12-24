@@ -37,17 +37,17 @@ npm run start:dev
 
 API docs: http://localhost:3000/api/docs. Without `SMTP_URL`, codes are printed in the server log in development.
 
-In `app/`, with an Android emulator running:
+The Flutter version is pinned with [FVM](https://fvm.app) in `app/.fvmrc` (`fvm install` fetches it). In `app/`, with an Android emulator running:
 
 ```powershell
-flutter run
+fvm flutter run
 ```
 
 A physical phone needs `--dart-define=API_URL=...` pointing at a server it can reach.
 
 ## Tests
 
-`npm test` in `backend/` (needs the database), `flutter test` in `app/`.
+`npm test` in `backend/` (needs the database), `fvm flutter test` in `app/`.
 
 After changing `backend/src/protocols`, run `npm run export:protocols` so the app's bundled
 questions match, and bump `PROTOCOL_VERSION` if answers or meaning changed.
