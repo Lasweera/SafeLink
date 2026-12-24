@@ -10,7 +10,7 @@ import '../../l10n/app_localizations.dart';
   'critical' || 'high' => (Tokens.red, Colors.white, Icons.dangerous_outlined),
   'suspicious' => (Tokens.amber, Tokens.text, Icons.warning_amber),
   'unable_to_assess' => (Tokens.amber, Tokens.text, Icons.help_outline),
-  _ => (Tokens.mint, Tokens.text, Icons.info_outline),
+  _ => (Tokens.lilac, Tokens.text, Icons.info_outline),
 };
 
 class ResultScreen extends StatelessWidget {

@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
-/// "Calm protection" tokens (spec 8.1).
+/// "Calm protection" tokens (spec 8.1), in plum rather than the specified teal.
 abstract final class Tokens {
-  static const deepTeal = Color(0xFF0B3F46);
-  static const teal = Color(0xFF147D78);
-  static const mint = Color(0xFFDDF3EA);
+  static const deepPlum = Color(0xFF4A2158);
+  static const plum = Color(0xFF7E3F8F);
+  static const lilac = Color(0xFFF1E4F4);
   static const amber = Color(0xFFF2B544);
   static const red = Color(0xFFC94747);
-  static const background = Color(0xFFF6F8F7);
+  static const background = Color(0xFFF9F6F9);
   static const surface = Color(0xFFFFFFFF);
-  static const text = Color(0xFF183238);
-  static const secondaryText = Color(0xFF607277);
+  static const text = Color(0xFF2B1F30);
+  static const secondaryText = Color(0xFF6E6172);
 }
 
 ThemeData safeLinkTheme({bool highContrast = false}) {
@@ -19,9 +19,9 @@ ThemeData safeLinkTheme({bool highContrast = false}) {
   const padding = EdgeInsets.symmetric(horizontal: 24, vertical: 12);
   return ThemeData(
     colorScheme: ColorScheme.fromSeed(
-      seedColor: Tokens.deepTeal,
-      primary: Tokens.deepTeal,
-      secondary: Tokens.teal,
+      seedColor: Tokens.deepPlum,
+      primary: Tokens.deepPlum,
+      secondary: Tokens.plum,
       surface: Tokens.surface,
       onSurface: highContrast ? Colors.black : Tokens.text,
       onSurfaceVariant: highContrast ? Colors.black : Tokens.secondaryText,

@@ -154,7 +154,7 @@ class HomeScreen extends ConsumerWidget {
             ),
           ),
           Card(
-            color: Tokens.mint,
+            color: Tokens.lilac,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
