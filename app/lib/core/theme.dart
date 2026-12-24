@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "Calm protection" tokens (spec 8.1).
 abstract final class Tokens {

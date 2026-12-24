@@ -67,6 +67,9 @@ Built:
 - A received message or link can be added to a guided check, and can only raise its result
 - Text excerpts with message checks, and asking the circle for help from a recovery checklist
 - Settings: notification choices, what works on this device, clearing data on the phone, limits
+- Lessons and recovery guides served by the API, with opt-in progress backup
+- Text size and high contrast settings
+- Appeals: a site owner can ask for a listing to be removed, from the report screen (needs an account)
 - Sign-in pause after repeated wrong passwords, `/api/v1/health`, request ids, one error shape
 - SMTP email (set `SMTP_URL`, `MAIL_FROM`), Android release signing, CI with a secret scan, backend Dockerfile
 

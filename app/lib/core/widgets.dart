@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A scrolling page that stays readable with large text and on wide windows.
 class PageBody extends StatelessWidget {

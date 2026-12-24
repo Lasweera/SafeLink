@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -190,7 +190,11 @@ class _SafeLinkAppState extends ConsumerState<SafeLinkApp> {
     // Used when the phone itself asks for high contrast.
     highContrastTheme: safeLinkTheme(highContrast: true),
     locale: Locale(ref.watch(languageProvider)),
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    // The generated list still points at the Material classes being retired.
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
+    ],
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: _routes,
     builder: (context, child) {

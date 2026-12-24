@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -327,6 +327,17 @@ void main() {
     await tap(tester, 'I did, and I expected it');
     await tap(tester, 'No');
     await tap(tester, 'Yes, and it was confirmed');
+  }
+
+  for (final language in ['si', 'ta']) {
+    testWidgets('system text works in $language', (tester) async {
+      await pump(tester, language: language);
+      final context = tester.element(find.byType(Scaffold).first);
+      final material = MaterialLocalizations.of(context);
+      expect(material.backButtonTooltip, isNot('Back'));
+      expect(material.formatMediumDate(DateTime(2026, 1, 5)), isNotEmpty);
+      expect(tester.takeException(), isNull);
+    });
   }
 
   testWidgets('first launch asks for a language', (tester) async {
