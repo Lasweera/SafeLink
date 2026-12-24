@@ -32,6 +32,14 @@ class LocalStore {
   String? get language => _prefs.getString('language');
   Future<void> setLanguage(String value) => _prefs.setString('language', value);
 
+  /// Added on top of the phone's own text size. 0 is no change.
+  int get textSize => _prefs.getInt('textSize') ?? 0;
+  Future<void> setTextSize(int value) => _prefs.setInt('textSize', value);
+
+  bool get highContrast => _prefs.getBool('highContrast') ?? false;
+  Future<void> setHighContrast(bool value) =>
+      _prefs.setBool('highContrast', value);
+
   /// One draft per action: a newer one replaces the older.
   List<Draft> get drafts => [
     for (final raw in _prefs.getStringList('drafts') ?? const <String>[])
@@ -65,10 +73,12 @@ class LocalStore {
   Future<void> completeLesson(String id) =>
       _prefs.setStringList('lessons', {...doneLessons, id}.toList());
 
-  /// Removes what belongs to a deleted account. The language stays.
+  /// Removes what belongs to a deleted account. Language and display stay.
   Future<void> clearPersonal() async {
     for (final key in _prefs.getKeys().toList()) {
-      if (key != 'language') await _prefs.remove(key);
+      if (!const {'language', 'textSize', 'highContrast'}.contains(key)) {
+        await _prefs.remove(key);
+      }
     }
   }
 

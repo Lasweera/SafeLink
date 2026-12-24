@@ -1470,6 +1470,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saves finished lessons and ticked recovery steps to your account. Switching it off deletes that copy.'**
   String get backupNote;
+
+  /// No description provided for @accessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get accessibility;
+
+  /// No description provided for @textSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSize;
+
+  /// No description provided for @textNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get textNormal;
+
+  /// No description provided for @textLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get textLarge;
+
+  /// No description provided for @textLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get textLarger;
+
+  /// No description provided for @highContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher contrast'**
+  String get highContrast;
 }
 
 class _AppLocalizationsDelegate

@@ -566,6 +566,26 @@ void main() {
     expect(api.savedLessons, isEmpty);
   });
 
+  testWidgets('larger text and contrast apply without breaking screens', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Profile');
+    await tap(tester, 'Settings and help');
+    await tap(tester, 'Larger');
+    await tap(tester, 'Higher contrast');
+    final context = tester.element(find.text('Higher contrast'));
+    expect(MediaQuery.textScalerOf(context).scale(10), closeTo(13, 0.01));
+    expect(Theme.of(context).colorScheme.onSurface, Colors.black);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    for (final tab in ['Home', 'Learn', 'Profile']) {
+      await tester.tap(find.text(tab).last);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('main screens meet tap-target and label guidelines', (
     tester,
   ) async {

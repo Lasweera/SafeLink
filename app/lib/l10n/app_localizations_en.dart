@@ -756,4 +756,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupNote =>
       'Saves finished lessons and ticked recovery steps to your account. Switching it off deletes that copy.';
+
+  @override
+  String get accessibility => 'Accessibility';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get textNormal => 'Normal';
+
+  @override
+  String get textLarge => 'Large';
+
+  @override
+  String get textLarger => 'Larger';
+
+  @override
+  String get highContrast => 'Higher contrast';
 }

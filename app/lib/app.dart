@@ -186,11 +186,26 @@ class _SafeLinkAppState extends ConsumerState<SafeLinkApp> {
   Widget build(BuildContext context) => MaterialApp.router(
     onGenerateTitle: (context) => AppLocalizations.of(context).appName,
     debugShowCheckedModeBanner: false,
-    theme: safeLinkTheme(),
+    theme: safeLinkTheme(highContrast: ref.watch(displayProvider).highContrast),
+    // Used when the phone itself asks for high contrast.
+    highContrastTheme: safeLinkTheme(highContrast: true),
     locale: Locale(ref.watch(languageProvider)),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: _routes,
-    builder: (context, child) => LockGate(child: child!),
+    builder: (context, child) {
+      final extra = const [1.0, 1.15, 1.3][ref.watch(displayProvider).textSize];
+      final media = MediaQuery.of(context);
+      return MediaQuery(
+        data: extra == 1
+            ? media
+            : media.copyWith(
+                textScaler: TextScaler.linear(
+                  media.textScaler.scale(1) * extra,
+                ),
+              ),
+        child: LockGate(child: child!),
+      );
+    },
   );
 }

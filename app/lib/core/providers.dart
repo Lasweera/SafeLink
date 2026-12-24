@@ -30,6 +30,27 @@ final languageProvider = NotifierProvider<LanguageNotifier, String>(
   LanguageNotifier.new,
 );
 
+typedef Display = ({int textSize, bool highContrast});
+
+class DisplayNotifier extends Notifier<Display> {
+  @override
+  Display build() {
+    final store = ref.read(storeProvider);
+    return (textSize: store.textSize, highContrast: store.highContrast);
+  }
+
+  Future<void> set({int? textSize, bool? highContrast}) async {
+    final store = ref.read(storeProvider);
+    if (textSize != null) await store.setTextSize(textSize);
+    if (highContrast != null) await store.setHighContrast(highContrast);
+    state = build();
+  }
+}
+
+final displayProvider = NotifierProvider<DisplayNotifier, Display>(
+  DisplayNotifier.new,
+);
+
 class DraftsNotifier extends Notifier<List<Draft>> {
   @override
   List<Draft> build() => ref.read(storeProvider).drafts;

@@ -757,4 +757,22 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get backupNote =>
       'අවසන් කළ පාඩම් සහ සලකුණු කළ ප්‍රතිසාධන පියවර ඔබේ ගිණුමේ සුරකී. අක්‍රිය කළ විට එම පිටපත මැකේ.';
+
+  @override
+  String get accessibility => 'ප්‍රවේශ්‍යතාව';
+
+  @override
+  String get textSize => 'අකුරු ප්‍රමාණය';
+
+  @override
+  String get textNormal => 'සාමාන්‍ය';
+
+  @override
+  String get textLarge => 'විශාල';
+
+  @override
+  String get textLarger => 'වඩා විශාල';
+
+  @override
+  String get highContrast => 'වැඩි වර්ණ වෙනස';
 }

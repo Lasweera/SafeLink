@@ -69,9 +69,32 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
       (l.featurePush, l.stateUnavailable),
       (l.featureCalls, l.stateUnavailable),
     ];
+    final display = ref.watch(displayProvider);
     return SimplePage(
       title: l.settingsHelp,
       children: [
+        Heading(l.accessibility),
+        Text(l.textSize),
+        RadioGroup<int>(
+          groupValue: display.textSize,
+          onChanged: (v) => ref.read(displayProvider.notifier).set(textSize: v),
+          child: Column(
+            children: [
+              for (final (i, label) in [
+                l.textNormal,
+                l.textLarge,
+                l.textLarger,
+              ].indexed)
+                RadioListTile<int>(value: i, title: Text(label)),
+            ],
+          ),
+        ),
+        SwitchListTile(
+          title: Text(l.highContrast),
+          value: display.highContrast,
+          onChanged: (v) =>
+              ref.read(displayProvider.notifier).set(highContrast: v),
+        ),
         Heading(l.notifications),
         ...signedInContent(
           context,

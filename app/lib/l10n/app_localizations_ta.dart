@@ -768,4 +768,22 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get backupNote =>
       'முடித்த பாடங்களையும் குறித்த மீட்புப் படிகளையும் உங்கள் கணக்கில் சேமிக்கும். அணைத்தால் அந்தப் பிரதி நீக்கப்படும்.';
+
+  @override
+  String get accessibility => 'அணுகல்தன்மை';
+
+  @override
+  String get textSize => 'எழுத்து அளவு';
+
+  @override
+  String get textNormal => 'இயல்பு';
+
+  @override
+  String get textLarge => 'பெரிது';
+
+  @override
+  String get textLarger => 'மிகப் பெரிது';
+
+  @override
+  String get highContrast => 'அதிக நிற வேறுபாடு';
 }

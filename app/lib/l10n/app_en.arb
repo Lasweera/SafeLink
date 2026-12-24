@@ -282,5 +282,11 @@
  "limitsText": "SafeLink cannot see your calls or messages, cannot stop or reverse a payment, and cannot promise that something is safe.",
  "eventLocked": "Sign-in paused after repeated wrong passwords",
  "backupTitle": "Back up my progress",
- "backupNote": "Saves finished lessons and ticked recovery steps to your account. Switching it off deletes that copy."
+ "backupNote": "Saves finished lessons and ticked recovery steps to your account. Switching it off deletes that copy.",
+ "accessibility": "Accessibility",
+ "textSize": "Text size",
+ "textNormal": "Normal",
+ "textLarge": "Large",
+ "textLarger": "Larger",
+ "highContrast": "Higher contrast"
 }

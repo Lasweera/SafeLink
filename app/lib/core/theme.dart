@@ -13,7 +13,7 @@ abstract final class Tokens {
   static const secondaryText = Color(0xFF607277);
 }
 
-ThemeData safeLinkTheme() {
+ThemeData safeLinkTheme({bool highContrast = false}) {
   const minSize = Size.fromHeight(52);
   return ThemeData(
     colorScheme: ColorScheme.fromSeed(
@@ -21,11 +21,13 @@ ThemeData safeLinkTheme() {
       primary: Tokens.deepTeal,
       secondary: Tokens.teal,
       surface: Tokens.surface,
-      onSurface: Tokens.text,
-      onSurfaceVariant: Tokens.secondaryText,
-      error: Tokens.red,
+      onSurface: highContrast ? Colors.black : Tokens.text,
+      onSurfaceVariant: highContrast ? Colors.black : Tokens.secondaryText,
+      error: highContrast ? const Color(0xFF8C1D1D) : Tokens.red,
+      outline: highContrast ? Colors.black : null,
+      contrastLevel: highContrast ? 1 : 0,
     ),
-    scaffoldBackgroundColor: Tokens.background,
+    scaffoldBackgroundColor: highContrast ? Tokens.surface : Tokens.background,
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(minimumSize: minSize),
     ),
