@@ -40,6 +40,16 @@ model User {
   attachments    Attachment[]
   supportRequests SupportRequest[]
   alertChoices   CircleAlert[]
+  twoStep        TwoStep?
+}
+
+model TwoStep {
+  userId       String    @id @db.Uuid
+  secret       String
+  enabledAt    DateTime?
+  lastStep     Int       @default(0)
+  backupHashes String[]  @default([])
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model VerificationCode {

@@ -64,7 +64,7 @@ export class PrivacyController {
   @Post('export')
   @HttpCode(200)
   async export(@CurrentUser() { userId }: Principal) {
-    const [account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons, support, alerts, attachments, phones] = await Promise.all([
+    const [account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons, support, alerts, attachments, phones, twoStep] = await Promise.all([
       this.db.user.findUniqueOrThrow({ where: { id: userId }, select: { ...profile, createdAt: true } }),
       this.db.session.findMany({ where: { userId }, select: { deviceName: true, createdAt: true, lastUsedAt: true, revokedAt: true } }),
       this.db.sessionEvent.findMany({ where: { userId }, select: { type: true, createdAt: true } }),
@@ -83,8 +83,9 @@ export class PrivacyController {
       this.db.circleAlert.findMany({ where: { ownerId: userId }, select: { circleId: true, recipientId: true } }),
       this.db.attachment.findMany({ where: { ownerId: userId }, select: { mime: true, size: true, createdAt: true } }),
       this.db.pushDevice.findMany({ where: { session: { userId } }, select: { language: true, quietFrom: true, quietTo: true, updatedAt: true } }),
+      this.db.twoStep.findUnique({ where: { userId }, select: { enabledAt: true } }),
     ]);
-    return { exportedAt: new Date(), account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons, support, alerts, attachments, phones };
+    return { exportedAt: new Date(), account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons, support, alerts, attachments, phones, twoStep };
   }
 
   /** Deletes the account at once. Circles this user organizes are deleted with it. */

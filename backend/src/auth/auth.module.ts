@@ -4,6 +4,7 @@ import { AuthController } from './auth.controller';
 import { AuthGuard } from './auth.guard';
 import { AuthService } from './auth.service';
 import { CodeSender } from './code-sender';
+import { TwoStepController } from './two-step.controller';
 
 @Global()
 @Module({
@@ -20,7 +21,7 @@ import { CodeSender } from './code-sender';
       },
     }),
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, TwoStepController],
   providers: [AuthService, AuthGuard, CodeSender],
   exports: [AuthService, AuthGuard, JwtModule],
 })

@@ -10,6 +10,16 @@ Granted on the server with `npm run grant:moderator -- address role`; `user` rem
 | support | Read open support requests and reply | See the sender, their checks or attachments |
 | admin | Read 30-day totals at `/api/v1/admin/metrics` | See content; groups under 5 are withheld |
 
+## Two-step sign-in
+
+Secrets are encrypted with `TWO_STEP_KEY`, or with `JWT_SECRET` if that is not set. Give production its
+own `TWO_STEP_KEY` before anyone switches it on: changing whichever key is in use locks those people out.
+
+Someone who lost both the authenticator and the backup codes needs
+`npm run reset:two-step -- address`. This removes the second step and signs every device out. Agree how
+identity is checked first; an email asking for it is not enough on its own. It is optional for moderator,
+support and administrator accounts today; decide whether to require it.
+
 ## Moderation and appeals
 
 - Approve a site only with evidence someone else can check. A report alone is not evidence.

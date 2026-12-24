@@ -10,6 +10,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "grant:moderator": "node scripts/grant-moderator.js",
+    "reset:two-step": "node scripts/reset-two-step.js",
     "export:protocols": "npm run build && node scripts/export-protocols.js",
     "retention:dry-run": "node scripts/retention-dry-run.js"
   },

@@ -24,6 +24,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
   final _code = TextEditingController();
   bool _creating = false;
   bool _verifying = false;
+  bool _secondStep = false;
   bool _busy = false;
   String? _error;
 
@@ -79,13 +80,23 @@ class _SignInState extends ConsumerState<SignInScreen> {
         await api.register(email, password, ref.read(languageProvider));
         if (mounted) setState(() => _verifying = true);
       } else {
-        await api.login(email, password);
-        await _signedIn();
+        final done = await api.login(
+          email,
+          password,
+          _secondStep ? _code.text.trim() : null,
+        );
+        if (done) {
+          await _signedIn();
+        } else if (mounted) {
+          setState(() => _secondStep = true);
+        }
       }
     } on OfflineException {
       if (mounted) setState(() => _error = l.errorOffline);
     } catch (_) {
-      if (mounted) setState(() => _error = l.errorFields);
+      if (mounted) {
+        setState(() => _error = _secondStep ? l.twoStepWrong : l.errorFields);
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -101,7 +112,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
         children: [
           TextField(
             controller: _email,
-            enabled: !_verifying,
+            enabled: !_verifying && !_secondStep,
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
             decoration: InputDecoration(labelText: l.email),
@@ -109,7 +120,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
           const Gap(),
           TextField(
             controller: _password,
-            enabled: !_verifying,
+            enabled: !_verifying && !_secondStep,
             obscureText: true,
             decoration: InputDecoration(labelText: l.password),
           ),
@@ -122,6 +133,14 @@ class _SignInState extends ConsumerState<SignInScreen> {
             ),
             const Gap(),
           ],
+          if (_secondStep) ...[
+            TextField(
+              controller: _code,
+              autocorrect: false,
+              decoration: InputDecoration(labelText: l.codeOrBackup),
+            ),
+            const Gap(),
+          ],
           if (_creating) ...[Text(l.privacyNotice), const Gap()],
           if (_error != null) ...[
             Semantics(liveRegion: true, child: Text(_error!)),
@@ -131,12 +150,12 @@ class _SignInState extends ConsumerState<SignInScreen> {
             onPressed: _busy ? null : _submit,
             child: Text(_verifying ? l.verify : title),
           ),
-          if (!_verifying && !_creating)
+          if (!_verifying && !_creating && !_secondStep)
             TextButton(
               onPressed: () => context.push('/reset-password'),
               child: Text(l.forgotPassword),
             ),
-          if (!_verifying)
+          if (!_verifying && !_secondStep)
             TextButton(
               onPressed: () => setState(() => _creating = !_creating),
               child: Text(_creating ? l.signIn : l.createAccount),

@@ -71,13 +71,15 @@ class Api {
     auth: false,
   );
 
-  Future<void> login(String email, String password) async {
+  /// False when the account also needs a [code] from two-step sign-in.
+  Future<bool> login(String email, String password, [String? code]) async {
     final body = await _send(
       'POST',
       '/auth/login',
       data: {
         'email': email,
         'password': password,
+        'code': ?code,
         'deviceName': switch (defaultTargetPlatform) {
           TargetPlatform.android => 'Android',
           TargetPlatform.iOS => 'iPhone or iPad',
@@ -87,8 +89,42 @@ class Api {
       },
       auth: false,
     );
-    await _keep(body as Map<String, dynamic>);
+    final tokens = body as Map<String, dynamic>;
+    if (tokens['twoStepRequired'] == true) return false;
+    await _keep(tokens);
+    return true;
   }
+
+  Future<({bool enabled, int backupCodesLeft})> twoStep() async {
+    final body = await _send('GET', '/security/two-step') as Map;
+    return (
+      enabled: body['enabled'] as bool,
+      backupCodesLeft: body['backupCodesLeft'] as int,
+    );
+  }
+
+  /// Returns the key to type into an authenticator app.
+  Future<String> setUpTwoStep(String password) async =>
+      (await _send(
+                'POST',
+                '/security/two-step/setup',
+                data: {'password': password},
+              )
+              as Map)['secret']
+          as String;
+
+  /// Returns the backup codes.
+  Future<List<String>> enableTwoStep(String code) async =>
+      ((await _send('POST', '/security/two-step/enable', data: {'code': code})
+                  as Map)['backupCodes']
+              as List)
+          .cast<String>();
+
+  Future<void> disableTwoStep(String password, String code) => _send(
+    'POST',
+    '/security/two-step/disable',
+    data: {'password': password, 'code': code},
+  );
 
   Future<void> logout() async {
     try {

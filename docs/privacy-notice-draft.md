@@ -7,6 +7,7 @@ SafeLink is run by [legal entity and address]. Contact: [privacy contact].
 | What | Why | Kept |
 |---|---|---|
 | Email address, password hash | Your account | Until you delete the account |
+| If you switch on two-step sign-in: the authenticator key (encrypted) and hashed backup codes | Checking your sign-in | Until you switch it off or delete the account |
 | Check answers and results | To show your risk result and history | 90 days, or 1 day with history off |
 | Message and link checks: result and warning signs, not the text | To show the result and collect feedback | 90 days, or 1 day with history off |
 | Shared reviews and replies | Asking people you choose for advice | Until expiry, at most 7 days |

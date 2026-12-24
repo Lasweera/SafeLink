@@ -1,10 +1,11 @@
-import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes, randomInt } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { LoginDto, RegisterDto, ResetDto, VerifyDto } from './auth.dto';
 import { CodeSender } from './code-sender';
+import { base32, matchingStep, open, seal } from './totp';
 
 const CODE_TTL_MS = 10 * 60_000;
 const REFRESH_TTL_MS = 30 * 24 * 60 * 60_000;
@@ -13,6 +14,10 @@ const MAX_CODE_ATTEMPTS = 5;
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 const MAX_LOGIN_FAILURES = 8;
 const LOCK_MS = 15 * 60_000;
+const BACKUP_CODES = 8;
+
+/** Backup codes are typed by hand, so spaces, dashes and case do not matter. */
+const tidy = (code: string) => code.replace(/[\s-]/g, '').toUpperCase();
 
 @Injectable()
 export class AuthService {
@@ -72,7 +77,10 @@ export class AuthService {
   }
 
   async login(dto: LoginDto) {
-    const user = await this.db.user.findUnique({ where: { email: dto.email.toLowerCase() } });
+    const user = await this.db.user.findUnique({
+      where: { email: dto.email.toLowerCase() },
+      include: { twoStep: true },
+    });
     const ok = await argon2.verify(user?.passwordHash ?? (await this.dummyHash), dto.password);
     // The same answer for a wrong password, an unknown address and a locked account.
     const denied = new UnauthorizedException('Invalid email or password');
@@ -81,6 +89,14 @@ export class AuthService {
       if (user && !ok) await this.countFailure(user.id);
       throw denied;
     }
+    if (user.twoStep?.enabledAt) {
+      // Only someone with the right password learns this. The failure count stays until the code is right.
+      if (!dto.code) return { twoStepRequired: true as const };
+      if (!(await this.useCode(user.id, dto.code))) {
+        await this.countFailure(user.id);
+        throw new UnauthorizedException('Invalid code');
+      }
+    }
     if (user.failedLogins) await this.db.user.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null } });
 
     const session = await this.db.session.create({
@@ -88,6 +104,72 @@ export class AuthService {
     });
     await this.event(user.id, 'signed_in');
     return this.issue(user.id, session.id);
+  }
+
+  async twoStepStatus(userId: string) {
+    const two = await this.db.twoStep.findUnique({ where: { userId } });
+    const enabled = !!two?.enabledAt;
+    return { enabled, backupCodesLeft: enabled ? two.backupHashes.length : 0 };
+  }
+
+  /** Makes a new secret. Nothing changes at sign-in until a code from it is confirmed. */
+  async twoStepSetup(userId: string, password: string) {
+    const user = await this.db.user.findUniqueOrThrow({ where: { id: userId }, include: { twoStep: true } });
+    if (user.twoStep?.enabledAt) throw new ConflictException('Two-step sign-in is already on');
+    if (!(await argon2.verify(user.passwordHash, password))) {
+      await this.countFailure(userId);
+      throw new ForbiddenException('Wrong password');
+    }
+    const secret = base32(randomBytes(20));
+    const data = { secret: seal(secret), lastStep: 0, backupHashes: [] };
+    await this.db.twoStep.upsert({ where: { userId }, create: { userId, ...data }, update: data });
+    const label = encodeURIComponent(`SafeLink:${user.email}`);
+    return { secret, uri: `otpauth://totp/${label}?secret=${secret}&issuer=SafeLink` };
+  }
+
+  /** Switches it on, signs other devices out and returns the backup codes, shown this once. */
+  async twoStepEnable(userId: string, sessionId: string, code: string) {
+    const two = await this.db.twoStep.findUnique({ where: { userId } });
+    const step = two && !two.enabledAt ? matchingStep(open(two.secret), tidy(code)) : null;
+    if (step === null) throw new BadRequestException('Invalid code');
+    const backupCodes = Array.from({ length: BACKUP_CODES }, () => base32(randomBytes(7)).slice(0, 10));
+    await this.db.twoStep.update({
+      where: { userId },
+      data: { enabledAt: new Date(), lastStep: step, backupHashes: backupCodes.map(sha256) },
+    });
+    await this.revokeOthers(userId, sessionId);
+    await this.event(userId, 'two_step_on');
+    return { backupCodes };
+  }
+
+  async twoStepDisable(userId: string, password: string, code: string) {
+    const user = await this.db.user.findUniqueOrThrow({ where: { id: userId } });
+    const denied = new ForbiddenException('Wrong password or code');
+    if (user.lockedUntil && user.lockedUntil > new Date()) throw denied;
+    if (!(await argon2.verify(user.passwordHash, password)) || !(await this.useCode(userId, code))) {
+      await this.countFailure(userId);
+      throw denied;
+    }
+    await this.db.twoStep.delete({ where: { userId } });
+    await this.event(userId, 'two_step_off');
+  }
+
+  /** Accepts each authenticator code and each backup code once, even if sent twice at once. */
+  private async useCode(userId: string, code: string): Promise<boolean> {
+    const two = await this.db.twoStep.findUnique({ where: { userId } });
+    if (!two?.enabledAt) return false;
+    const typed = tidy(code);
+    if (/^\d{6}$/.test(typed)) {
+      const step = matchingStep(open(two.secret), typed);
+      if (step === null) return false;
+      const used = await this.db.twoStep.updateMany({ where: { userId, lastStep: { lt: step } }, data: { lastStep: step } });
+      return used.count === 1;
+    }
+    const hash = sha256(typed);
+    const removed = await this.db.$executeRaw`
+      UPDATE "TwoStep" SET "backupHashes" = array_remove("backupHashes", ${hash})
+      WHERE "userId" = ${userId}::uuid AND ${hash} = ANY("backupHashes")`;
+    return removed === 1;
   }
 
   private async countFailure(userId: string) {

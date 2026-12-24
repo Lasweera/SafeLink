@@ -15,6 +15,8 @@ export class LoginDto {
   @IsEmail() email: string;
   @IsString() @Length(1, 128) password: string;
   @IsOptional() @IsString() @Length(1, 80) deviceName?: string;
+  /** An authenticator or backup code, for accounts with two-step sign-in. */
+  @IsOptional() @IsString() @Length(6, 20) code?: string;
 }
 export class RefreshDto {
   @IsString() @Length(20, 200) refreshToken: string;

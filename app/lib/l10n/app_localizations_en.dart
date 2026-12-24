@@ -885,4 +885,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quietTo => 'Until';
+
+  @override
+  String get twoStep => 'Two-step sign-in';
+
+  @override
+  String get twoStepExplain =>
+      'Signing in also asks for a code from an authenticator app, so your password alone is not enough. SafeLink will never call or message you to ask for this code.';
+
+  @override
+  String get twoStepOn => 'Two-step sign-in is on';
+
+  @override
+  String get setUp => 'Set up';
+
+  @override
+  String get turnOff => 'Turn off';
+
+  @override
+  String get twoStepAddKey =>
+      'In your authenticator app, choose to enter a setup key, paste this key, then type the six-digit code it shows.';
+
+  @override
+  String get copyKey => 'Copy key';
+
+  @override
+  String get copyCodes => 'Copy codes';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get authenticatorCode => 'Code from the authenticator app';
+
+  @override
+  String get codeOrBackup => 'Authenticator code or backup code';
+
+  @override
+  String get twoStepBackupExplain =>
+      'Save these backup codes somewhere safe, not only on this phone. Each works once if you lose the authenticator. They are shown only now.';
+
+  @override
+  String get twoStepSaved => 'I have saved them';
+
+  @override
+  String get twoStepWrong =>
+      'That code did not work. Try the newest code, or a backup code.';
+
+  @override
+  String get eventTwoStepOn => 'Two-step sign-in switched on';
+
+  @override
+  String get eventTwoStepOff => 'Two-step sign-in switched off';
+
+  @override
+  String backupCodesLeft(int count) {
+    return 'Backup codes left: $count';
+  }
 }

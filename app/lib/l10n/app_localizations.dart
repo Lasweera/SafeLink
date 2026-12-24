@@ -1716,6 +1716,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Until'**
   String get quietTo;
+
+  /// No description provided for @twoStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step sign-in'**
+  String get twoStep;
+
+  /// No description provided for @twoStepExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in also asks for a code from an authenticator app, so your password alone is not enough. SafeLink will never call or message you to ask for this code.'**
+  String get twoStepExplain;
+
+  /// No description provided for @twoStepOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step sign-in is on'**
+  String get twoStepOn;
+
+  /// No description provided for @setUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get setUp;
+
+  /// No description provided for @turnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get turnOff;
+
+  /// No description provided for @twoStepAddKey.
+  ///
+  /// In en, this message translates to:
+  /// **'In your authenticator app, choose to enter a setup key, paste this key, then type the six-digit code it shows.'**
+  String get twoStepAddKey;
+
+  /// No description provided for @copyKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy key'**
+  String get copyKey;
+
+  /// No description provided for @copyCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy codes'**
+  String get copyCodes;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @authenticatorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from the authenticator app'**
+  String get authenticatorCode;
+
+  /// No description provided for @codeOrBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator code or backup code'**
+  String get codeOrBackup;
+
+  /// No description provided for @twoStepBackupExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Save these backup codes somewhere safe, not only on this phone. Each works once if you lose the authenticator. They are shown only now.'**
+  String get twoStepBackupExplain;
+
+  /// No description provided for @twoStepSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'I have saved them'**
+  String get twoStepSaved;
+
+  /// No description provided for @twoStepWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code did not work. Try the newest code, or a backup code.'**
+  String get twoStepWrong;
+
+  /// No description provided for @eventTwoStepOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step sign-in switched on'**
+  String get eventTwoStepOn;
+
+  /// No description provided for @eventTwoStepOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step sign-in switched off'**
+  String get eventTwoStepOff;
+
+  /// No description provided for @backupCodesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup codes left: {count}'**
+  String backupCodesLeft(int count);
 }
 
 class _AppLocalizationsDelegate

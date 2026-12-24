@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/app_lock.dart';
 import '../../core/providers.dart';
@@ -51,6 +52,8 @@ class _SecurityState extends ConsumerState<SecurityScreen> {
       'password_reset': l.eventReset,
       'signed_out_other_devices': l.eventSignedOutOthers,
       'sign_in_locked': l.eventLocked,
+      'two_step_on': l.eventTwoStepOn,
+      'two_step_off': l.eventTwoStepOff,
     };
     String when(Object? iso) {
       final time = DateTime.parse(iso as String).toLocal();
@@ -72,6 +75,13 @@ class _SecurityState extends ConsumerState<SecurityScreen> {
           context,
           ref.watch(securityProvider),
           (data) => [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.password_outlined),
+              title: Text(l.twoStep),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/two-step'),
+            ),
             Heading(l.devices),
             for (final d in data.devices)
               ListTile(

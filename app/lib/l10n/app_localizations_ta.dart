@@ -898,4 +898,61 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get quietTo => 'வரை';
+
+  @override
+  String get twoStep => 'இரு-படி உள்நுழைவு';
+
+  @override
+  String get twoStepExplain =>
+      'உள்நுழையும்போது அங்கீகரிப்புச் செயலியின் குறியீடும் கேட்கப்படும்; கடவுச்சொல் மட்டும் போதாது. இந்தக் குறியீட்டைக் கேட்டு SafeLink ஒருபோதும் அழைக்காது, செய்தி அனுப்பாது.';
+
+  @override
+  String get twoStepOn => 'இரு-படி உள்நுழைவு இயக்கத்தில் உள்ளது';
+
+  @override
+  String get setUp => 'அமைக்கவும்';
+
+  @override
+  String get turnOff => 'முடக்கவும்';
+
+  @override
+  String get twoStepAddKey =>
+      'அங்கீகரிப்புச் செயலியில் அமைவுச் சாவியை உள்ளிடுவதைத் தேர்ந்தெடுத்து, இந்தச் சாவியை ஒட்டி, அது காட்டும் ஆறு இலக்கக் குறியீட்டைத் தட்டச்சு செய்யவும்.';
+
+  @override
+  String get copyKey => 'சாவியை நகலெடு';
+
+  @override
+  String get copyCodes => 'குறியீடுகளை நகலெடு';
+
+  @override
+  String get copied => 'நகலெடுக்கப்பட்டது';
+
+  @override
+  String get authenticatorCode => 'அங்கீகரிப்புச் செயலியின் குறியீடு';
+
+  @override
+  String get codeOrBackup => 'அங்கீகரிப்புக் குறியீடு அல்லது காப்புக் குறியீடு';
+
+  @override
+  String get twoStepBackupExplain =>
+      'இந்தக் காப்புக் குறியீடுகளைப் பாதுகாப்பான இடத்தில் சேமிக்கவும்; இந்தத் தொலைபேசியில் மட்டும் அல்ல. அங்கீகரிப்புச் செயலியை இழந்தால் ஒவ்வொன்றும் ஒரு முறை பயன்படும். இப்போது மட்டுமே காட்டப்படும்.';
+
+  @override
+  String get twoStepSaved => 'சேமித்துவிட்டேன்';
+
+  @override
+  String get twoStepWrong =>
+      'அந்தக் குறியீடு வேலை செய்யவில்லை. புதிய குறியீட்டை அல்லது காப்புக் குறியீட்டை முயற்சிக்கவும்.';
+
+  @override
+  String get eventTwoStepOn => 'இரு-படி உள்நுழைவு இயக்கப்பட்டது';
+
+  @override
+  String get eventTwoStepOff => 'இரு-படி உள்நுழைவு முடக்கப்பட்டது';
+
+  @override
+  String backupCodesLeft(int count) {
+    return 'மீதமுள்ள காப்புக் குறியீடுகள்: $count';
+  }
 }

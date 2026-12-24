@@ -22,6 +22,37 @@ class FakeApi extends Api {
   final shared = <Map<String, Object>>[];
   bool revoked = false;
 
+  /// Set to make sign-in ask for a second code.
+  String? secondCode;
+  bool twoStepOn = false;
+
+  @override
+  Future<List<Map<String, dynamic>>> devices() async => [];
+
+  @override
+  Future<List<Map<String, dynamic>>> securityEvents() async => [];
+
+  @override
+  Future<bool> login(String email, String password, [String? code]) async {
+    if (secondCode != null && code == null) return false;
+    if (secondCode != null && code != secondCode) throw Exception('wrong');
+    sent.add('login');
+    return true;
+  }
+
+  @override
+  Future<({bool enabled, int backupCodesLeft})> twoStep() async =>
+      (enabled: twoStepOn, backupCodesLeft: 8);
+
+  @override
+  Future<String> setUpTwoStep(String password) async => 'SETUPKEY234567';
+
+  @override
+  Future<List<String>> enableTwoStep(String code) async {
+    twoStepOn = true;
+    return ['BACKUPCODE'];
+  }
+
   final deleted = <String>[];
 
   @override
@@ -158,7 +189,8 @@ class FakeApi extends Api {
   };
 
   @override
-  Future<bool> get signedIn async => true;
+  Future<bool> get signedIn async => !signedOut;
+  bool signedOut = false;
 
   @override
   Future<void> setMuted(List<String> types) async => muted = types;
@@ -403,6 +435,49 @@ void main() {
     await tap(tester, 'No');
     await tap(tester, 'Yes, and it was confirmed');
   }
+
+  testWidgets('sign-in asks for the second code when the account has one', (
+    tester,
+  ) async {
+    await pump(tester);
+    api.secondCode = '123456';
+    api.signedOut = true;
+    await tap(tester, 'Profile');
+    await tap(tester, 'Sign in');
+    await tester.enterText(find.byType(TextField).at(0), 'a@x.test');
+    await tester.enterText(find.byType(TextField).at(1), 'long-password');
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(api.sent, isEmpty);
+
+    await tester.enterText(find.byType(TextField).at(2), '000000');
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('That code did not work'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).at(2), '123456');
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(api.sent, ['login']);
+  });
+
+  testWidgets('two-step sign-in is set up and shows backup codes once', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Profile');
+    await tap(tester, 'Security');
+    await tap(tester, 'Two-step sign-in');
+    await tester.enterText(find.byType(TextField), 'long-password');
+    await tap(tester, 'Set up');
+    expect(find.text('SETUPKEY234567'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '123456');
+    await tap(tester, 'Turn on');
+    expect(find.text('BACKUPCODE'), findsOneWidget);
+    await tap(tester, 'I have saved them');
+    expect(find.text('BACKUPCODE'), findsNothing);
+    expect(find.text('Two-step sign-in is on'), findsOneWidget);
+  });
 
   for (final language in ['si', 'ta']) {
     testWidgets('system text works in $language', (tester) async {

@@ -886,4 +886,61 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get quietTo => 'දක්වා';
+
+  @override
+  String get twoStep => 'පියවර දෙකේ පිවිසුම';
+
+  @override
+  String get twoStepExplain =>
+      'පිවිසෙන විට authenticator යෙදුමකින් කේතයක්ද ඉල්ලයි, එබැවින් මුරපදය පමණක් ප්‍රමාණවත් නොවේ. මේ කේතය ඉල්ලා SafeLink කිසි විටක ඔබට ඇමතුමක් හෝ පණිවිඩයක් නොයවයි.';
+
+  @override
+  String get twoStepOn => 'පියවර දෙකේ පිවිසුම සක්‍රියයි';
+
+  @override
+  String get setUp => 'සකසන්න';
+
+  @override
+  String get turnOff => 'අක්‍රිය කරන්න';
+
+  @override
+  String get twoStepAddKey =>
+      'authenticator යෙදුමේ setup key ඇතුළත් කිරීම තෝරා, මේ යතුර අලවා, එහි පෙන්වන ඉලක්කම් හයේ කේතය ටයිප් කරන්න.';
+
+  @override
+  String get copyKey => 'යතුර පිටපත් කරන්න';
+
+  @override
+  String get copyCodes => 'කේත පිටපත් කරන්න';
+
+  @override
+  String get copied => 'පිටපත් කරන ලදී';
+
+  @override
+  String get authenticatorCode => 'authenticator යෙදුමේ කේතය';
+
+  @override
+  String get codeOrBackup => 'authenticator කේතය හෝ උපස්ථ කේතය';
+
+  @override
+  String get twoStepBackupExplain =>
+      'මේ උපස්ථ කේත මේ දුරකථනයේ පමණක් නොව ආරක්ෂිත තැනක තබන්න. authenticator නැති වුවහොත් එක් එක් කේතය එක් වරක් භාවිත කළ හැක. ඒවා පෙන්වන්නේ දැන් පමණි.';
+
+  @override
+  String get twoStepSaved => 'මම ඒවා සුරැකුවා';
+
+  @override
+  String get twoStepWrong =>
+      'එම කේතය ක්‍රියා කළේ නැත. නවතම කේතය හෝ උපස්ථ කේතයක් උත්සාහ කරන්න.';
+
+  @override
+  String get eventTwoStepOn => 'පියවර දෙකේ පිවිසුම සක්‍රිය කරන ලදී';
+
+  @override
+  String get eventTwoStepOff => 'පියවර දෙකේ පිවිසුම අක්‍රිය කරන ලදී';
+
+  @override
+  String backupCodesLeft(int count) {
+    return 'ඉතිරි උපස්ථ කේත: $count';
+  }
 }

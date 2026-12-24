@@ -76,6 +76,8 @@ Built:
 - Lessons and recovery guides served by the API, with opt-in progress backup
 - Android push notifications through Firebase, off until switched on, with general lock-screen text and
   quiet hours (see "Push notifications" below)
+- Optional two-step sign-in with an authenticator app and one-time backup codes, in the Security centre.
+  Set `TWO_STEP_KEY` in production (see [docs/operations.md](docs/operations.md))
 - Text size and high contrast settings
 - A screenshot can be added to a share: checked, stripped of hidden details, on private disk, signed
   five-minute links, deleted on revoke or expiry
@@ -94,7 +96,7 @@ Not built:
 - Look-alike domain detection (needs a verified list of official domains)
 - Object storage and malware scanning for attachments (they are on local disk)
 - A job queue: cleanup runs on timers in the API process
-- Crash reporting, phone-number registration, passkeys or a second sign-in step
+- Crash reporting, phone-number registration or passkeys
 - Official telephone numbers (none are listed until verified)
 - Android call and SMS features (spec: later phase)
 

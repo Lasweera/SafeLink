@@ -330,5 +330,29 @@
  "pushDenied": "Notifications could not be switched on. Allow them for SafeLink in the phone’s settings.",
  "quietTitle": "Quiet hours",
  "quietFrom": "From",
- "quietTo": "Until"
+ "quietTo": "Until",
+ "twoStep": "Two-step sign-in",
+ "twoStepExplain": "Signing in also asks for a code from an authenticator app, so your password alone is not enough. SafeLink will never call or message you to ask for this code.",
+ "twoStepOn": "Two-step sign-in is on",
+ "setUp": "Set up",
+ "turnOff": "Turn off",
+ "twoStepAddKey": "In your authenticator app, choose to enter a setup key, paste this key, then type the six-digit code it shows.",
+ "copyKey": "Copy key",
+ "copyCodes": "Copy codes",
+ "copied": "Copied",
+ "authenticatorCode": "Code from the authenticator app",
+ "codeOrBackup": "Authenticator code or backup code",
+ "twoStepBackupExplain": "Save these backup codes somewhere safe, not only on this phone. Each works once if you lose the authenticator. They are shown only now.",
+ "twoStepSaved": "I have saved them",
+ "twoStepWrong": "That code did not work. Try the newest code, or a backup code.",
+ "eventTwoStepOn": "Two-step sign-in switched on",
+ "eventTwoStepOff": "Two-step sign-in switched off",
+ "backupCodesLeft": "Backup codes left: {count}",
+ "@backupCodesLeft": {
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ }
 }
