@@ -9,7 +9,7 @@ import { PrismaService } from '../prisma/prisma.service';
 export class UpdateMeDto {
   @IsOptional() @IsIn(LANGUAGES) language?: Language;
   @IsOptional() @IsBoolean() historyEnabled?: boolean;
-  @IsOptional() @IsArray() @ArrayUnique() @IsIn(['review_waiting', 'review_answered'], { each: true })
+  @IsOptional() @IsArray() @ArrayUnique() @IsIn(['review_waiting', 'review_answered', 'high_risk_alert'], { each: true })
   mutedNotifications?: string[];
   @IsOptional() @IsString() @Length(1, 40) displayName?: string;
 }
@@ -64,7 +64,7 @@ export class PrivacyController {
   @Post('export')
   @HttpCode(200)
   async export(@CurrentUser() { userId }: Principal) {
-    const [account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons] = await Promise.all([
+    const [account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons, support, alerts, attachments] = await Promise.all([
       this.db.user.findUniqueOrThrow({ where: { id: userId }, select: { ...profile, createdAt: true } }),
       this.db.session.findMany({ where: { userId }, select: { deviceName: true, createdAt: true, lastUsedAt: true, revokedAt: true } }),
       this.db.sessionEvent.findMany({ where: { userId }, select: { type: true, createdAt: true } }),
@@ -79,8 +79,11 @@ export class PrivacyController {
       this.db.threatReport.findMany({ where: { reporterId: userId }, select: { hostname: true, category: true, note: true, status: true, createdAt: true } }),
       this.db.recoveryCase.findMany({ where: { ownerId: userId }, select: { guideId: true, doneSteps: true, updatedAt: true } }),
       this.db.learningProgress.findMany({ where: { userId }, select: { lessonId: true, completedAt: true } }),
+      this.db.supportRequest.findMany({ where: { ownerId: userId }, select: { topic: true, message: true, reply: true, createdAt: true } }),
+      this.db.circleAlert.findMany({ where: { ownerId: userId }, select: { circleId: true, recipientId: true } }),
+      this.db.attachment.findMany({ where: { ownerId: userId }, select: { mime: true, size: true, createdAt: true } }),
     ]);
-    return { exportedAt: new Date(), account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons };
+    return { exportedAt: new Date(), account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons, support, alerts, attachments };
   }
 
   /** Deletes the account at once. Circles this user organizes are deleted with it. */

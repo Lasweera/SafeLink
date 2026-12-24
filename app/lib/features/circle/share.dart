@@ -8,6 +8,7 @@ import '../../core/content_safety.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import 'attach.dart';
 import 'circle.dart';
 import 'common.dart';
 
@@ -30,6 +31,9 @@ class _ShareState extends ConsumerState<ShareScreen> {
   String _scope = 'summary';
   int _days = 1;
   final _excerpt = TextEditingController();
+  String? _picture;
+  // Kept with the file it came from, so editing does not upload it twice.
+  (String, String)? _uploaded;
   Map<String, dynamic>? _preview;
   Map<String, Object>? _request;
   String _requestKey = '';
@@ -74,6 +78,13 @@ class _ShareState extends ConsumerState<ShareScreen> {
         'excerpt': redact(_excerpt.text.trim()),
     };
     await _run((api) async {
+      if (_picture case final path?) {
+        if (_uploaded?.$1 != path) {
+          final data = await ref.read(screenshotReaderProvider).bytes(path);
+          _uploaded = (path, await api.upload(data, imageType(data)));
+        }
+        request['attachmentId'] = _uploaded!.$2;
+      }
       final send = switch (widget.type) {
         'analysis' => api.previewAnalysisShare,
         'recovery' => api.previewRecoveryShare,
@@ -204,6 +215,11 @@ class _ShareState extends ConsumerState<ShareScreen> {
               ),
             ),
         const Gap(),
+        AttachPicture(
+          path: _picture,
+          onChanged: (path) => setState(() => _picture = path),
+        ),
+        const Gap(),
         Text(l.howLong, style: theme.titleMedium),
         Wrap(
           spacing: 8,
@@ -231,6 +247,8 @@ class _ShareState extends ConsumerState<ShareScreen> {
           else ...[
             Text(l.theyWillSee, style: theme.titleMedium),
             SharedContent(content: preview['content'] as Map<String, dynamic>),
+            if (preview['attachmentUrl'] case final String url)
+              SharedPicture(path: url),
             Text((preview['to'] as List).map(personLabel).join(', ')),
             Text(l.days(_days)),
             const Gap(),

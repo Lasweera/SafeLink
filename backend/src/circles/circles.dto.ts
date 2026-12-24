@@ -24,6 +24,9 @@ export class ShareDto {
   /** Text the owner chose to add to a message or link check. */
   @IsOptional() @Trim() @IsString() @Length(1, 1000)
   excerpt?: string;
+  /** One picture the owner chose and previewed. */
+  @IsOptional() @IsUUID()
+  attachmentId?: string;
   /** Seven days at most (spec 13.3). */
   @IsInt() @Min(1) @Max(168) expiresInHours: number;
 }

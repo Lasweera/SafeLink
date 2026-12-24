@@ -5,6 +5,7 @@ import '../../core/api.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import 'attach.dart';
 import 'circle.dart';
 import 'common.dart';
 
@@ -74,6 +75,8 @@ class _ReviewState extends ConsumerState<ReviewScreen> {
         if (mine) Text((review['to'] as List).map(personLabel).join(', ')),
         if (review['content'] case final Map<String, dynamic> content)
           SharedContent(content: content),
+        if (review['attachmentUrl'] case final String url)
+          SharedPicture(path: url),
         const Gap(),
         Text(l.advice, style: theme.titleMedium),
         if ((review['responses'] as List).isEmpty) Text(l.nothingHere),

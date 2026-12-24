@@ -371,6 +371,58 @@ class Api {
   Future<List<Map<String, dynamic>>> myReports() =>
       _list('/threat-reports/mine');
 
+  /// Uploads a picture to a short-lived signed address and returns its id.
+  Future<String> upload(Uint8List bytes, String mime) async {
+    final ticket =
+        await _send(
+              'POST',
+              '/uploads/presign',
+              data: {'mime': mime, 'size': bytes.length},
+            )
+            as Map;
+    try {
+      await _dio.put<void>(
+        ticket['uploadUrl'] as String,
+        data: Stream.fromIterable([bytes]),
+        options: Options(
+          contentType: mime,
+          headers: {Headers.contentLengthHeader: bytes.length},
+        ),
+      );
+    } on DioException catch (e) {
+      if (e.response == null) throw OfflineException();
+      rethrow;
+    }
+    return ticket['id'] as String;
+  }
+
+  /// Turns a signed path from the server into an address to load.
+  String fileUrl(String path) => '$apiUrl$path';
+
+  Future<List<String>> alertRecipients(String circleId) async {
+    final body = await _send('GET', '/circles/$circleId/alerts') as Map;
+    return List<String>.from(body['recipientIds'] as List);
+  }
+
+  Future<void> setAlertRecipients(String circleId, List<String> ids) =>
+      _send('PUT', '/circles/$circleId/alerts', data: {'recipientIds': ids});
+
+  Future<void> askSupport(String topic, String message) =>
+      _send('POST', '/support', data: {'topic': topic, 'message': message});
+
+  Future<List<Map<String, dynamic>>> mySupport() => _list('/support/mine');
+
+  Future<List<Map<String, dynamic>>> openSupport() => _list('/admin/support');
+
+  Future<void> replySupport(String id, String reply) =>
+      _send('POST', '/admin/support/$id/reply', data: {'reply': reply});
+
+  Future<void> addIndicator(String url, int days) => _send(
+    'POST',
+    '/moderation/indicators',
+    data: {'url': url, 'expiresInDays': days},
+  );
+
   Future<List<Map<String, dynamic>>> _list(String path) async => [
     for (final item in await _send('GET', path) as List)
       item as Map<String, dynamic>,

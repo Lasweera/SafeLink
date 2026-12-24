@@ -31,12 +31,16 @@ class Guide {
 }
 
 /// Exported from the backend (`npm run export:protocols`).
+// loadString decodes large files on another isolate; these are small enough not to.
+Future<String> _read(AssetBundle bundle, String key) async =>
+    utf8.decode(Uint8List.sublistView(await bundle.load(key)));
+
 Future<List<Protocol>> loadProtocols(
   AssetBundle bundle,
   String language,
 ) async {
   final all =
-      jsonDecode(await bundle.loadString('assets/protocols.json'))
+      jsonDecode(await _read(bundle, 'assets/protocols.json'))
           as Map<String, dynamic>;
   final data = all[language] as Map<String, dynamic>;
   return [
@@ -57,8 +61,7 @@ Future<List<Protocol>> loadProtocols(
 }
 
 Future<List<Guide>> loadGuides(AssetBundle bundle, String language) async {
-  final data =
-      jsonDecode(await bundle.loadString('assets/recovery.json')) as List;
+  final data = jsonDecode(await _read(bundle, 'assets/recovery.json')) as List;
   return [
     for (final g in data)
       Guide(g['id'] as String, g['title'][language] as String, [

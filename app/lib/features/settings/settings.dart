@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/backup.dart';
 import '../../core/providers.dart';
@@ -103,6 +104,7 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
             for (final (type, label) in [
               ('review_waiting', l.notifyWaiting),
               ('review_answered', l.notifyAnswered),
+              ('high_risk_alert', l.notifyRisk),
             ])
               SwitchListTile(
                 title: Text(label),
@@ -116,6 +118,13 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
           subtitle: Text(l.backupNote),
           value: ref.read(storeProvider).backup,
           onChanged: _backup,
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.support_agent),
+          title: Text(l.support),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/support'),
         ),
         Heading(l.onThisDevice),
         for (final (name, state) in features)

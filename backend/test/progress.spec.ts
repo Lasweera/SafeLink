@@ -57,7 +57,7 @@ describe('Lessons, recovery guides and progress backup', () => {
 
   it('serves guides and lessons without signing in', async () => {
     const guides = await http().get('/api/v1/recovery/guides?lang=si').expect(200);
-    expect(guides.body).toHaveLength(6);
+    expect(guides.body).toHaveLength(7);
     const lessons = await http().get('/api/v1/learning/lessons').expect(200);
     expect(lessons.body[0]).toMatchObject({ id: 'otp', answer: 1 });
   });

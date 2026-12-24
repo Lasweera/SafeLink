@@ -49,6 +49,37 @@ class FakeApi extends Api {
   String role = 'user';
   final evidence = <(String, String)>[];
   List<String> muted = [];
+  final uploads = <String>[];
+  final alerted = <String>[];
+  final asked = <(String, String)>[];
+  final listed = <String>[];
+
+  @override
+  Future<String> upload(Uint8List bytes, String mime) async {
+    uploads.add(mime);
+    return 'f1';
+  }
+
+  @override
+  Future<List<String>> alertRecipients(String circleId) async => alerted;
+
+  @override
+  Future<void> setAlertRecipients(String circleId, List<String> ids) async =>
+      alerted
+        ..clear()
+        ..addAll(ids);
+
+  @override
+  Future<void> askSupport(String topic, String message) async =>
+      asked.add((topic, message));
+
+  @override
+  Future<List<Map<String, dynamic>>> mySupport() async => [
+    for (final a in asked) {'message': a.$2, 'reply': null},
+  ];
+
+  @override
+  Future<void> addIndicator(String url, int days) async => listed.add(url);
   final savedLessons = <String>{'otp'};
   final savedSteps = <int>{};
 
@@ -268,6 +299,11 @@ class FakeReader extends ScreenshotReader {
   Future<String> read(String path) async => 'Send your OTP now';
   @override
   Future<void> discard(String path) async {}
+  @override
+  Future<String?> pickForSharing() async => 'missing.png';
+  @override
+  Future<Uint8List> bytes(String path) async =>
+      Uint8List.fromList([0x89, 0x50, 0x4e, 0x47]);
 }
 
 class _NoTokens implements TokenStore {
@@ -598,6 +634,71 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     }
+  });
+
+  testWidgets('a picture is uploaded at the preview, not when chosen', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Get recovery steps');
+    await tap(tester, 'I sent money to a scammer');
+    await tap(tester, 'Ask someone I trust');
+    await tap(tester, 'Amma (a***@x.test)');
+    await tap(tester, 'Add a screenshot');
+    expect(api.uploads, isEmpty);
+    await tap(tester, 'Preview');
+    expect(api.uploads, ['image/png']);
+    await tap(tester, 'Share');
+    expect(api.shared.single['attachmentId'], 'f1');
+  });
+
+  testWidgets('high-risk alerts go only to people who are chosen', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Circle');
+    await tap(tester, 'Alert someone about high-risk checks');
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pumpAndSettle();
+    await tap(tester, 'Save');
+    expect(api.alerted, hasLength(1));
+  });
+
+  testWidgets('a support request is sent from settings', (tester) async {
+    await pump(tester);
+    await tap(tester, 'Profile');
+    await tap(tester, 'Settings and help');
+    await tap(tester, 'Help and support');
+    await tester.enterText(find.byType(TextField), 'The code never arrived');
+    await tap(tester, 'Send request');
+    expect(api.asked, [('problem', 'The code never arrived')]);
+  });
+
+  testWidgets('a moderator lists a site only after confirming', (tester) async {
+    await pump(tester);
+    api.role = 'moderator';
+    await tap(tester, 'Profile');
+    await tap(tester, 'Moderation');
+    await tester.enterText(find.byType(TextField), 'https://bad.example');
+    await tester.tap(
+      find.widgetWithText(OutlinedButton, 'List a verified harmful site'),
+    );
+    await tester.pumpAndSettle();
+    expect(api.listed, isEmpty);
+    await tester.tap(find.text('List a verified harmful site').last);
+    await tester.pumpAndSettle();
+    expect(api.listed, ['https://bad.example']);
+  });
+
+  testWidgets('the business check is on the Check tab, not Home', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(find.text('A supplier changed payment details'), findsNothing);
+    await tester.tap(find.text('Check').last);
+    await tester.pumpAndSettle();
+    await tap(tester, 'A supplier changed payment details');
+    expect(find.text('Question 1 of 5'), findsOneWidget);
   });
 
   testWidgets('main screens meet tap-target and label guidelines', (

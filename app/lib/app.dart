@@ -22,6 +22,7 @@ import 'features/privacy/privacy.dart';
 import 'features/reports/report.dart';
 import 'features/security/security.dart';
 import 'features/settings/settings.dart';
+import 'features/support/support.dart';
 import 'features/verify/verify.dart';
 import 'features/onboarding/onboarding.dart';
 import 'features/profile/profile.dart';
@@ -95,6 +96,7 @@ GoRouter _router(bool onboarded) {
       GoRoute(path: '/report', builder: (_, _) => const ReportScreen()),
       GoRoute(path: '/moderation', builder: (_, _) => const ModerationScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyScreen()),
       GoRoute(
         path: '/reset-password',

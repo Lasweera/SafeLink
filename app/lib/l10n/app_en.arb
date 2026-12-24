@@ -67,7 +67,7 @@
  "previewButton": "Preview",
  "analyseButton": "Analyse",
  "editButton": "Edit",
- "checking": "Checking wording and link form. Links are not opened.",
+ "checking": "Checking the wording and links…",
  "signInForAnalysis": "Sign in to analyse this. Nothing has been sent.",
  "confirmedTitle": "Confirmed by a threat list",
  "suspiciousTitle": "Warning signs",
@@ -291,5 +291,36 @@
  "highContrast": "Higher contrast",
  "catAppeal": "Listed by mistake",
  "appealRequest": "Asks to remove this site from the list",
- "appealConfirm": "Accept and take this site off the list?"
+ "appealConfirm": "Accept and take this site off the list?",
+ "greeting": "Hello",
+ "forBusiness": "For businesses",
+ "addPicture": "Add a screenshot",
+ "pictureNote": "This picture will be uploaded and shown to the people you choose. It may show names and numbers.",
+ "removePicture": "Remove picture",
+ "alertChoose": "Alert someone about high-risk checks",
+ "alertExplain": "They are told only that you had a high-risk check, not what it was. Off until you choose someone.",
+ "highRiskFrom": "{name} had a high-risk check. Consider contacting them.",
+ "notifyRisk": "Tell me when someone alerts me about risk",
+ "support": "Help and support",
+ "supportExplain": "Ask a question or report a problem. Do not include codes, passwords or card numbers. Replies appear here.",
+ "topicAccount": "Account",
+ "topicPrivacy": "Privacy",
+ "topicSafety": "Safety",
+ "topicProblem": "Something is not working",
+ "topicOther": "Other",
+ "waitingReply": "Waiting for a reply",
+ "supportReplied": "Support has replied",
+ "supportDesk": "Open requests",
+ "addSite": "List a verified harmful site",
+ "addSiteConfirm": "Add this site to the list?",
+ "sharingHistory": "What I have shared",
+ "@highRiskFrom": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "sendRequest": "Send request",
+ "supportMessage": "Your question or problem"
 }

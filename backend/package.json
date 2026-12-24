@@ -10,7 +10,8 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "grant:moderator": "node scripts/grant-moderator.js",
-    "export:protocols": "npm run build && node scripts/export-protocols.js"
+    "export:protocols": "npm run build && node scripts/export-protocols.js",
+    "retention:dry-run": "node scripts/retention-dry-run.js"
   },
   "jest": {
     "testEnvironment": "node",

@@ -81,6 +81,13 @@ class PrivacyScreen extends ConsumerWidget {
                 ),
               ),
             const Gap(24),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.group_outlined),
+              title: Text(l.sharingHistory),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go('/circle'),
+            ),
             OutlinedButton(
               onPressed: () async {
                 final messenger = ScaffoldMessenger.of(context);

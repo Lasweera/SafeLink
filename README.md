@@ -69,6 +69,12 @@ Built:
 - Settings: notification choices, what works on this device, clearing data on the phone, limits
 - Lessons and recovery guides served by the API, with opt-in progress backup
 - Text size and high contrast settings
+- A screenshot can be added to a share: checked, stripped of hidden details, on private disk, signed
+  five-minute links, deleted on revoke or expiry
+- Optional alerts to chosen circle members when a check is high risk (off until chosen)
+- Help and support requests, answered in the app by a support role
+- A check for a supplier's changed payment details, and recovery steps for a clicked link
+- Totals for administrators with small groups withheld; retention dry run and legal hold
 - Appeals: a site owner can ask for a listing to be removed, from the report screen (needs an account)
 - Sign-in pause after repeated wrong passwords, `/api/v1/health`, request ids, one error shape
 - SMTP email (set `SMTP_URL`, `MAIL_FROM`), Android release signing, CI with a secret scan, backend Dockerfile
@@ -76,13 +82,17 @@ Built:
 Not built:
 - Push notifications (helpers see requests only inside the app)
 - iOS share extension; nothing has been built or run on iOS
-- Appeals against a listing, and an external threat-intelligence provider
+- An external threat-intelligence provider
 - Look-alike domain detection (needs a verified list of official domains)
-- Sharing an image attachment with a circle (needs private file storage)
+- Object storage and malware scanning for attachments (they are on local disk)
+- A job queue: cleanup runs on timers in the API process
+- Crash reporting, phone-number registration, passkeys or a second sign-in step
 - Official telephone numbers (none are listed until verified)
 - Android call and SMS features (spec: later phase)
 
 See [docs/before-launch.md](docs/before-launch.md), [docs/threat-model.md](docs/threat-model.md),
+[docs/operations.md](docs/operations.md), [docs/device-support.md](docs/device-support.md),
+[docs/pilot-plan.md](docs/pilot-plan.md), [docs/terms-draft.md](docs/terms-draft.md),
 [docs/incident-response-draft.md](docs/incident-response-draft.md) and
 [docs/privacy-notice-draft.md](docs/privacy-notice-draft.md).
 

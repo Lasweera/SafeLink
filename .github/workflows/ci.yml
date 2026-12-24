@@ -50,6 +50,8 @@ jobs:
           flutter-version: 3.50.4
       - run: flutter pub get
       # Deprecation notices (the move to material_ui) are reported but do not fail the build.
+      # Generated localizations are excluded: `pub get` rewrites them unformatted.
+      - run: dart format --output=none --set-exit-if-changed $(git ls-files 'lib/*.dart' 'test/*.dart' | grep -v '^lib/l10n/')
       - run: flutter analyze
       - run: flutter test
 

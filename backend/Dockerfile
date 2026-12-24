@@ -16,6 +16,9 @@ COPY --from=build /srv/prisma ./prisma
 COPY package.json ./
 COPY content ./content
 COPY scripts ./scripts
+# Shared screenshots. Mount a volume here, or replace UploadsService with object storage.
+ENV UPLOAD_DIR=/srv/uploads
+RUN mkdir /srv/uploads && chown node /srv/uploads
 USER node
 EXPOSE 3000
 # Run `npx prisma migrate deploy` as a release step before starting a new version.

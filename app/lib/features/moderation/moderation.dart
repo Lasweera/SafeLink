@@ -26,6 +26,13 @@ class ModerationScreen extends ConsumerStatefulWidget {
 
 class _ModerationState extends ConsumerState<ModerationScreen> {
   int _days = 30;
+  final _site = TextEditingController();
+
+  @override
+  void dispose() {
+    _site.dispose();
+    super.dispose();
+  }
 
   Future<void> _change(Future<void> Function() action) async {
     await attempt(context, action);
@@ -99,6 +106,25 @@ class _ModerationState extends ConsumerState<ModerationScreen> {
                 ),
               ),
             ),
+          Heading(l.addSite),
+          TextField(
+            controller: _site,
+            keyboardType: TextInputType.url,
+            decoration: InputDecoration(labelText: l.linkField),
+          ),
+          const Gap(8),
+          OutlinedButton(
+            onPressed: () async {
+              final url = _site.text.trim();
+              if (url.length < 3) return;
+              if (!await confirm(context, l.addSiteConfirm, l.addSite)) return;
+              await _change(() async {
+                await api.addIndicator(url, _days);
+                _site.clear();
+              });
+            },
+            child: Text(l.addSite),
+          ),
           Heading(l.listedSites),
           if (data.indicators.isEmpty) Text(l.nothingHere),
           for (final i in data.indicators)

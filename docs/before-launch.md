@@ -16,4 +16,6 @@
 - [ ] Switch on private vulnerability reporting and add a contact to `SECURITY.md`; finish the incident plan
 - [ ] Independent security test; review `threat-model.md`
 - [ ] Privacy policy, terms, age limit, legal review
-- [ ] Pilot with real users
+- [ ] Appoint support staff; agree `operations.md`; test a restore; fill in `terms-draft.md`
+- [ ] Persistent disk or object storage for shared screenshots, with a malware scan
+- [ ] Pilot with real users (`pilot-plan.md`)

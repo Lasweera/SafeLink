@@ -194,8 +194,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get editButton => 'திருத்து';
 
   @override
-  String get checking =>
-      'சொற்களும் இணைப்பு அமைப்பும் சரிபார்க்கப்படுகின்றன. இணைப்புகள் திறக்கப்படாது.';
+  String get checking => 'சொற்களையும் இணைப்புகளையும் சரிபார்க்கிறது…';
 
   @override
   String get signInForAnalysis =>
@@ -796,4 +795,81 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get appealConfirm => 'ஏற்று இந்தத் தளத்தைப் பட்டியலிலிருந்து நீக்கவா?';
+
+  @override
+  String get greeting => 'வணக்கம்';
+
+  @override
+  String get forBusiness => 'வணிகங்களுக்கு';
+
+  @override
+  String get addPicture => 'திரைப்பிடிப்பைச் சேர்';
+
+  @override
+  String get pictureNote =>
+      'இந்தப் படம் பதிவேற்றப்பட்டு நீங்கள் தேர்ந்தெடுப்பவர்களுக்குக் காட்டப்படும். அதில் பெயர்களும் எண்களும் இருக்கலாம்.';
+
+  @override
+  String get removePicture => 'படத்தை நீக்கு';
+
+  @override
+  String get alertChoose => 'அதிக ஆபத்துச் சோதனைகள் பற்றி ஒருவருக்குத் தெரிவி';
+
+  @override
+  String get alertExplain =>
+      'உங்களுக்கு அதிக ஆபத்துச் சோதனை இருந்தது என்பது மட்டுமே அவர்களுக்குச் சொல்லப்படும். நீங்கள் ஒருவரைத் தேர்ந்தெடுக்கும் வரை அணைந்திருக்கும்.';
+
+  @override
+  String highRiskFrom(String name) {
+    return '$name என்பவருக்கு அதிக ஆபத்துச் சோதனை இருந்தது. அவரைத் தொடர்பு கொள்ளுங்கள்.';
+  }
+
+  @override
+  String get notifyRisk => 'ஆபத்து பற்றி ஒருவர் எச்சரிக்கும்போது தெரிவி';
+
+  @override
+  String get support => 'உதவியும் ஆதரவும்';
+
+  @override
+  String get supportExplain =>
+      'கேள்வி கேளுங்கள் அல்லது சிக்கலைப் புகாரளியுங்கள். குறியீடுகள், கடவுச்சொற்கள், அட்டை எண்களைச் சேர்க்க வேண்டாம். பதில்கள் இங்கே தோன்றும்.';
+
+  @override
+  String get topicAccount => 'கணக்கு';
+
+  @override
+  String get topicPrivacy => 'தனியுரிமை';
+
+  @override
+  String get topicSafety => 'பாதுகாப்பு';
+
+  @override
+  String get topicProblem => 'ஏதோ வேலை செய்யவில்லை';
+
+  @override
+  String get topicOther => 'மற்றவை';
+
+  @override
+  String get waitingReply => 'பதிலுக்காகக் காத்திருக்கிறது';
+
+  @override
+  String get supportReplied => 'ஆதரவுக் குழு பதிலளித்துள்ளது';
+
+  @override
+  String get supportDesk => 'திறந்த கோரிக்கைகள்';
+
+  @override
+  String get addSite => 'சரிபார்த்த தீங்கான தளத்தைப் பட்டியலிடு';
+
+  @override
+  String get addSiteConfirm => 'இந்தத் தளத்தைப் பட்டியலில் சேர்க்கவா?';
+
+  @override
+  String get sharingHistory => 'நான் பகிர்ந்தவை';
+
+  @override
+  String get sendRequest => 'கோரிக்கையை அனுப்பு';
+
+  @override
+  String get supportMessage => 'உங்கள் கேள்வி அல்லது சிக்கல்';
 }

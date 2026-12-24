@@ -1,7 +1,7 @@
 import { Text, t } from '../common/i18n';
 import type { SignalId } from '../risk-engine/signals';
 
-export const PROTOCOL_VERSION = '1.0.0';
+export const PROTOCOL_VERSION = '1.1.0';
 
 export interface Option {
   id: string;
@@ -28,6 +28,8 @@ export const ACTIONS = [
   'share_screen',
   'share_details',
   'something_else',
+  // For businesses; the app lists it apart from the six everyday actions.
+  'payment_change',
 ] as const;
 export type ActionId = (typeof ACTIONS)[number];
 
@@ -192,6 +194,25 @@ export const PROTOCOLS: Protocol[] = [
         ],
       },
       initiator,
+      urgency,
+      secrecy,
+      verification,
+    ],
+  },
+  {
+    action: 'payment_change',
+    title: t('A supplier changed payment details', 'සැපයුම්කරුවෙකු ගෙවීම් විස්තර වෙනස් කළා', 'ஒரு வழங்குநர் கட்டண விவரங்களை மாற்றினார்'),
+    questions: [
+      yesNo('details_changed', t('Does the invoice or message give a new bank account or payment method?', 'ඉන්වොයිසියේ හෝ පණිවිඩයේ නව බැංකු ගිණුමක් හෝ ගෙවීම් ක්‍රමයක් තිබේද?', 'விலைப்பட்டியல் அல்லது செய்தியில் புதிய வங்கிக் கணக்கு அல்லது கட்டண முறை உள்ளதா?'), 'changed_payment_details'),
+      {
+        id: 'channel',
+        text: t('How did the change reach you?', 'වෙනස ඔබට ලැබුණේ කෙසේද?', 'மாற்றம் உங்களுக்கு எப்படி வந்தது?'),
+        options: [
+          opt('usual', t('Through the usual contact, as part of normal business', 'සාමාන්‍ය ව්‍යාපාර කටයුතු ලෙස සුපුරුදු සම්බන්ධතාවයෙන්', 'வழக்கமான தொடர்பு மூலம், இயல்பான வணிகத்தில்')),
+          opt('new', t('From a new or slightly different email, number or person', 'නව හෝ මඳක් වෙනස් විද්‍යුත් තැපෑලකින්, අංකයකින් හෝ පුද්ගලයෙකුගෙන්', 'புதிய அல்லது சற்று வேறுபட்ட மின்னஞ்சல், எண் அல்லது நபரிடமிருந்து'), 'unexpected_contact', 'identity_mismatch'),
+          notSure,
+        ],
+      },
       urgency,
       secrecy,
       verification,

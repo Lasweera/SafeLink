@@ -5,12 +5,14 @@ import { PrismaService } from '../prisma/prisma.service';
 import { Evaluation } from '../risk-engine/risk-engine';
 import { RespondDto, ShareDto } from './circles.dto';
 import { CirclesService } from './circles.service';
+import { UploadsService } from '../uploads/uploads.service';
 import { person, personSelect } from './people';
 import { buildAnalysisContent, buildContent, buildRecoveryContent, isRecoveryGuide, renderContent, ShareContent } from './share-content';
 
 const include = {
   owner: { select: personSelect },
   recipients: { include: { user: { select: personSelect } } },
+  attachments: { where: { uploadedAt: { not: null } } },
   responses: { include: { author: { select: personSelect } }, orderBy: { createdAt: 'asc' } },
 } satisfies Prisma.SharedReviewInclude;
 
@@ -23,11 +25,20 @@ const hideNumbers = (text: string) => text.replace(/\d(?:[ -]?\d){3,}/g, '••
 
 @Injectable()
 export class ReviewsService {
-  constructor(private readonly db: PrismaService, private readonly circles: CirclesService) {}
+  constructor(
+    private readonly db: PrismaService,
+    private readonly circles: CirclesService,
+    private readonly uploads: UploadsService,
+  ) {}
 
   async preview(ownerId: string, subject: Subject, dto: ShareDto, language: Language) {
     const { content, recipients } = await this.prepare(ownerId, subject, dto);
-    return { to: recipients.map(person), expiresInHours: dto.expiresInHours, content: renderContent(content, language) };
+    return {
+      to: recipients.map(person),
+      expiresInHours: dto.expiresInHours,
+      content: renderContent(content, language),
+      ...(dto.attachmentId ? { attachmentUrl: this.uploads.link(dto.attachmentId, 'get') } : {}),
+    };
   }
 
   /** The request key makes a retried share return the first one instead of a copy. */
@@ -51,6 +62,9 @@ export class ReviewsService {
         recipients: { create: recipients.map((r) => ({ userId: r.id })) },
       },
     });
+    if (dto.attachmentId) {
+      await this.db.attachment.updateMany({ where: { id: dto.attachmentId, ownerId, reviewId: null }, data: { reviewId: review.id } });
+    }
     await this.notify(recipients.map((r) => r.id), 'review_waiting', review.id);
     await this.audit(ownerId, 'share.created', review.id);
     return { id: review.id };
@@ -101,11 +115,20 @@ export class ReviewsService {
       data: { revokedAt: new Date(), content: {} },
     });
     if (count !== 1) throw new NotFoundException();
+    const files = await this.db.attachment.findMany({ where: { reviewId: id }, select: { id: true } });
+    await this.db.attachment.deleteMany({ where: { reviewId: id } });
+    for (const file of files) await this.uploads.remove(file.id);
     await this.audit(ownerId, 'share.revoked', id);
   }
 
   private async prepare(ownerId: string, subject: Subject, dto: ShareDto) {
     const content = await this.content(ownerId, subject, dto);
+    if (dto.attachmentId) {
+      const file = await this.db.attachment.findFirst({
+        where: { id: dto.attachmentId, ownerId, reviewId: null, uploadedAt: { not: null } },
+      });
+      if (!file) throw new NotFoundException();
+    }
     await this.circles.membership(ownerId, dto.circleId);
     const members = await this.db.circleMembership.findMany({
       where: { circleId: dto.circleId, userId: { in: dto.recipientIds, not: ownerId } },
@@ -163,6 +186,10 @@ export class ReviewsService {
       // A helper does not learn who else was asked.
       to: mine ? review.recipients.map((r) => person(r.user)) : [],
       content: review.revokedAt ? null : renderContent(review.content as unknown as ShareContent, language),
+      attachmentUrl:
+        !review.revokedAt && review.expiresAt > new Date() && review.attachments.length
+          ? this.uploads.link(review.attachments[0].id, 'get')
+          : null,
       responses: review.responses
         .filter((r) => mine || r.authorId === viewerId)
         .map((r) => ({ from: person(r.author), verdict: r.verdict, message: r.message })),

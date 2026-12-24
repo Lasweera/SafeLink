@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { Assessment } from '@prisma/client';
 import { Language } from '../common/i18n';
 import { PrismaService } from '../prisma/prisma.service';
+import { AlertsService } from '../circles/alerts';
 import { findProtocol, PROTOCOL_VERSION } from '../protocols/protocols';
 import type { FindingId } from '../threat-analysis/findings';
 import { addEvidence, Band, evaluate, Evaluation, explain } from '../risk-engine/risk-engine';
@@ -10,7 +11,7 @@ import { AnswerDto } from './assessments.dto';
 /** Every query is scoped by owner, so another user's id behaves like a missing one. */
 @Injectable()
 export class AssessmentsService {
-  constructor(private readonly db: PrismaService) {}
+  constructor(private readonly db: PrismaService, private readonly alerts: AlertsService) {}
 
   create(ownerId: string, action: string) {
     return this.db.assessment.create({
@@ -54,6 +55,7 @@ export class AssessmentsService {
       where: { id },
       data: { result: { ...result }, band: result.band, engineVersion: result.engineVersion, evaluatedAt: new Date() },
     });
+    await this.alert(ownerId, id, result.band);
     return this.view(saved, language);
   }
 
@@ -64,7 +66,12 @@ export class AssessmentsService {
     if (!analysis) throw new NotFoundException();
     const result = addEvidence(assessment.result as unknown as Evaluation, analysis.band as Band, analysis.findings as FindingId[]);
     const saved = await this.db.assessment.update({ where: { id }, data: { result: { ...result }, band: result.band } });
+    await this.alert(ownerId, id, result.band);
     return this.view(saved, language);
+  }
+
+  private async alert(ownerId: string, id: string, band: Band) {
+    if (band === 'high' || band === 'critical') await this.alerts.highRisk(ownerId, id);
   }
 
   async read(ownerId: string, id: string, language: Language) {

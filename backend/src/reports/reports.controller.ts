@@ -1,7 +1,8 @@
-import { BadRequestException, Body, CanActivate, Controller, Delete, ExecutionContext, ForbiddenException, Get, HttpCode, Injectable, NotFoundException, Param, ParseUUIDPipe, Post, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, HttpCode, NotFoundException, Param, ParseUUIDPipe, Post, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { Equals, IsIn, IsInt, IsString, Length, Max, Min } from 'class-validator';
 import { AuthGuard, CurrentUser, Principal } from '../auth/auth.guard';
+import { RoleGuard } from '../common/roles';
 import { PrismaService } from '../prisma/prisma.service';
 import { hostnameOf, parseLink } from '../threat-analysis/detectors';
 
@@ -21,17 +22,11 @@ export class DecisionDto {
   @IsInt() @Min(1) @Max(365) expiresInDays: number;
 }
 
-@Injectable()
-export class ModeratorGuard implements CanActivate {
-  constructor(private readonly db: PrismaService) {}
-
-  async canActivate(context: ExecutionContext) {
-    const { userId } = context.switchToHttp().getRequest().principal as Principal;
-    const user = await this.db.user.findUnique({ where: { id: userId }, select: { role: true } });
-    if (user?.role !== 'moderator') throw new ForbiddenException();
-    return true;
-  }
+export class IndicatorDto {
+  @IsString() @Length(3, 2048) url: string;
+  @IsInt() @Min(1) @Max(365) expiresInDays: number;
 }
+const MODERATORS = 'SafeLink moderators';
 
 @Controller('threat-reports')
 @UseGuards(AuthGuard)
@@ -67,7 +62,7 @@ export class ReportsController {
 }
 
 @Controller('moderation')
-@UseGuards(AuthGuard, ModeratorGuard)
+@UseGuards(AuthGuard, RoleGuard('moderator'))
 export class ModerationController {
   constructor(private readonly db: PrismaService) {}
 
@@ -116,6 +111,23 @@ export class ModerationController {
       take: 200,
     });
     return rows.map((r) => ({ id: r.id, hostname: r.hostname, source: r.source.name, expiresAt: r.expiresAt }));
+  }
+
+  /** For a site a moderator has verified without a user report. */
+  @Post('indicators')
+  async add(@CurrentUser() user: Principal, @Body() dto: IndicatorDto) {
+    const link = parseLink(dto.url);
+    if (!link) throw new BadRequestException('Not a web link');
+    const source = await this.db.threatSource.upsert({ where: { name: MODERATORS }, create: { name: MODERATORS }, update: {} });
+    const hostname = hostnameOf(link);
+    const dates = { verifiedAt: new Date(), expiresAt: new Date(Date.now() + dto.expiresInDays * 24 * 60 * 60_000) };
+    const { id } = await this.db.threatIndicator.upsert({
+      where: { hostname_sourceId: { hostname, sourceId: source.id } },
+      create: { hostname, sourceId: source.id, ...dates },
+      update: dates,
+    });
+    await this.db.auditEvent.create({ data: { actorId: user.userId, type: 'indicator.added', subjectId: id } });
+    return { id, hostname };
   }
 
   /** Takes a wrongly listed site off the list at once. */

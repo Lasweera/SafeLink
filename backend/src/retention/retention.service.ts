@@ -23,31 +23,45 @@ export class RetentionService implements OnModuleInit, OnModuleDestroy {
     clearInterval(this.timer);
   }
 
-  async run(now = new Date()) {
+  /** With dryRun the same deletions are counted and then rolled back. */
+  async run(now = new Date(), { dryRun = false } = {}) {
     const ago = (days: number) => new Date(now.getTime() - days * DAY);
-    const expired = await this.db.sharedReview.findMany({ where: { expiresAt: { lt: now } }, select: { id: true, ownerId: true } });
-    await this.db.auditEvent.createMany({
-      data: expired.map((r) => ({ actorId: r.ownerId, type: 'share.expired', subjectId: r.id })),
-    });
-    const results = await this.db.$transaction([
-      this.db.sharedReview.deleteMany({ where: { expiresAt: { lt: now } } }),
-      this.db.assessment.deleteMany({
-        where: { OR: [{ createdAt: { lt: ago(90) } }, { createdAt: { lt: ago(1) }, owner: { historyEnabled: false } }] },
-      }),
-      this.db.threatAnalysis.deleteMany({
-        where: { OR: [{ createdAt: { lt: ago(90) } }, { createdAt: { lt: ago(1) }, owner: { historyEnabled: false } }] },
-      }),
-      this.db.circleInvitation.deleteMany({ where: { expiresAt: { lt: now } } }),
-      this.db.verificationCode.deleteMany({ where: { expiresAt: { lt: ago(1) } } }),
-      this.db.user.deleteMany({ where: { verifiedAt: null, createdAt: { lt: ago(7) } } }),
-      this.db.passwordReset.deleteMany({ where: { expiresAt: { lt: now } } }),
-      this.db.refreshToken.deleteMany({ where: { expiresAt: { lt: now } } }),
-      this.db.notification.deleteMany({ where: { createdAt: { lt: ago(30) } } }),
-      this.db.sessionEvent.deleteMany({ where: { createdAt: { lt: ago(365) } } }),
-      this.db.auditEvent.deleteMany({ where: { createdAt: { lt: ago(365) } } }),
-    ]);
-    const total = results.reduce((sum, r) => sum + r.count, 0);
-    if (total) this.logger.log(`Removed ${total} expired records`);
-    return total;
+    // A legal hold keeps that person's records until it is lifted.
+    const free = { owner: { legalHold: false } };
+    const old = [{ createdAt: { lt: ago(90) } }, { createdAt: { lt: ago(1) }, owner: { historyEnabled: false } }];
+    const counts: Record<string, number> = {};
+    const undo = new Error('dry run');
+    try {
+      await this.db.$transaction(async (tx) => {
+        const expired = await tx.sharedReview.findMany({
+          where: { expiresAt: { lt: now }, ...free },
+          select: { id: true, ownerId: true },
+        });
+        await tx.auditEvent.createMany({
+          data: expired.map((r) => ({ actorId: r.ownerId, type: 'share.expired', subjectId: r.id })),
+        });
+        const jobs = {
+          shares: () => tx.sharedReview.deleteMany({ where: { expiresAt: { lt: now }, ...free } }),
+          assessments: () => tx.assessment.deleteMany({ where: { OR: old, ...free } }),
+          messageChecks: () => tx.threatAnalysis.deleteMany({ where: { OR: old, ...free } }),
+          invitations: () => tx.circleInvitation.deleteMany({ where: { expiresAt: { lt: now } } }),
+          codes: () => tx.verificationCode.deleteMany({ where: { expiresAt: { lt: ago(1) } } }),
+          unverified: () => tx.user.deleteMany({ where: { verifiedAt: null, createdAt: { lt: ago(7) } } }),
+          resets: () => tx.passwordReset.deleteMany({ where: { expiresAt: { lt: now } } }),
+          tokens: () => tx.refreshToken.deleteMany({ where: { expiresAt: { lt: now } } }),
+          notifications: () => tx.notification.deleteMany({ where: { createdAt: { lt: ago(30) } } }),
+          support: () => tx.supportRequest.deleteMany({ where: { answeredAt: { lt: ago(90) }, ...free } }),
+          sessionEvents: () => tx.sessionEvent.deleteMany({ where: { createdAt: { lt: ago(365) } } }),
+          audit: () => tx.auditEvent.deleteMany({ where: { createdAt: { lt: ago(365) } } }),
+        };
+        for (const [name, job] of Object.entries(jobs)) counts[name] = (await job()).count;
+        if (dryRun) throw undo;
+      });
+    } catch (error) {
+      if (error !== undo) throw error;
+    }
+    const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+    if (total && !dryRun) this.logger.log(`Removed ${total} expired records`);
+    return { total, counts };
   }
 }

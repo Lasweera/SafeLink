@@ -95,6 +95,53 @@ class _CircleState extends ConsumerState<CircleScreen> {
     );
   });
 
+  Future<void> _alerts(String circleId, List<dynamic> members) => _run(
+    () async {
+      final api = ref.read(apiProvider);
+      final chosen = (await api.alertRecipients(circleId)).toSet();
+      if (!mounted) return;
+      final l = AppLocalizations.of(context);
+      final save = await showDialog<bool>(
+        context: context,
+        builder: (context) => StatefulBuilder(
+          builder: (context, update) => AlertDialog(
+            title: Text(l.alertChoose),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l.alertExplain),
+                  for (final m in members)
+                    if (m['you'] != true)
+                      CheckboxListTile(
+                        title: Text(m['name'] as String),
+                        value: chosen.contains(m['id']),
+                        onChanged: (on) => update(
+                          () => on!
+                              ? chosen.add(m['id'] as String)
+                              : chosen.remove(m['id']),
+                        ),
+                      ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(l.cancel),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(l.save),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (save == true) await api.setAlertRecipients(circleId, chosen.toList());
+    },
+  );
+
   Widget _circle(AppLocalizations l, Map<String, dynamic> circle) {
     final id = circle['id'] as String;
     final organizer = circle['role'] == 'organizer';
@@ -136,6 +183,12 @@ class _CircleState extends ConsumerState<CircleScreen> {
                 onPressed: () => _invite(id),
                 icon: const Icon(Icons.person_add_outlined),
                 label: Text(l.invite),
+              ),
+            if (members.length > 1)
+              TextButton.icon(
+                onPressed: () => _alerts(id, members),
+                icon: const Icon(Icons.campaign_outlined),
+                label: Text(l.alertChoose),
               ),
             TextButton(
               onPressed: () async {

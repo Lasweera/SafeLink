@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
 import '../../core/theme.dart';
+import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../notifications/notifications.dart';
@@ -26,7 +27,8 @@ class ActionCards extends ConsumerWidget {
     final protocols = ref.watch(protocolsProvider).value ?? const [];
     return Column(
       children: [
-        for (final p in protocols)
+        // The business check is offered on the Check tab only.
+        for (final p in protocols.where((p) => p.action != 'payment_change'))
           Card(
             child: ListTile(
               minTileHeight: 64,
@@ -103,6 +105,7 @@ class HomeScreen extends ConsumerWidget {
             ),
             const Gap(),
           ],
+          Text(l.greeting),
           Text(l.prompt, style: theme.headlineSmall),
           const Gap(12),
           const ActionCards(),
@@ -187,6 +190,26 @@ class CheckScreen extends StatelessWidget {
           const ActionCards(),
           const Gap(),
           const AnalyseButton(),
+          Heading(l.forBusiness),
+          Card(
+            child: Consumer(
+              builder: (context, ref, _) => ListTile(
+                minTileHeight: 64,
+                leading: const Icon(Icons.receipt_long_outlined),
+                title: Text(
+                  ref
+                          .watch(protocolsProvider)
+                          .value
+                          ?.where((p) => p.action == 'payment_change')
+                          .firstOrNull
+                          ?.title ??
+                      '',
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/check/payment_change'),
+              ),
+            ),
+          ),
         ],
       ),
     );

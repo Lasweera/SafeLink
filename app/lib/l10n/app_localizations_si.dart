@@ -193,8 +193,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get editButton => 'සංස්කරණය';
 
   @override
-  String get checking =>
-      'වචන සහ ලින්ක් ස්වභාවය පරීක්ෂා කරයි. ලින්ක් විවෘත නොකෙරේ.';
+  String get checking => 'වචන සහ ලින්ක් පරීක්ෂා කරමින්…';
 
   @override
   String get signInForAnalysis => 'මෙය විශ්ලේෂණයට පිවිසෙන්න. කිසිවක් යවා නැත.';
@@ -784,4 +783,81 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get appealConfirm => 'පිළිගෙන මෙම අඩවිය ලැයිස්තුවෙන් ඉවත් කරන්නද?';
+
+  @override
+  String get greeting => 'ආයුබෝවන්';
+
+  @override
+  String get forBusiness => 'ව්‍යාපාර සඳහා';
+
+  @override
+  String get addPicture => 'තිරරුවක් එක් කරන්න';
+
+  @override
+  String get pictureNote =>
+      'මෙම පින්තූරය උඩුගත කර ඔබ තෝරන අයට පෙන්වනු ලැබේ. එහි නම් සහ අංක තිබිය හැක.';
+
+  @override
+  String get removePicture => 'පින්තූරය ඉවත් කරන්න';
+
+  @override
+  String get alertChoose => 'ඉහළ අවදානම් පරීක්ෂා ගැන කෙනෙකුට දන්වන්න';
+
+  @override
+  String get alertExplain =>
+      'ඔබට ඉහළ අවදානම් පරීක්ෂාවක් තිබුණු බව පමණක් ඔවුන්ට කියනු ලැබේ, එහි අන්තර්ගතය නොවේ. ඔබ කෙනෙකු තෝරන තුරු අක්‍රියයි.';
+
+  @override
+  String highRiskFrom(String name) {
+    return '$name හට ඉහළ අවදානම් පරීක්ෂාවක් තිබුණි. ඔවුන්ව සම්බන්ධ කරගැනීම සලකා බලන්න.';
+  }
+
+  @override
+  String get notifyRisk => 'අවදානමක් ගැන කෙනෙක් දන්වන විට මට කියන්න';
+
+  @override
+  String get support => 'උදව් සහ සහාය';
+
+  @override
+  String get supportExplain =>
+      'ප්‍රශ්නයක් අසන්න හෝ ගැටලුවක් වාර්තා කරන්න. කේත, මුරපද හෝ කාඩ්පත් අංක ඇතුළත් නොකරන්න. පිළිතුරු මෙහි දිස්වේ.';
+
+  @override
+  String get topicAccount => 'ගිණුම';
+
+  @override
+  String get topicPrivacy => 'පෞද්ගලිකත්වය';
+
+  @override
+  String get topicSafety => 'ආරක්ෂාව';
+
+  @override
+  String get topicProblem => 'යමක් ක්‍රියා නොකරයි';
+
+  @override
+  String get topicOther => 'වෙනත්';
+
+  @override
+  String get waitingReply => 'පිළිතුරක් බලාපොරොත්තුවෙන්';
+
+  @override
+  String get supportReplied => 'සහාය කණ්ඩායම පිළිතුරු දී ඇත';
+
+  @override
+  String get supportDesk => 'විවෘත ඉල්ලීම්';
+
+  @override
+  String get addSite => 'තහවුරු කළ හානිකර අඩවියක් ලැයිස්තුගත කරන්න';
+
+  @override
+  String get addSiteConfirm => 'මෙම අඩවිය ලැයිස්තුවට එක් කරන්නද?';
+
+  @override
+  String get sharingHistory => 'මා බෙදා ගත් දේ';
+
+  @override
+  String get sendRequest => 'ඉල්ලීම යවන්න';
+
+  @override
+  String get supportMessage => 'ඔබේ ප්‍රශ්නය හෝ ගැටලුව';
 }

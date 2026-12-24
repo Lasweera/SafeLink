@@ -442,7 +442,7 @@ abstract class AppLocalizations {
   /// No description provided for @checking.
   ///
   /// In en, this message translates to:
-  /// **'Checking wording and link form. Links are not opened.'**
+  /// **'Checking the wording and links…'**
   String get checking;
 
   /// No description provided for @signInForAnalysis.
@@ -1524,6 +1524,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accept and take this site off the list?'**
   String get appealConfirm;
+
+  /// No description provided for @greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get greeting;
+
+  /// No description provided for @forBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'For businesses'**
+  String get forBusiness;
+
+  /// No description provided for @addPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a screenshot'**
+  String get addPicture;
+
+  /// No description provided for @pictureNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture will be uploaded and shown to the people you choose. It may show names and numbers.'**
+  String get pictureNote;
+
+  /// No description provided for @removePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove picture'**
+  String get removePicture;
+
+  /// No description provided for @alertChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert someone about high-risk checks'**
+  String get alertChoose;
+
+  /// No description provided for @alertExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'They are told only that you had a high-risk check, not what it was. Off until you choose someone.'**
+  String get alertExplain;
+
+  /// No description provided for @highRiskFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} had a high-risk check. Consider contacting them.'**
+  String highRiskFrom(String name);
+
+  /// No description provided for @notifyRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when someone alerts me about risk'**
+  String get notifyRisk;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and support'**
+  String get support;
+
+  /// No description provided for @supportExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question or report a problem. Do not include codes, passwords or card numbers. Replies appear here.'**
+  String get supportExplain;
+
+  /// No description provided for @topicAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get topicAccount;
+
+  /// No description provided for @topicPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get topicPrivacy;
+
+  /// No description provided for @topicSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get topicSafety;
+
+  /// No description provided for @topicProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Something is not working'**
+  String get topicProblem;
+
+  /// No description provided for @topicOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get topicOther;
+
+  /// No description provided for @waitingReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a reply'**
+  String get waitingReply;
+
+  /// No description provided for @supportReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Support has replied'**
+  String get supportReplied;
+
+  /// No description provided for @supportDesk.
+  ///
+  /// In en, this message translates to:
+  /// **'Open requests'**
+  String get supportDesk;
+
+  /// No description provided for @addSite.
+  ///
+  /// In en, this message translates to:
+  /// **'List a verified harmful site'**
+  String get addSite;
+
+  /// No description provided for @addSiteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this site to the list?'**
+  String get addSiteConfirm;
+
+  /// No description provided for @sharingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'What I have shared'**
+  String get sharingHistory;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @supportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question or problem'**
+  String get supportMessage;
 }
 
 class _AppLocalizationsDelegate

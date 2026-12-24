@@ -1,6 +1,6 @@
 {
  "en": {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "protocols": [
    {
     "action": "send_money",
@@ -555,11 +555,111 @@
       ]
      }
     ]
+   },
+   {
+    "action": "payment_change",
+    "title": "A supplier changed payment details",
+    "questions": [
+     {
+      "id": "details_changed",
+      "text": "Does the invoice or message give a new bank account or payment method?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "channel",
+      "text": "How did the change reach you?",
+      "options": [
+       {
+        "id": "usual",
+        "label": "Through the usual contact, as part of normal business"
+       },
+       {
+        "id": "new",
+        "label": "From a new or slightly different email, number or person"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "Are you being rushed, threatened or told it must happen now?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "Were you asked to keep it secret?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "Yes"
+       },
+       {
+        "id": "no",
+        "label": "No"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "Have you checked using a number or website you already had?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "Yes, and it was confirmed"
+       },
+       {
+        "id": "mismatch",
+        "label": "Yes, but something did not match"
+       },
+       {
+        "id": "no",
+        "label": "No, or only using details they gave me"
+       },
+       {
+        "id": "not_sure",
+        "label": "I am not sure"
+       }
+      ]
+     }
+    ]
    }
   ]
  },
  "si": {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "protocols": [
    {
     "action": "send_money",
@@ -1114,11 +1214,111 @@
       ]
      }
     ]
+   },
+   {
+    "action": "payment_change",
+    "title": "සැපයුම්කරුවෙකු ගෙවීම් විස්තර වෙනස් කළා",
+    "questions": [
+     {
+      "id": "details_changed",
+      "text": "ඉන්වොයිසියේ හෝ පණිවිඩයේ නව බැංකු ගිණුමක් හෝ ගෙවීම් ක්‍රමයක් තිබේද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "channel",
+      "text": "වෙනස ඔබට ලැබුණේ කෙසේද?",
+      "options": [
+       {
+        "id": "usual",
+        "label": "සාමාන්‍ය ව්‍යාපාර කටයුතු ලෙස සුපුරුදු සම්බන්ධතාවයෙන්"
+       },
+       {
+        "id": "new",
+        "label": "නව හෝ මඳක් වෙනස් විද්‍යුත් තැපෑලකින්, අංකයකින් හෝ පුද්ගලයෙකුගෙන්"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "ඔබව ඉක්මන් කරනවාද, තර්ජනය කරනවාද, නැතිනම් දැන්ම කළ යුතු යැයි කියනවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "එය රහසක් ලෙස තබා ගන්නා ලෙස කීවාද?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ඔව්"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ඔබ සතුව කලින් තිබූ අංකයක් හෝ වෙබ් අඩවියක් භාවිත කර පරීක්ෂා කළාද?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ඔව්, තහවුරු වුණා"
+       },
+       {
+        "id": "mismatch",
+        "label": "ඔව්, නමුත් යමක් නොගැළපුණා"
+       },
+       {
+        "id": "no",
+        "label": "නැහැ, නැතිනම් ඔවුන් දුන් විස්තර පමණයි"
+       },
+       {
+        "id": "not_sure",
+        "label": "මට විශ්වාස නැහැ"
+       }
+      ]
+     }
+    ]
    }
   ]
  },
  "ta": {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "protocols": [
    {
     "action": "send_money",
@@ -1607,6 +1807,106 @@
        {
         "id": "them",
         "label": "ஒருவர் எதிர்பாராமல் என்னைத் தொடர்பு கொண்டார்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "urgency",
+      "text": "உங்களை அவசரப்படுத்துகிறார்களா, மிரட்டுகிறார்களா அல்லது இப்போதே செய்ய வேண்டும் என்கிறார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "secrecy",
+      "text": "இதை இரகசியமாக வைக்கச் சொன்னார்களா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "verification",
+      "text": "ஏற்கனவே உங்களிடம் இருந்த எண் அல்லது இணையதளம் மூலம் சரிபார்த்தீர்களா?",
+      "options": [
+       {
+        "id": "confirmed",
+        "label": "ஆம், உறுதிப்படுத்தப்பட்டது"
+       },
+       {
+        "id": "mismatch",
+        "label": "ஆம், ஆனால் ஏதோ பொருந்தவில்லை"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை, அல்லது அவர்கள் தந்த விவரங்கள் மட்டும்"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "action": "payment_change",
+    "title": "ஒரு வழங்குநர் கட்டண விவரங்களை மாற்றினார்",
+    "questions": [
+     {
+      "id": "details_changed",
+      "text": "விலைப்பட்டியல் அல்லது செய்தியில் புதிய வங்கிக் கணக்கு அல்லது கட்டண முறை உள்ளதா?",
+      "options": [
+       {
+        "id": "yes",
+        "label": "ஆம்"
+       },
+       {
+        "id": "no",
+        "label": "இல்லை"
+       },
+       {
+        "id": "not_sure",
+        "label": "எனக்குத் தெரியவில்லை"
+       }
+      ]
+     },
+     {
+      "id": "channel",
+      "text": "மாற்றம் உங்களுக்கு எப்படி வந்தது?",
+      "options": [
+       {
+        "id": "usual",
+        "label": "வழக்கமான தொடர்பு மூலம், இயல்பான வணிகத்தில்"
+       },
+       {
+        "id": "new",
+        "label": "புதிய அல்லது சற்று வேறுபட்ட மின்னஞ்சல், எண் அல்லது நபரிடமிருந்து"
        },
        {
         "id": "not_sure",

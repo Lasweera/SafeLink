@@ -33,11 +33,14 @@ class NotificationsScreen extends ConsumerWidget {
                       ? Icons.mark_email_unread_outlined
                       : Icons.drafts_outlined,
                 ),
-                title: Text(
-                  n['type'] == 'review_answered'
-                      ? l.reviewAnswered
-                      : l.reviewWaiting,
-                ),
+                title: Text(switch (n['type']) {
+                  'review_answered' => l.reviewAnswered,
+                  'high_risk_alert' => l.highRiskFrom(
+                    n['from'] as String? ?? '?',
+                  ),
+                  'support_answered' => l.supportReplied,
+                  _ => l.reviewWaiting,
+                }),
                 onTap: () async {
                   try {
                     await ref.read(apiProvider).markRead(n['id'] as String);
@@ -45,7 +48,12 @@ class NotificationsScreen extends ConsumerWidget {
                     // Opening the review matters more than the read mark.
                   }
                   if (!context.mounted) return;
-                  await context.push('/review/${n['subjectId']}');
+                  await context.push(switch (n['type']) {
+                    // An alert carries no content to open.
+                    'high_risk_alert' => '/verify',
+                    'support_answered' => '/support',
+                    _ => '/review/${n['subjectId']}',
+                  });
                   ref.invalidate(notificationsProvider);
                 },
               ),

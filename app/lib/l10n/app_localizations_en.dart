@@ -193,8 +193,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editButton => 'Edit';
 
   @override
-  String get checking =>
-      'Checking wording and link form. Links are not opened.';
+  String get checking => 'Checking the wording and links…';
 
   @override
   String get signInForAnalysis =>
@@ -783,4 +782,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appealConfirm => 'Accept and take this site off the list?';
+
+  @override
+  String get greeting => 'Hello';
+
+  @override
+  String get forBusiness => 'For businesses';
+
+  @override
+  String get addPicture => 'Add a screenshot';
+
+  @override
+  String get pictureNote =>
+      'This picture will be uploaded and shown to the people you choose. It may show names and numbers.';
+
+  @override
+  String get removePicture => 'Remove picture';
+
+  @override
+  String get alertChoose => 'Alert someone about high-risk checks';
+
+  @override
+  String get alertExplain =>
+      'They are told only that you had a high-risk check, not what it was. Off until you choose someone.';
+
+  @override
+  String highRiskFrom(String name) {
+    return '$name had a high-risk check. Consider contacting them.';
+  }
+
+  @override
+  String get notifyRisk => 'Tell me when someone alerts me about risk';
+
+  @override
+  String get support => 'Help and support';
+
+  @override
+  String get supportExplain =>
+      'Ask a question or report a problem. Do not include codes, passwords or card numbers. Replies appear here.';
+
+  @override
+  String get topicAccount => 'Account';
+
+  @override
+  String get topicPrivacy => 'Privacy';
+
+  @override
+  String get topicSafety => 'Safety';
+
+  @override
+  String get topicProblem => 'Something is not working';
+
+  @override
+  String get topicOther => 'Other';
+
+  @override
+  String get waitingReply => 'Waiting for a reply';
+
+  @override
+  String get supportReplied => 'Support has replied';
+
+  @override
+  String get supportDesk => 'Open requests';
+
+  @override
+  String get addSite => 'List a verified harmful site';
+
+  @override
+  String get addSiteConfirm => 'Add this site to the list?';
+
+  @override
+  String get sharingHistory => 'What I have shared';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get supportMessage => 'Your question or problem';
 }

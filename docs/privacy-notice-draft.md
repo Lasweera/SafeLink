@@ -12,9 +12,13 @@ SafeLink is run by [legal entity and address]. Contact: [privacy contact].
 | Shared reviews and replies | Asking people you choose for advice | Until expiry, at most 7 days |
 | Device names, sign-in events | Account security | Events 1 year |
 | Reports you submit: website name, category, note | Protecting others after review | [decide] |
+| Support requests and replies | Answering you | 90 days after the reply |
+| Who you chose to alert about high-risk checks | Telling them, only that it happened | Until you change it |
 | Audit records without content | Security | 1 year |
 
-Screenshots are read on your phone and are not uploaded. The family phrase stays on your phone.
+A screenshot you check is read on your phone and not uploaded. A screenshot you choose to add to a
+share is uploaded, stripped of location and other hidden details, and deleted when the share is revoked
+or expires (after 15 minutes if you do not send it). The family phrase stays on your phone.
 
 You can copy your data and delete your account in the app. Backups clear within [period].
 

@@ -12,7 +12,7 @@ const combinations = (p: Protocol): Record<string, string>[] =>
   );
 
 describe('protocols', () => {
-  it('covers all six actions with text in every language', () => {
+  it('covers every action, six everyday and one for businesses, with text in every language', () => {
     expect(PROTOCOLS.map((p) => p.action)).toEqual([...ACTIONS]);
     for (const p of PROTOCOLS) {
       const texts = [p.title, ...p.questions.flatMap((q) => [q.text, ...q.options.map((o) => o.label)])];
