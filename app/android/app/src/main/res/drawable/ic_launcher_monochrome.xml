@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tool/make_icon.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M54,25 L77,33 L77,52 C77,68 67,78 54,84 C41,78 31,68 31,52 L31,33 Z"
+        android:strokeColor="#FFFFFF" android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+    <group android:translateX="54" android:translateY="52" android:rotation="-45">
+    <path android:pathData="M3,-7.5 L9,-7.5 A7.5,7.5 0 0 1 9,7.5 L3,7.5 M-3,-7.5 L-9,-7.5 A7.5,7.5 0 0 0 -9,7.5 L-3,7.5 M-7,0 L7,0"
+        android:strokeColor="#FFFFFF" android:strokeWidth="4.5"
+        android:strokeLineCap="round" />
+    </group>
+</vector>
