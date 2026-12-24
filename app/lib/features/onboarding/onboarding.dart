@@ -57,6 +57,12 @@ class WelcomeScreen extends ConsumerWidget {
           const Gap(24),
           Text(l.chooseLanguage, style: theme.titleMedium),
           const LanguagePicker(),
+          // A sample of the safety wording in the chosen language.
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.lightbulb_outline),
+            title: Text(l.tip),
+          ),
           const Gap(24),
           FilledButton(
             onPressed: () async {
@@ -67,6 +73,17 @@ class WelcomeScreen extends ConsumerWidget {
               if (context.mounted) context.go('/home');
             },
             child: Text(l.getStarted),
+          ),
+          TextButton(
+            onPressed: () async {
+              await ref
+                  .read(languageProvider.notifier)
+                  .set(ref.read(languageProvider));
+              if (!context.mounted) return;
+              context.go('/home');
+              context.push('/sign-in');
+            },
+            child: Text(l.alreadyHaveAccount),
           ),
         ],
       ),

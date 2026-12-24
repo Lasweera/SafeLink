@@ -12,6 +12,23 @@ export interface ShareContent {
   band: Band;
   signals: string[];
   answers: { questionId: string; optionId: string }[];
+  excerpt?: string;
+}
+
+const RECOVERY_TITLES = {
+  shared_code: t('I shared an OTP or password', 'මම OTP හෝ මුරපදයක් බෙදා ගත්තා', 'OTP அல்லது கடவுச்சொல்லைப் பகிர்ந்தேன்'),
+  installed_app: t('I installed a suspicious app', 'මම සැක සහිත යෙදුමක් ස්ථාපනය කළා', 'சந்தேகத்திற்குரிய செயலியை நிறுவினேன்'),
+  remote_access: t('Someone accessed my screen', 'කෙනෙක් මගේ තිරයට ප්‍රවේශ වුණා', 'ஒருவர் என் திரையை அணுகினார்'),
+  account_takeover: t('Someone took over my account', 'කෙනෙක් මගේ ගිණුම අත්පත් කරගත්තා', 'ஒருவர் என் கணக்கைக் கைப்பற்றினார்'),
+  sent_money: t('I sent money to a scammer', 'මම වංචාකාරයෙකුට මුදල් යැව්වා', 'மோசடியாளருக்குப் பணம் அனுப்பினேன்'),
+  shared_details: t('I shared personal details', 'මම පෞද්ගලික විස්තර බෙදා ගත්තා', 'தனிப்பட்ட விவரங்களைப் பகிர்ந்தேன்'),
+};
+const NEEDS_HELP = t('Asking for help', 'උදව් ඉල්ලයි', 'உதவி கேட்கிறார்');
+
+export const isRecoveryGuide = (id: string) => Object.prototype.hasOwnProperty.call(RECOVERY_TITLES, id);
+
+export function buildRecoveryContent(guideId: string): ShareContent {
+  return { action: `recovery:${guideId}`, band: 'suspicious', signals: [], answers: [] };
 }
 
 const ANALYSIS_TITLES = {
@@ -20,12 +37,13 @@ const ANALYSIS_TITLES = {
 };
 
 /** Warning signs only: the message or link itself is never stored, so never shared. */
-export function buildAnalysisContent(kind: string, band: string, findings: string[], scope: Scope): ShareContent {
+export function buildAnalysisContent(kind: string, band: string, findings: string[], scope: Scope, excerpt?: string): ShareContent {
   return {
     action: kind === 'url' ? 'url_check' : 'text_check',
     band: band as Band,
     signals: scope === 'full' ? findings : findings.slice(0, 1),
     answers: [],
+    ...(excerpt ? { excerpt } : {}),
   };
 }
 
@@ -42,21 +60,36 @@ export function buildContent(
     action,
     band: evaluation.band,
     // A summary carries one short reason; only the full assessment carries them all.
-    signals: scope === 'full' ? evaluation.signals : evaluation.signals.slice(0, 1),
+    signals: (() => {
+      const all = [...evaluation.signals, ...(evaluation.evidence ?? []).map((id) => `finding:${id}`)];
+      return scope === 'full' ? all : all.slice(0, 1);
+    })(),
     answers: chosen.map(({ questionId, optionId }) => ({ questionId, optionId })),
   };
 }
 
 export function renderContent(content: ShareContent, language: Language) {
+  if (content.action.startsWith('recovery:')) {
+    const guide = content.action.slice('recovery:'.length) as keyof typeof RECOVERY_TITLES;
+    return {
+      action: RECOVERY_TITLES[guide]?.[language] ?? guide,
+      band: content.band,
+      label: NEEDS_HELP[language],
+      reasons: [],
+      answers: [],
+    };
+  }
   const protocol = findProtocol(content.action);
   const title = ANALYSIS_TITLES[content.action as keyof typeof ANALYSIS_TITLES];
   return {
     action: (title ?? protocol?.title)?.[language] ?? content.action,
     band: content.band,
     label: BAND_LABEL[content.band][language],
-    reasons: content.signals.map((id) =>
-      title ? FINDINGS[id as FindingId].reason[language] : SIGNALS[id as SignalId].reason[language],
-    ),
+    reasons: content.signals.map((id) => {
+      if (id.startsWith('finding:')) return FINDINGS[id.slice('finding:'.length) as FindingId].reason[language];
+      return title ? FINDINGS[id as FindingId].reason[language] : SIGNALS[id as SignalId].reason[language];
+    }),
+    ...(content.excerpt ? { excerpt: content.excerpt } : {}),
     answers: content.answers.flatMap((a) => {
       const question = protocol?.questions.find((q) => q.id === a.questionId);
       const option = question?.options.find((o) => o.id === a.optionId);

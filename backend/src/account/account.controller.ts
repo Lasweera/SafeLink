@@ -1,6 +1,6 @@
 import { Body, Controller, ForbiddenException, Get, HttpCode, Patch, Post, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { IsBoolean, IsIn, IsOptional, IsString, Length } from 'class-validator';
+import { ArrayUnique, IsArray, IsBoolean, IsIn, IsOptional, IsString, Length } from 'class-validator';
 import { AuthGuard, CurrentUser, Principal } from '../auth/auth.guard';
 import { AuthService } from '../auth/auth.service';
 import { Language, LANGUAGES } from '../common/i18n';
@@ -9,13 +9,15 @@ import { PrismaService } from '../prisma/prisma.service';
 export class UpdateMeDto {
   @IsOptional() @IsIn(LANGUAGES) language?: Language;
   @IsOptional() @IsBoolean() historyEnabled?: boolean;
+  @IsOptional() @IsArray() @ArrayUnique() @IsIn(['review_waiting', 'review_answered'], { each: true })
+  mutedNotifications?: string[];
   @IsOptional() @IsString() @Length(1, 40) displayName?: string;
 }
 export class DeleteAccountDto {
   @IsString() @Length(1, 128) password: string;
 }
 
-const profile = { email: true, language: true, displayName: true, historyEnabled: true, role: true } as const;
+const profile = { email: true, language: true, displayName: true, historyEnabled: true, mutedNotifications: true, role: true } as const;
 
 @Controller()
 @UseGuards(AuthGuard)
@@ -28,7 +30,10 @@ export class AccountController {
   }
 
   @Patch('users/me')
-  update(@CurrentUser() user: Principal, @Body() dto: UpdateMeDto) {
+  async update(@CurrentUser() user: Principal, @Body() dto: UpdateMeDto) {
+    if (dto.historyEnabled !== undefined) {
+      await this.db.auditEvent.create({ data: { actorId: user.userId, type: 'consent.history_changed', subjectId: user.userId } });
+    }
     return this.db.user.update({ where: { id: user.userId }, data: { ...dto }, select: profile });
   }
 

@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api.dart';
+import '../../core/app_lock.dart';
 import '../../core/providers.dart';
 import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../circle/common.dart';
 
 class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({super.key});
@@ -32,10 +34,25 @@ class _SignInState extends ConsumerState<SignInScreen> {
     super.dispose();
   }
 
-  void _signedIn() {
+  Future<void> _signedIn() async {
+    if (!mounted) return;
+    await _offerLock();
     if (!mounted) return;
     ref.read(sessionProvider.notifier).changed();
     context.pop();
+  }
+
+  /// Asked once, after the first sign-in on this phone (ONB-05).
+  Future<void> _offerLock() async {
+    final store = ref.read(storeProvider);
+    if (store.appLock || store.lockOffered) return;
+    await store.setLockOffered();
+    if (!mounted) return;
+    final l = AppLocalizations.of(context);
+    if (!await confirm(context, l.offerLock, l.turnOn) || !mounted) return;
+    if (await ref.read(authenticatorProvider).authenticate(l.appLock)) {
+      await store.setAppLock(true);
+    }
   }
 
   Future<void> _submit() async {
@@ -51,13 +68,13 @@ class _SignInState extends ConsumerState<SignInScreen> {
       if (_verifying) {
         await api.verify(email, password, _code.text.trim());
         await api.login(email, password);
-        _signedIn();
+        await _signedIn();
       } else if (_creating) {
         await api.register(email, password, ref.read(languageProvider));
         if (mounted) setState(() => _verifying = true);
       } else {
         await api.login(email, password);
-        _signedIn();
+        await _signedIn();
       }
     } on OfflineException {
       if (mounted) setState(() => _error = l.errorOffline);

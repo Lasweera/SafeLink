@@ -52,6 +52,9 @@ class LocalStore {
   bool get appLock => _prefs.getBool('appLock') ?? false;
   Future<void> setAppLock(bool value) => _prefs.setBool('appLock', value);
 
+  bool get lockOffered => _prefs.getBool('lockOffered') ?? false;
+  Future<void> setLockOffered() => _prefs.setBool('lockOffered', true);
+
   Set<String> get doneLessons =>
       (_prefs.getStringList('lessons') ?? const []).toSet();
   Future<void> completeLesson(String id) =>

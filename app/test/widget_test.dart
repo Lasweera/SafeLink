@@ -26,6 +26,7 @@ class FakeApi extends Api {
   @override
   Future<Map<String, dynamic>> me() async => {
     'historyEnabled': true,
+    'mutedNotifications': muted,
     'role': role,
   };
 
@@ -46,6 +47,51 @@ class FakeApi extends Api {
   Future<List<Map<String, dynamic>>> notifications() async => [];
 
   String role = 'user';
+  final evidence = <(String, String)>[];
+  List<String> muted = [];
+
+  @override
+  Future<Map<String, dynamic>> addEvidence(
+    String assessmentId,
+    String analysisId,
+    String language,
+  ) async {
+    evidence.add((assessmentId, analysisId));
+    return {};
+  }
+
+  @override
+  Future<Map<String, dynamic>> pastResult(String id, String language) async => {
+    'assessmentId': id,
+    'band': 'critical',
+    'label': 'Critical risk',
+    'immediateAction': 'Stop.',
+    'reasons': ['Updated.'],
+    'doNot': <String>[],
+    'verification': 'Call your bank.',
+    'limitations': <String>[],
+  };
+
+  @override
+  Future<bool> get signedIn async => true;
+
+  @override
+  Future<void> setMuted(List<String> types) async => muted = types;
+
+  @override
+  Future<Map<String, dynamic>> previewRecoveryShare(
+    String guideId,
+    Map<String, Object> share,
+    String language,
+  ) async => previewShare(guideId, share, language);
+
+  @override
+  Future<void> shareRecovery(
+    String guideId,
+    Map<String, Object> share,
+    String requestKey,
+  ) async => shared.add({...share, 'guideId': guideId});
+
   final decisions = <(String, bool, int)>[];
 
   @override
@@ -433,6 +479,53 @@ void main() {
     await tester.tap(find.text('Approve').last);
     await tester.pumpAndSettle();
     expect(api.decisions, [('r9', true, 30)]);
+  });
+
+  testWidgets('a received message can be added to a check', (tester) async {
+    await pump(tester);
+    await answerShareCode(tester);
+    await tap(tester, 'Add the message or link you received');
+    await tester.enterText(find.byType(TextField), 'Send your OTP now');
+    await tap(tester, 'Preview');
+    await tap(tester, 'Analyse');
+    await tap(tester, 'Add this to my check');
+    expect(api.evidence, [('a1', '1')]);
+    expect(find.textContaining('Updated.'), findsOneWidget);
+  });
+
+  testWidgets('help can be asked for from a recovery checklist', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Get recovery steps');
+    await tap(tester, 'I sent money to a scammer');
+    await tap(tester, 'Ask someone I trust');
+    await tap(tester, 'Amma (a***@x.test)');
+    await tap(tester, 'Preview');
+    await tap(tester, 'Share');
+    expect(api.shared.single['guideId'], 'sent_money');
+  });
+
+  testWidgets('notification categories can be switched off', (tester) async {
+    await pump(tester);
+    await tap(tester, 'Profile');
+    await tap(tester, 'Settings and help');
+    await tap(tester, 'Tell me when I receive advice');
+    expect(api.muted, ['review_answered']);
+  });
+
+  testWidgets('main screens meet tap-target and label guidelines', (
+    tester,
+  ) async {
+    await pump(tester);
+    final handle = tester.ensureSemantics();
+    for (final tab in ['Home', 'Learn', 'Profile']) {
+      await tester.tap(find.text(tab).last);
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    }
+    handle.dispose();
   });
 
   test('redaction hides codes and card numbers but keeps links', () {

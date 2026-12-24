@@ -71,6 +71,12 @@ class ResultScreen extends StatelessWidget {
           const Gap(24),
           if (result['assessmentId'] case final String id) ...[
             OutlinedButton.icon(
+              onPressed: () => context.push('/analyse?check=$id'),
+              icon: const Icon(Icons.add_comment_outlined),
+              label: Text(l.addMessage),
+            ),
+            const Gap(8),
+            OutlinedButton.icon(
               onPressed: () => context.push('/share/$id'),
               icon: const Icon(Icons.group_outlined),
               label: Text(l.askSomeone),

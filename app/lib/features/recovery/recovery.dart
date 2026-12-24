@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../verify/verify.dart';
 
 /// Works offline and without an account (FR-OFF-01).
 class RecoveryScreen extends ConsumerWidget {
@@ -76,6 +78,34 @@ class _ChecklistState extends ConsumerState<ChecklistScreen> {
               ),
             const Gap(),
             Text(AppLocalizations.of(context).recoveryNote),
+            const Gap(),
+            Text(AppLocalizations.of(context).evidenceKeep),
+            Heading(AppLocalizations.of(context).officialSites),
+            for (final site in officialSites.entries)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(site.key),
+                subtitle: SelectableText(site.value),
+              ),
+            Text(
+              AppLocalizations.of(context).notVerifiedYet,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const Gap(),
+            OutlinedButton.icon(
+              onPressed: () async {
+                if (!await ref.read(apiProvider).signedIn) {
+                  if (!context.mounted) return;
+                  await context.push('/sign-in');
+                  if (!await ref.read(apiProvider).signedIn) return;
+                }
+                if (context.mounted) {
+                  context.push('/share/${widget.guideId}?type=recovery');
+                }
+              },
+              icon: const Icon(Icons.group_outlined),
+              label: Text(AppLocalizations.of(context).askSomeone),
+            ),
           ],
         ],
       ),

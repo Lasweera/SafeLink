@@ -50,6 +50,7 @@ class _SecurityState extends ConsumerState<SecurityScreen> {
       'refresh_token_reuse': l.eventReuse,
       'password_reset': l.eventReset,
       'signed_out_other_devices': l.eventSignedOutOthers,
+      'sign_in_locked': l.eventLocked,
     };
     String when(Object? iso) {
       final time = DateTime.parse(iso as String).toLocal();

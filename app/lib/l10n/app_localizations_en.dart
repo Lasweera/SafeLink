@@ -668,4 +668,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeListing => 'Stop warning about this site?';
+
+  @override
+  String get addMessage => 'Add the message or link you received';
+
+  @override
+  String get addToCheck => 'Add this to my check';
+
+  @override
+  String get excerptField => 'Part of the message to include (optional)';
+
+  @override
+  String get excerptNote =>
+      'Only what you type here is shared. Long numbers are hidden.';
+
+  @override
+  String get evidenceKeep =>
+      'Keep evidence: screenshots, messages, transaction references and times. Do not delete them yet.';
+
+  @override
+  String get alreadyHaveAccount => 'I already have an account';
+
+  @override
+  String get offerLock =>
+      'Lock SafeLink with your fingerprint, face or screen lock?';
+
+  @override
+  String get turnOn => 'Turn on';
+
+  @override
+  String get settingsHelp => 'Settings and help';
+
+  @override
+  String get notifyWaiting => 'Tell me when someone asks for advice';
+
+  @override
+  String get notifyAnswered => 'Tell me when I receive advice';
+
+  @override
+  String get onThisDevice => 'On this device';
+
+  @override
+  String get featureShare => 'Share text into SafeLink from other apps';
+
+  @override
+  String get featureScreenshot => 'Read text from screenshots';
+
+  @override
+  String get featurePush => 'Alerts when the app is closed';
+
+  @override
+  String get featureCalls => 'Call or SMS protection';
+
+  @override
+  String get stateActive => 'Active';
+
+  @override
+  String get stateOff => 'Off';
+
+  @override
+  String get stateUnavailable => 'Not available';
+
+  @override
+  String get clearPhone => 'Clear data saved on this phone';
+
+  @override
+  String get clearPhoneExplain =>
+      'This removes drafts, checklist and lesson progress, the family phrase and app lock from this phone. Your account is not changed.';
+
+  @override
+  String get legalTitle => 'Privacy and limits';
+
+  @override
+  String get legalDraft =>
+      'A full privacy policy and terms are not published yet. SafeLink is in testing.';
+
+  @override
+  String get limitsText =>
+      'SafeLink cannot see your calls or messages, cannot stop or reverse a payment, and cannot promise that something is safe.';
+
+  @override
+  String get eventLocked => 'Sign-in paused after repeated wrong passwords';
 }

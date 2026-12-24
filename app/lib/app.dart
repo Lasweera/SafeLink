@@ -21,6 +21,7 @@ import 'features/notifications/notifications.dart';
 import 'features/privacy/privacy.dart';
 import 'features/reports/report.dart';
 import 'features/security/security.dart';
+import 'features/settings/settings.dart';
 import 'features/verify/verify.dart';
 import 'features/onboarding/onboarding.dart';
 import 'features/profile/profile.dart';
@@ -64,13 +65,17 @@ GoRouter _router(bool onboarded) {
         path: '/recovery/:id',
         builder: (_, s) => ChecklistScreen(guideId: s.pathParameters['id']!),
       ),
-      GoRoute(path: '/analyse', builder: (_, _) => const AnalyseScreen()),
+      GoRoute(
+        path: '/analyse',
+        builder: (_, s) =>
+            AnalyseScreen(checkId: s.uri.queryParameters['check']),
+      ),
       GoRoute(path: '/join', builder: (_, _) => const JoinScreen()),
       GoRoute(
         path: '/share/:id',
         builder: (_, s) => ShareScreen(
           subjectId: s.pathParameters['id']!,
-          analysis: s.uri.queryParameters['type'] == 'analysis',
+          type: s.uri.queryParameters['type'],
         ),
       ),
       GoRoute(
@@ -89,6 +94,7 @@ GoRouter _router(bool onboarded) {
       ),
       GoRoute(path: '/report', builder: (_, _) => const ReportScreen()),
       GoRoute(path: '/moderation', builder: (_, _) => const ModerationScreen()),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyScreen()),
       GoRoute(
         path: '/reset-password',

@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, UseGuards } from '@nestjs/common';
 import { AuthGuard, CurrentUser, Principal } from '../auth/auth.guard';
 import { toLanguage } from '../common/i18n';
-import { CreateAssessmentDto, SaveAnswersDto } from './assessments.dto';
+import { CreateAssessmentDto, EvidenceDto, SaveAnswersDto } from './assessments.dto';
 import { AssessmentsService } from './assessments.service';
 
 @Controller('assessments')
@@ -29,6 +29,12 @@ export class AssessmentsController {
   @HttpCode(200)
   evaluate(@CurrentUser() user: Principal, @Param('id', ParseUUIDPipe) id: string, @Query('lang') lang?: string) {
     return this.assessments.evaluate(user.userId, id, toLanguage(lang));
+  }
+
+  @Post(':id/evidence')
+  @HttpCode(200)
+  evidence(@CurrentUser() user: Principal, @Param('id', ParseUUIDPipe) id: string, @Body() dto: EvidenceDto, @Query('lang') lang?: string) {
+    return this.assessments.attachEvidence(user.userId, id, dto.analysisId, toLanguage(lang));
   }
 
   @Get(':id')

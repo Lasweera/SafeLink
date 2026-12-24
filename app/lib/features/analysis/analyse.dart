@@ -13,7 +13,10 @@ import 'screenshot_picker.dart';
 
 /// Paste or share, preview, then analyse. The content is held in memory only.
 class AnalyseScreen extends ConsumerStatefulWidget {
-  const AnalyseScreen({super.key});
+  const AnalyseScreen({super.key, this.checkId});
+
+  /// A finished guided check this content belongs to.
+  final String? checkId;
 
   @override
   ConsumerState<AnalyseScreen> createState() => _AnalyseState();
@@ -95,7 +98,7 @@ class _AnalyseState extends ConsumerState<AnalyseScreen> {
       body: PageBody(
         children: [
           if (result != null)
-            FindingsView(result: result)
+            FindingsView(result: result, checkId: widget.checkId)
           else if (_busy) ...[
             const Center(child: CircularProgressIndicator()),
             const Gap(),

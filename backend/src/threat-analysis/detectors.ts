@@ -52,7 +52,7 @@ const WARNINGS = [
   /(?:බෙදා ?නොගන්න|නොකියන්න|නොදෙන්න|නොයවන්න)/g,
   /(?:பகிர|சொல்ல|கொடுக்க|அனுப்ப)\s*வேண்டாம்/g,
 ];
-const CODE_WORD = /\b(?:otp|pin|password|passcode|cvv|verification code|security code)\b|මුරපදය|රහස් අංකය|කේතය|கடவுச்சொல்|குறியீடு|ஓடிபி/;
+const CODE_WORD = /\b(?:otp|pin|password|passcode|cvv|verification code|security code|(?:the|that|your) code(?! of\b))\b|මුරපදය|රහස් අංකය|කේතය|கடவுச்சொல்|குறியீடு|ஓடிபி/;
 const ASK = /\b(?:send|share|tell|reply|give|enter|provide|confirm|forward|submit|evanna|ewanna|kiyanna|denna|anuppu|anuppunga|sollunga)\b|එවන්න|කියන්න|දෙන්න|ඇතුළත් කරන්න|அனுப்ப|சொல்ல|கொடு|உள்ளிட/;
 
 const PATTERNS: [FindingId, RegExp][] = [

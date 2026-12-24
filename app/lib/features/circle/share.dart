@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api.dart';
 import '../../core/content.dart';
+import '../../core/content_safety.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -12,15 +13,11 @@ import 'common.dart';
 
 /// Choose, preview, then share. Nothing leaves without the preview (CIR-03).
 class ShareScreen extends ConsumerStatefulWidget {
-  const ShareScreen({
-    super.key,
-    required this.subjectId,
-    this.analysis = false,
-  });
+  const ShareScreen({super.key, required this.subjectId, this.type});
 
-  /// A guided check, or with [analysis] a message or link check.
+  /// A guided check, or with [type] 'analysis' or 'recovery' that kind.
   final String subjectId;
-  final bool analysis;
+  final String? type;
 
   @override
   ConsumerState<ShareScreen> createState() => _ShareState();
@@ -32,6 +29,7 @@ class _ShareState extends ConsumerState<ShareScreen> {
   final _questions = <String>{};
   String _scope = 'summary';
   int _days = 1;
+  final _excerpt = TextEditingController();
   Map<String, dynamic>? _preview;
   Map<String, Object>? _request;
   String _requestKey = '';
@@ -57,6 +55,12 @@ class _ShareState extends ConsumerState<ShareScreen> {
     }
   }
 
+  @override
+  void dispose() {
+    _excerpt.dispose();
+    super.dispose();
+  }
+
   Future<void> _makePreview() async {
     if (_recipients.isEmpty) return;
     if (_scope == 'selected_answers' && _questions.isEmpty) return;
@@ -66,11 +70,15 @@ class _ShareState extends ConsumerState<ShareScreen> {
       'scope': _scope,
       if (_scope == 'selected_answers') 'questionIds': _questions.toList(),
       'expiresInHours': _days * 24,
+      if (widget.type == 'analysis' && _excerpt.text.trim().isNotEmpty)
+        'excerpt': redact(_excerpt.text.trim()),
     };
     await _run((api) async {
-      final send = widget.analysis
-          ? api.previewAnalysisShare
-          : api.previewShare;
+      final send = switch (widget.type) {
+        'analysis' => api.previewAnalysisShare,
+        'recovery' => api.previewRecoveryShare,
+        _ => api.previewShare,
+      };
       final preview = await send(
         widget.subjectId,
         request,
@@ -88,7 +96,7 @@ class _ShareState extends ConsumerState<ShareScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.analysis) return;
+    if (widget.type != null) return;
     // The questions of this check, for choosing which answers to include.
     Future.microtask(() async {
       try {
@@ -154,23 +162,38 @@ class _ShareState extends ConsumerState<ShareScreen> {
                 }),
               ),
         ],
+        if (widget.type == 'analysis') ...[
+          const Gap(),
+          TextField(
+            controller: _excerpt,
+            minLines: 2,
+            maxLines: 5,
+            maxLength: 1000,
+            decoration: InputDecoration(
+              labelText: l.excerptField,
+              helperText: l.excerptNote,
+              helperMaxLines: 3,
+            ),
+          ),
+        ],
         const Gap(),
         Text(l.shareWhat, style: theme.titleMedium),
-        RadioGroup<String>(
-          groupValue: _scope,
-          onChanged: (v) => setState(() => _scope = v!),
-          child: Column(
-            children: [
-              RadioListTile(value: 'summary', title: Text(l.scopeSummary)),
-              if (protocol != null)
-                RadioListTile(
-                  value: 'selected_answers',
-                  title: Text(l.scopeAnswers),
-                ),
-              RadioListTile(value: 'full', title: Text(l.scopeFull)),
-            ],
+        if (widget.type != 'recovery')
+          RadioGroup<String>(
+            groupValue: _scope,
+            onChanged: (v) => setState(() => _scope = v!),
+            child: Column(
+              children: [
+                RadioListTile(value: 'summary', title: Text(l.scopeSummary)),
+                if (protocol != null)
+                  RadioListTile(
+                    value: 'selected_answers',
+                    title: Text(l.scopeAnswers),
+                  ),
+                RadioListTile(value: 'full', title: Text(l.scopeFull)),
+              ],
+            ),
           ),
-        ),
         if (_scope == 'selected_answers' && protocol != null)
           for (final q in protocol.questions)
             CheckboxListTile(
@@ -217,9 +240,11 @@ class _ShareState extends ConsumerState<ShareScreen> {
               onPressed: _busy
                   ? null
                   : () => _run((api) async {
-                      final send = widget.analysis
-                          ? api.shareAnalysis
-                          : api.share;
+                      final send = switch (widget.type) {
+                        'analysis' => api.shareAnalysis,
+                        'recovery' => api.shareRecovery,
+                        _ => api.share,
+                      };
                       await send(widget.subjectId, _request!, _requestKey);
                       ref.invalidate(circleDataProvider);
                       if (context.mounted) context.go('/circle');

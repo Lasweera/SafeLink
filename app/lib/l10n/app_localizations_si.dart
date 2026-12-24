@@ -668,4 +668,86 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get removeListing => 'මෙම අඩවිය ගැන අනතුරු ඇඟවීම නවත්වන්නද?';
+
+  @override
+  String get addMessage => 'ඔබට ලැබුණු පණිවිඩය හෝ ලින්ක් එක එක් කරන්න';
+
+  @override
+  String get addToCheck => 'මෙය මගේ පරීක්ෂාවට එක් කරන්න';
+
+  @override
+  String get excerptField =>
+      'ඇතුළත් කිරීමට පණිවිඩයෙන් කොටසක් (අත්‍යවශ්‍ය නොවේ)';
+
+  @override
+  String get excerptNote =>
+      'ඔබ මෙහි ටයිප් කරන දේ පමණක් බෙදාගැනේ. දිගු අංක සඟවනු ලැබේ.';
+
+  @override
+  String get evidenceKeep =>
+      'සාක්ෂි තබාගන්න: තිරරූ, පණිවිඩ, ගනුදෙනු යොමු අංක සහ වේලාවන්. තවම මකන්න එපා.';
+
+  @override
+  String get alreadyHaveAccount => 'මට දැනටමත් ගිණුමක් ඇත';
+
+  @override
+  String get offerLock =>
+      'ඇඟිලි සලකුණ, මුහුණ හෝ තිර අගුලෙන් SafeLink අගුළු දමන්නද?';
+
+  @override
+  String get turnOn => 'ක්‍රියාත්මක කරන්න';
+
+  @override
+  String get settingsHelp => 'සැකසුම් සහ උදව්';
+
+  @override
+  String get notifyWaiting => 'කෙනෙක් උපදෙස් ඉල්ලන විට දන්වන්න';
+
+  @override
+  String get notifyAnswered => 'මට උපදෙස් ලැබුණු විට දන්වන්න';
+
+  @override
+  String get onThisDevice => 'මෙම උපාංගයේ';
+
+  @override
+  String get featureShare => 'වෙනත් යෙදුම් වලින් SafeLink වෙත පෙළ බෙදාගැනීම';
+
+  @override
+  String get featureScreenshot => 'තිරරූ වලින් පෙළ කියවීම';
+
+  @override
+  String get featurePush => 'යෙදුම වසා ඇති විට ඇඟවීම්';
+
+  @override
+  String get featureCalls => 'ඇමතුම් හෝ SMS ආරක්ෂාව';
+
+  @override
+  String get stateActive => 'ක්‍රියාත්මකයි';
+
+  @override
+  String get stateOff => 'අක්‍රියයි';
+
+  @override
+  String get stateUnavailable => 'නොමැත';
+
+  @override
+  String get clearPhone => 'මෙම දුරකථනයේ සුරැකි දත්ත මකන්න';
+
+  @override
+  String get clearPhoneExplain =>
+      'මෙය කෙටුම්පත්, පිරික්සුම් ලැයිස්තු සහ පාඩම් ප්‍රගතිය, පවුලේ රහස් වැකිය සහ යෙදුම් අගුල මෙම දුරකථනයෙන් ඉවත් කරයි. ඔබේ ගිණුම වෙනස් නොවේ.';
+
+  @override
+  String get legalTitle => 'පෞද්ගලිකත්වය සහ සීමා';
+
+  @override
+  String get legalDraft =>
+      'සම්පූර්ණ පෞද්ගලිකත්ව ප්‍රතිපත්තියක් සහ නියමයන් තවම ප්‍රකාශයට පත් කර නැත. SafeLink පරීක්ෂණ මට්ටමේ පවතී.';
+
+  @override
+  String get limitsText =>
+      'SafeLink හට ඔබේ ඇමතුම් හෝ පණිවිඩ දැකිය නොහැක, ගෙවීමක් නැවැත්වීමට හෝ ආපසු හැරවීමට නොහැක, යමක් ආරක්ෂිත යැයි සහතික විය නොහැක.';
+
+  @override
+  String get eventLocked => 'වැරදි මුරපද නැවත නැවත යෙදීමෙන් පිවිසීම නවතා ඇත';
 }

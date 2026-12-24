@@ -677,4 +677,88 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get removeListing => 'இந்தத் தளத்தைப் பற்றிய எச்சரிக்கையை நிறுத்தவா?';
+
+  @override
+  String get addMessage =>
+      'உங்களுக்கு வந்த செய்தி அல்லது இணைப்பைச் சேர்க்கவும்';
+
+  @override
+  String get addToCheck => 'இதை என் சோதனையில் சேர்';
+
+  @override
+  String get excerptField => 'சேர்க்க வேண்டிய செய்தியின் பகுதி (விருப்பம்)';
+
+  @override
+  String get excerptNote =>
+      'நீங்கள் இங்கே தட்டச்சு செய்வது மட்டுமே பகிரப்படும். நீண்ட எண்கள் மறைக்கப்படும்.';
+
+  @override
+  String get evidenceKeep =>
+      'ஆதாரங்களை வைத்திருங்கள்: திரைப்பிடிப்புகள், செய்திகள், பரிவர்த்தனைக் குறிப்புகள், நேரங்கள். இன்னும் நீக்க வேண்டாம்.';
+
+  @override
+  String get alreadyHaveAccount => 'எனக்கு ஏற்கனவே கணக்கு உள்ளது';
+
+  @override
+  String get offerLock =>
+      'கைரேகை, முகம் அல்லது திரைப் பூட்டால் SafeLink ஐப் பூட்டவா?';
+
+  @override
+  String get turnOn => 'இயக்கு';
+
+  @override
+  String get settingsHelp => 'அமைப்புகளும் உதவியும்';
+
+  @override
+  String get notifyWaiting => 'ஒருவர் ஆலோசனை கேட்கும்போது தெரிவி';
+
+  @override
+  String get notifyAnswered => 'எனக்கு ஆலோசனை வரும்போது தெரிவி';
+
+  @override
+  String get onThisDevice => 'இந்தச் சாதனத்தில்';
+
+  @override
+  String get featureShare =>
+      'பிற செயலிகளிலிருந்து SafeLink க்கு உரையைப் பகிர்தல்';
+
+  @override
+  String get featureScreenshot => 'திரைப்பிடிப்புகளிலிருந்து உரையைப் படித்தல்';
+
+  @override
+  String get featurePush => 'செயலி மூடியிருக்கும்போது எச்சரிக்கைகள்';
+
+  @override
+  String get featureCalls => 'அழைப்பு அல்லது SMS பாதுகாப்பு';
+
+  @override
+  String get stateActive => 'செயலில்';
+
+  @override
+  String get stateOff => 'அணைக்கப்பட்டுள்ளது';
+
+  @override
+  String get stateUnavailable => 'கிடைக்கவில்லை';
+
+  @override
+  String get clearPhone => 'இந்தத் தொலைபேசியில் சேமித்த தரவை அழி';
+
+  @override
+  String get clearPhoneExplain =>
+      'இது வரைவுகள், சரிபார்ப்புப் பட்டியல் மற்றும் பாட முன்னேற்றம், குடும்பச் சொற்றொடர், செயலிப் பூட்டை இந்தத் தொலைபேசியிலிருந்து நீக்கும். உங்கள் கணக்கு மாறாது.';
+
+  @override
+  String get legalTitle => 'தனியுரிமையும் வரம்புகளும்';
+
+  @override
+  String get legalDraft =>
+      'முழு தனியுரிமைக் கொள்கையும் விதிமுறைகளும் இன்னும் வெளியிடப்படவில்லை. SafeLink சோதனை நிலையில் உள்ளது.';
+
+  @override
+  String get limitsText =>
+      'SafeLink உங்கள் அழைப்புகளையோ செய்திகளையோ பார்க்க முடியாது, பணம் செலுத்துவதை நிறுத்தவோ மீட்கவோ முடியாது, ஏதாவது பாதுகாப்பானது என உறுதியளிக்க முடியாது.';
+
+  @override
+  String get eventLocked =>
+      'தவறான கடவுச்சொற்கள் பலமுறை உள்ளிட்டதால் உள்நுழைவு நிறுத்தப்பட்டது';
 }

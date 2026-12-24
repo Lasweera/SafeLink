@@ -1,0 +1,89 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/providers.dart';
+import '../../core/signed_in.dart';
+import '../../core/widgets.dart';
+import '../../l10n/app_localizations.dart';
+import '../circle/common.dart';
+
+final mutedProvider = FutureProvider.autoDispose((ref) async {
+  ref.watch(sessionProvider);
+  final me = await ref.read(apiProvider).me();
+  return List<String>.from(me['mutedNotifications'] as List? ?? const []);
+}, retry: (_, _) => null);
+
+/// Notification choices, what works on this phone, local data and limits
+/// (PROF-01, spec 11.3 and 15).
+class SettingsScreen extends ConsumerStatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  ConsumerState<SettingsScreen> createState() => _SettingsState();
+}
+
+class _SettingsState extends ConsumerState<SettingsScreen> {
+  Future<void> _toggle(List<String> muted, String type, bool wanted) async {
+    final next = [...muted.where((t) => t != type), if (!wanted) type];
+    await attempt(context, () => ref.read(apiProvider).setMuted(next));
+    ref.invalidate(mutedProvider);
+  }
+
+  Future<void> _clear() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await confirm(context, l.clearPhoneExplain, l.clearPhone)) return;
+    await ref.read(storeProvider).clearPersonal();
+    await ref.read(secretsProvider).write('familyPhrase', null);
+    ref.invalidate(draftsProvider);
+    messenger.showSnackBar(SnackBar(content: Text(l.saved)));
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final screenshots = ref.read(screenshotReaderProvider).supported;
+    final features = [
+      (l.featureShare, Platform.isAndroid ? l.stateActive : l.stateUnavailable),
+      (l.featureScreenshot, screenshots ? l.stateActive : l.stateUnavailable),
+      (l.appLock, ref.read(storeProvider).appLock ? l.stateActive : l.stateOff),
+      (l.featurePush, l.stateUnavailable),
+      (l.featureCalls, l.stateUnavailable),
+    ];
+    return SimplePage(
+      title: l.settingsHelp,
+      children: [
+        Heading(l.notifications),
+        ...signedInContent(
+          context,
+          ref.watch(mutedProvider),
+          (muted) => [
+            for (final (type, label) in [
+              ('review_waiting', l.notifyWaiting),
+              ('review_answered', l.notifyAnswered),
+            ])
+              SwitchListTile(
+                title: Text(label),
+                value: !muted.contains(type),
+                onChanged: (wanted) => _toggle(muted, type, wanted),
+              ),
+          ],
+        ),
+        Heading(l.onThisDevice),
+        for (final (name, state) in features)
+          ListTile(dense: true, title: Text(name), trailing: Text(state)),
+        Heading(l.legalTitle),
+        Text(l.limitsText),
+        const Gap(8),
+        Text(l.privacyNotice),
+        const Gap(8),
+        Text(l.legalDraft),
+        const Gap(24),
+        OutlinedButton(onPressed: _clear, child: Text(l.clearPhone)),
+      ],
+    );
+  }
+}

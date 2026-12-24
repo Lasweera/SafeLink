@@ -28,6 +28,9 @@ model User {
   responses     ReviewResponse[]
   role           String         @default("user")
   historyEnabled Boolean        @default(true)
+  mutedNotifications String[]   @default([])
+  failedLogins   Int            @default(0)
+  lockedUntil    DateTime?
   passwordReset  PasswordReset?
   notifications  Notification[]
   reports        ThreatReport[]

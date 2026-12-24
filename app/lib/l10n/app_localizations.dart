@@ -1308,6 +1308,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop warning about this site?'**
   String get removeListing;
+
+  /// No description provided for @addMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the message or link you received'**
+  String get addMessage;
+
+  /// No description provided for @addToCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this to my check'**
+  String get addToCheck;
+
+  /// No description provided for @excerptField.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the message to include (optional)'**
+  String get excerptField;
+
+  /// No description provided for @excerptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you type here is shared. Long numbers are hidden.'**
+  String get excerptNote;
+
+  /// No description provided for @evidenceKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep evidence: screenshots, messages, transaction references and times. Do not delete them yet.'**
+  String get evidenceKeep;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @offerLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock SafeLink with your fingerprint, face or screen lock?'**
+  String get offerLock;
+
+  /// No description provided for @turnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get turnOn;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings and help'**
+  String get settingsHelp;
+
+  /// No description provided for @notifyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when someone asks for advice'**
+  String get notifyWaiting;
+
+  /// No description provided for @notifyAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when I receive advice'**
+  String get notifyAnswered;
+
+  /// No description provided for @onThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get onThisDevice;
+
+  /// No description provided for @featureShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share text into SafeLink from other apps'**
+  String get featureShare;
+
+  /// No description provided for @featureScreenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Read text from screenshots'**
+  String get featureScreenshot;
+
+  /// No description provided for @featurePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when the app is closed'**
+  String get featurePush;
+
+  /// No description provided for @featureCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Call or SMS protection'**
+  String get featureCalls;
+
+  /// No description provided for @stateActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get stateActive;
+
+  /// No description provided for @stateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get stateOff;
+
+  /// No description provided for @stateUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get stateUnavailable;
+
+  /// No description provided for @clearPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear data saved on this phone'**
+  String get clearPhone;
+
+  /// No description provided for @clearPhoneExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes drafts, checklist and lesson progress, the family phrase and app lock from this phone. Your account is not changed.'**
+  String get clearPhoneExplain;
+
+  /// No description provided for @legalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and limits'**
+  String get legalTitle;
+
+  /// No description provided for @legalDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'A full privacy policy and terms are not published yet. SafeLink is in testing.'**
+  String get legalDraft;
+
+  /// No description provided for @limitsText.
+  ///
+  /// In en, this message translates to:
+  /// **'SafeLink cannot see your calls or messages, cannot stop or reverse a payment, and cannot promise that something is safe.'**
+  String get limitsText;
+
+  /// No description provided for @eventLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in paused after repeated wrong passwords'**
+  String get eventLocked;
 }
 
 class _AppLocalizationsDelegate

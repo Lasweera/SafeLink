@@ -6,7 +6,7 @@ import { Evaluation } from '../risk-engine/risk-engine';
 import { RespondDto, ShareDto } from './circles.dto';
 import { CirclesService } from './circles.service';
 import { person, personSelect } from './people';
-import { buildAnalysisContent, buildContent, renderContent, ShareContent } from './share-content';
+import { buildAnalysisContent, buildContent, buildRecoveryContent, isRecoveryGuide, renderContent, ShareContent } from './share-content';
 
 const include = {
   owner: { select: personSelect },
@@ -14,7 +14,7 @@ const include = {
   responses: { include: { author: { select: personSelect } }, orderBy: { createdAt: 'asc' } },
 } satisfies Prisma.SharedReviewInclude;
 
-export type Subject = { assessmentId: string } | { analysisId: string };
+export type Subject = { assessmentId: string } | { analysisId: string } | { guideId: string };
 
 type Review = Prisma.SharedReviewGetPayload<{ include: typeof include }>;
 
@@ -43,7 +43,7 @@ export class ReviewsService {
       create: {
         ownerId,
         requestKey,
-        ...subject,
+        ...('guideId' in subject ? {} : subject),
         circleId: dto.circleId,
         scope: dto.scope,
         content: { ...content },
@@ -51,9 +51,7 @@ export class ReviewsService {
         recipients: { create: recipients.map((r) => ({ userId: r.id })) },
       },
     });
-    await this.db.notification.createMany({
-      data: recipients.map((r) => ({ userId: r.id, type: 'review_waiting', subjectId: review.id })),
-    });
+    await this.notify(recipients.map((r) => r.id), 'review_waiting', review.id);
     await this.audit(ownerId, 'share.created', review.id);
     return { id: review.id };
   }
@@ -93,7 +91,7 @@ export class ReviewsService {
       update: {},
       create: { reviewId: id, authorId: userId, requestKey, verdict: dto.verdict, message: hideNumbers(dto.message) },
     });
-    await this.db.notification.create({ data: { userId: review.ownerId, type: 'review_answered', subjectId: id } });
+    await this.notify([review.ownerId], 'review_answered', id);
     await this.audit(userId, 'share.responded', id);
   }
 
@@ -118,11 +116,16 @@ export class ReviewsService {
   }
 
   private async content(ownerId: string, subject: Subject, dto: ShareDto): Promise<ShareContent> {
+    if (dto.excerpt && !('analysisId' in subject)) throw new BadRequestException('An excerpt can only go with a message check');
+    if ('guideId' in subject) {
+      if (!isRecoveryGuide(subject.guideId)) throw new NotFoundException();
+      return buildRecoveryContent(subject.guideId);
+    }
     if ('analysisId' in subject) {
       const analysis = await this.db.threatAnalysis.findFirst({ where: { id: subject.analysisId, ownerId } });
       if (!analysis) throw new NotFoundException();
       if (dto.scope === 'selected_answers') throw new BadRequestException('This check has no answers to choose');
-      return buildAnalysisContent(analysis.kind, analysis.band, analysis.findings, dto.scope);
+      return buildAnalysisContent(analysis.kind, analysis.band, analysis.findings, dto.scope, dto.excerpt && hideNumbers(dto.excerpt));
     }
     const assessment = await this.db.assessment.findFirst({
       where: { id: subject.assessmentId, ownerId },
@@ -164,6 +167,15 @@ export class ReviewsService {
         .filter((r) => mine || r.authorId === viewerId)
         .map((r) => ({ from: person(r.author), verdict: r.verdict, message: r.message })),
     };
+  }
+
+  /** People who switched a category off still see the review in their Circle. */
+  private async notify(userIds: string[], type: string, subjectId: string) {
+    const wanted = await this.db.user.findMany({
+      where: { id: { in: userIds }, NOT: { mutedNotifications: { has: type } } },
+      select: { id: true },
+    });
+    await this.db.notification.createMany({ data: wanted.map((u) => ({ userId: u.id, type, subjectId })) });
   }
 
   private audit(actorId: string, type: string, subjectId: string) {

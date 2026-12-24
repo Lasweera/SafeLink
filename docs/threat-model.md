@@ -10,12 +10,12 @@ the family phrase (device only) and submitted reports.
 
 | Threat | Control in the code | Still open |
 |---|---|---|
-| Password guessing | argon2id, request throttling | No lockout or breached-password check; throttle is per instance |
+| Password guessing | argon2id, request throttling, 15-minute pause after 8 failures | No breached-password check; someone can pause another person's sign-in; throttle is per instance |
 | Code guessing (verify, reset) | 6 digits, 10 minutes, 5 attempts, not reissued while valid | Email account takeover takes over the SafeLink account |
 | Account discovery | Register and reset answer the same way for any address | Response timing differs |
 | Stolen refresh token | Rotation; reuse revokes the session | No alert to the user beyond the event list |
 | Reading another user's data | Queries scoped by owner; not-found for others; tests | Independent penetration test |
-| Helper keeps shared content | Preview before sharing, expiry, revoke | A screenshot cannot be prevented |
+| Helper keeps shared content | Preview before sharing, expiry, revoke | A screenshot cannot be prevented; an excerpt may contain personal details the owner typed |
 | Fake advice from a helper | Only invited members can respond | A compromised helper account |
 | Malicious links in input | No link is ever opened or fetched | |
 | Poisoned threat list | Only a moderator creates indicators; they expire; audited | One moderator can decide alone; no appeal route for site owners |

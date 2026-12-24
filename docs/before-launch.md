@@ -13,6 +13,7 @@
 - [ ] Verify and date recovery steps, official websites and any telephone numbers
 - [ ] A scenario corpus to tune detection and risk weights
 - [ ] Drop the `effect` and `deepmerge-ts` overrides in `backend/package.json` once Prisma ships patched versions
+- [ ] Switch on private vulnerability reporting and add a contact to `SECURITY.md`; finish the incident plan
 - [ ] Independent security test; review `threat-model.md`
 - [ ] Privacy policy, terms, age limit, legal review
 - [ ] Pilot with real users

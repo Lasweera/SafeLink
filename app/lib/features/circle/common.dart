@@ -61,6 +61,12 @@ class SharedContent extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 8),
                 child: Text('•  $reason'),
               ),
+            // Plain text, so a link here cannot be opened by mistake.
+            if (content['excerpt'] case final String excerpt)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text('"$excerpt"'),
+              ),
             for (final a in content['answers'] as List)
               Padding(
                 padding: const EdgeInsets.only(top: 12),

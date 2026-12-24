@@ -3,7 +3,8 @@ import { Assessment } from '@prisma/client';
 import { Language } from '../common/i18n';
 import { PrismaService } from '../prisma/prisma.service';
 import { findProtocol, PROTOCOL_VERSION } from '../protocols/protocols';
-import { evaluate, Evaluation, explain } from '../risk-engine/risk-engine';
+import type { FindingId } from '../threat-analysis/findings';
+import { addEvidence, Band, evaluate, Evaluation, explain } from '../risk-engine/risk-engine';
 import { AnswerDto } from './assessments.dto';
 
 /** Every query is scoped by owner, so another user's id behaves like a missing one. */
@@ -53,6 +54,16 @@ export class AssessmentsService {
       where: { id },
       data: { result: { ...result }, band: result.band, engineVersion: result.engineVersion, evaluatedAt: new Date() },
     });
+    return this.view(saved, language);
+  }
+
+  async attachEvidence(ownerId: string, id: string, analysisId: string, language: Language) {
+    const assessment = await this.owned(ownerId, id);
+    if (!assessment.result) throw new ConflictException('Finish the check first');
+    const analysis = await this.db.threatAnalysis.findFirst({ where: { id: analysisId, ownerId } });
+    if (!analysis) throw new NotFoundException();
+    const result = addEvidence(assessment.result as unknown as Evaluation, analysis.band as Band, analysis.findings as FindingId[]);
+    const saved = await this.db.assessment.update({ where: { id }, data: { result: { ...result }, band: result.band } });
     return this.view(saved, language);
   }
 

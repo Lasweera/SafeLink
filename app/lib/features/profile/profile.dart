@@ -37,6 +37,7 @@ class ProfileScreen extends ConsumerWidget {
           (Icons.notifications_outlined, l.notifications, '/notifications'),
           (Icons.person_search_outlined, l.verifyIdentity, '/verify'),
           (Icons.flag_outlined, l.reportThreat, '/report'),
+          (Icons.settings_outlined, l.settingsHelp, '/settings'),
           if (ref.watch(moderatorProvider).value == true)
             (Icons.gavel_outlined, l.moderation, '/moderation'),
         ])

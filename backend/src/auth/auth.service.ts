@@ -11,6 +11,8 @@ const REFRESH_TTL_MS = 30 * 24 * 60 * 60_000;
 const MAX_CODE_ATTEMPTS = 5;
 
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
+const MAX_LOGIN_FAILURES = 8;
+const LOCK_MS = 15 * 60_000;
 
 @Injectable()
 export class AuthService {
@@ -72,13 +74,31 @@ export class AuthService {
   async login(dto: LoginDto) {
     const user = await this.db.user.findUnique({ where: { email: dto.email.toLowerCase() } });
     const ok = await argon2.verify(user?.passwordHash ?? (await this.dummyHash), dto.password);
-    if (!user || !ok || !user.verifiedAt) throw new UnauthorizedException('Invalid email or password');
+    // The same answer for a wrong password, an unknown address and a locked account.
+    const denied = new UnauthorizedException('Invalid email or password');
+    if (user?.lockedUntil && user.lockedUntil > new Date()) throw denied;
+    if (!user || !ok || !user.verifiedAt) {
+      if (user && !ok) await this.countFailure(user.id);
+      throw denied;
+    }
+    if (user.failedLogins) await this.db.user.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null } });
 
     const session = await this.db.session.create({
       data: { userId: user.id, deviceName: dto.deviceName ?? 'Unknown device' },
     });
     await this.event(user.id, 'signed_in');
     return this.issue(user.id, session.id);
+  }
+
+  private async countFailure(userId: string) {
+    const { failedLogins } = await this.db.user.update({
+      where: { id: userId },
+      data: { failedLogins: { increment: 1 } },
+      select: { failedLogins: true },
+    });
+    if (failedLogins < MAX_LOGIN_FAILURES) return;
+    await this.db.user.update({ where: { id: userId }, data: { failedLogins: 0, lockedUntil: new Date(Date.now() + LOCK_MS) } });
+    await this.event(userId, 'sign_in_locked');
   }
 
   async refresh(refreshToken: string) {
@@ -132,7 +152,7 @@ export class AuthService {
     if (counted.count !== 1 || user.passwordReset.codeHash !== sha256(dto.code)) throw invalid;
     const passwordHash = await argon2.hash(dto.password, { type: argon2.argon2id });
     await this.db.$transaction([
-      this.db.user.update({ where: { id: user.id }, data: { passwordHash } }),
+      this.db.user.update({ where: { id: user.id }, data: { passwordHash, failedLogins: 0, lockedUntil: null } }),
       this.db.passwordReset.delete({ where: { userId: user.id } }),
       this.db.session.updateMany({ where: { userId: user.id, revokedAt: null }, data: { revokedAt: new Date() } }),
     ]);

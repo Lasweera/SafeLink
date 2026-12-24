@@ -210,6 +210,45 @@ class Api {
     requestKey: requestKey,
   );
 
+  /// The check's result, raised if the message or link calls for it.
+  Future<Map<String, dynamic>> addEvidence(
+    String assessmentId,
+    String analysisId,
+    String language,
+  ) async =>
+      await _send(
+            'POST',
+            '/assessments/$assessmentId/evidence?lang=$language',
+            data: {'analysisId': analysisId},
+          )
+          as Map<String, dynamic>;
+
+  Future<Map<String, dynamic>> previewRecoveryShare(
+    String guideId,
+    Map<String, Object> share,
+    String language,
+  ) async =>
+      await _send(
+            'POST',
+            '/recovery/$guideId/share-preview?lang=$language',
+            data: share,
+          )
+          as Map<String, dynamic>;
+
+  Future<void> shareRecovery(
+    String guideId,
+    Map<String, Object> share,
+    String requestKey,
+  ) => _send(
+    'POST',
+    '/recovery/$guideId/share-review',
+    data: share,
+    requestKey: requestKey,
+  );
+
+  Future<void> setMuted(List<String> types) =>
+      _send('PATCH', '/users/me', data: {'mutedNotifications': types});
+
   Future<List<Map<String, dynamic>>> pendingReports() =>
       _list('/moderation/reports');
 

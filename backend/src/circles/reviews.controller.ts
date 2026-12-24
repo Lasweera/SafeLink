@@ -36,6 +36,17 @@ export class ReviewsController {
     return this.reviews.share(user.userId, { analysisId: id }, dto, requestKey(key));
   }
 
+  @Post('recovery/:guideId/share-preview')
+  @HttpCode(200)
+  previewRecovery(@CurrentUser() user: Principal, @Param('guideId') guideId: string, @Body() dto: ShareDto, @Query('lang') lang?: string) {
+    return this.reviews.preview(user.userId, { guideId }, dto, toLanguage(lang));
+  }
+
+  @Post('recovery/:guideId/share-review')
+  shareRecovery(@CurrentUser() user: Principal, @Param('guideId') guideId: string, @Body() dto: ShareDto, @Headers('idempotency-key') key?: string) {
+    return this.reviews.share(user.userId, { guideId }, dto, requestKey(key));
+  }
+
   @Get('reviews/inbox')
   inbox(@CurrentUser() user: Principal, @Query('lang') lang?: string) {
     return this.reviews.inbox(user.userId, toLanguage(lang));

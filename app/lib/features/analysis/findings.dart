@@ -3,15 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../check/result.dart';
 
 /// Keeps confirmed indicators, warning signs and unknowns apart (THR-03).
 class FindingsView extends ConsumerStatefulWidget {
-  const FindingsView({super.key, required this.result});
+  const FindingsView({super.key, required this.result, this.checkId});
 
   final Map<String, dynamic> result;
+  final String? checkId;
 
   @override
   ConsumerState<FindingsView> createState() => _FindingsState();
@@ -19,6 +21,20 @@ class FindingsView extends ConsumerStatefulWidget {
 
 class _FindingsState extends ConsumerState<FindingsView> {
   bool _thanked = false;
+
+  Future<void> _addToCheck(String checkId) async {
+    final done = await attempt(
+      context,
+      () => ref
+          .read(apiProvider)
+          .addEvidence(
+            checkId,
+            widget.result['id'] as String,
+            ref.read(languageProvider),
+          ),
+    );
+    if (done && mounted) context.pushReplacement('/result/$checkId');
+  }
 
   Future<void> _feedback(bool right) async {
     try {
@@ -80,7 +96,13 @@ class _FindingsState extends ConsumerState<FindingsView> {
           List<String>.from(result['unknowns'] as List),
         ),
         const Gap(24),
-        if (suggested != null) ...[
+        if (widget.checkId case final checkId?) ...[
+          FilledButton(
+            onPressed: () => _addToCheck(checkId),
+            child: Text(l.addToCheck),
+          ),
+          const Gap(8),
+        ] else if (suggested != null) ...[
           FilledButton(
             onPressed: () => context.push('/check/$suggested'),
             child: Text(l.startCheck),

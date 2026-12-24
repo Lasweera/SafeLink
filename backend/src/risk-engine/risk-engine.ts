@@ -1,4 +1,5 @@
 import { Language, t, Text } from '../common/i18n';
+import { FindingId, FINDINGS } from '../threat-analysis/findings';
 import type { Protocol } from '../protocols/protocols';
 import { SignalDefinition, SignalId, SIGNALS } from './signals';
 
@@ -14,6 +15,8 @@ export interface Evaluation {
   score: number;
   signals: SignalId[];
   incomplete: boolean;
+  /** Warning signs from a message or link check the user added. */
+  evidence?: FindingId[];
 }
 
 /** Deterministic: the same protocol and answers always give the same result. */
@@ -47,6 +50,16 @@ export function evaluate(protocol: Protocol, answers: Record<string, string>): E
 
   const signals = [...found].sort((a, b) => SIGNALS[b].weight - SIGNALS[a].weight);
   return { engineVersion: ENGINE_VERSION, band, score, signals, incomplete: missing > 0 };
+}
+
+const RANK: Record<Band, number> = { no_major_signs: 0, unable_to_assess: 1, suspicious: 2, high: 3, critical: 4 };
+
+export function addEvidence(evaluation: Evaluation, band: Band, findings: FindingId[]): Evaluation {
+  return {
+    ...evaluation,
+    band: RANK[band] > RANK[evaluation.band] ? band : evaluation.band,
+    evidence: [...new Set([...(evaluation.evidence ?? []), ...findings])],
+  };
 }
 
 export const BAND_LABEL: Record<Band, Text> = {
@@ -87,7 +100,10 @@ export function explain(evaluation: Evaluation, language: Language) {
   return {
     band: evaluation.band,
     label: BAND_LABEL[evaluation.band][language],
-    reasons: evaluation.signals.map((id) => SIGNALS[id].reason[language]),
+    reasons: [
+      ...evaluation.signals.map((id) => SIGNALS[id].reason[language]),
+      ...(evaluation.evidence ?? []).map((id) => FINDINGS[id].reason[language]),
+    ],
     immediateAction: IMMEDIATE[evaluation.band][language],
     doNot: doNot.map((x) => x[language]),
     verification: VERIFY[language],

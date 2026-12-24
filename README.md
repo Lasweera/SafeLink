@@ -64,18 +64,23 @@ Built:
 - Reporting a harmful website, with a moderator screen to approve, reject and withdraw listings
   (`npm run grant:moderator -- address`)
 - App lock, security events, lessons with quizzes, identity check guidance, family phrase, offline recovery
-- SMTP email (set `SMTP_URL`, `MAIL_FROM`), Android release signing, CI workflow, backend Dockerfile
+- A received message or link can be added to a guided check, and can only raise its result
+- Text excerpts with message checks, and asking the circle for help from a recovery checklist
+- Settings: notification choices, what works on this device, clearing data on the phone, limits
+- Sign-in pause after repeated wrong passwords, `/api/v1/health`, request ids, one error shape
+- SMTP email (set `SMTP_URL`, `MAIL_FROM`), Android release signing, CI with a secret scan, backend Dockerfile
 
 Not built:
 - Push notifications (helpers see requests only inside the app)
 - iOS share extension; nothing has been built or run on iOS
 - Appeals against a listing, and an external threat-intelligence provider
 - Look-alike domain detection (needs a verified list of official domains)
-- Sharing the message text or an attachment with a circle (only warning signs are shared)
+- Sharing an image attachment with a circle (needs private file storage)
 - Official telephone numbers (none are listed until verified)
 - Android call and SMS features (spec: later phase)
 
-See [docs/before-launch.md](docs/before-launch.md), [docs/threat-model.md](docs/threat-model.md) and
+See [docs/before-launch.md](docs/before-launch.md), [docs/threat-model.md](docs/threat-model.md),
+[docs/incident-response-draft.md](docs/incident-response-draft.md) and
 [docs/privacy-notice-draft.md](docs/privacy-notice-draft.md).
 
 Without `SMTP_URL`, development prints codes in the server log. The Sinhala and Tamil text, recovery steps,

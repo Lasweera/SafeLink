@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { ArrayMaxSize, ArrayNotEmpty, ArrayUnique, IsArray, IsIn, IsInt, IsString, IsUUID, Length, Max, Min, ValidateIf } from 'class-validator';
+import { ArrayMaxSize, ArrayNotEmpty, ArrayUnique, IsArray, IsIn, IsInt, IsOptional, IsString, IsUUID, Length, Max, Min, ValidateIf } from 'class-validator';
 
 const Trim = () => Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));
 
@@ -21,6 +21,9 @@ export class ShareDto {
   @ValidateIf((o) => o.scope === 'selected_answers')
   @IsArray() @ArrayNotEmpty() @ArrayMaxSize(20) @IsString({ each: true })
   questionIds?: string[];
+  /** Text the owner chose to add to a message or link check. */
+  @IsOptional() @Trim() @IsString() @Length(1, 1000)
+  excerpt?: string;
   /** Seven days at most (spec 13.3). */
   @IsInt() @Min(1) @Max(168) expiresInHours: number;
 }

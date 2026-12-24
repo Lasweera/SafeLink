@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsIn, IsString, Length, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsIn, IsString, Length, ValidateNested, IsUUID } from 'class-validator';
 import { ACTIONS, ActionId } from '../protocols/protocols';
 
 export class CreateAssessmentDto {
@@ -18,4 +18,7 @@ export class SaveAnswersDto {
   @ValidateNested({ each: true })
   @Type(() => AnswerDto)
   answers: AnswerDto[];
+}
+export class EvidenceDto {
+  @IsUUID() analysisId: string;
 }

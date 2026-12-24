@@ -25,6 +25,10 @@ export class RetentionService implements OnModuleInit, OnModuleDestroy {
 
   async run(now = new Date()) {
     const ago = (days: number) => new Date(now.getTime() - days * DAY);
+    const expired = await this.db.sharedReview.findMany({ where: { expiresAt: { lt: now } }, select: { id: true, ownerId: true } });
+    await this.db.auditEvent.createMany({
+      data: expired.map((r) => ({ actorId: r.ownerId, type: 'share.expired', subjectId: r.id })),
+    });
     const results = await this.db.$transaction([
       this.db.sharedReview.deleteMany({ where: { expiresAt: { lt: now } } }),
       this.db.assessment.deleteMany({
@@ -42,6 +46,8 @@ export class RetentionService implements OnModuleInit, OnModuleDestroy {
       this.db.sessionEvent.deleteMany({ where: { createdAt: { lt: ago(365) } } }),
       this.db.auditEvent.deleteMany({ where: { createdAt: { lt: ago(365) } } }),
     ]);
-    return results.reduce((total, r) => total + r.count, 0);
+    const total = results.reduce((sum, r) => sum + r.count, 0);
+    if (total) this.logger.log(`Removed ${total} expired records`);
+    return total;
   }
 }
