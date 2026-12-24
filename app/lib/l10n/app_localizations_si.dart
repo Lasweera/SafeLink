@@ -750,4 +750,11 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get eventLocked => 'වැරදි මුරපද නැවත නැවත යෙදීමෙන් පිවිසීම නවතා ඇත';
+
+  @override
+  String get backupTitle => 'මගේ ප්‍රගතිය උපස්ථ කරන්න';
+
+  @override
+  String get backupNote =>
+      'අවසන් කළ පාඩම් සහ සලකුණු කළ ප්‍රතිසාධන පියවර ඔබේ ගිණුමේ සුරකී. අක්‍රිය කළ විට එම පිටපත මැකේ.';
 }

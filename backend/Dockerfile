@@ -14,6 +14,7 @@ COPY --from=build /srv/node_modules ./node_modules
 COPY --from=build /srv/dist ./dist
 COPY --from=build /srv/prisma ./prisma
 COPY package.json ./
+COPY content ./content
 COPY scripts ./scripts
 USER node
 EXPOSE 3000

@@ -749,4 +749,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventLocked => 'Sign-in paused after repeated wrong passwords';
+
+  @override
+  String get backupTitle => 'Back up my progress';
+
+  @override
+  String get backupNote =>
+      'Saves finished lessons and ticked recovery steps to your account. Switching it off deletes that copy.';
 }

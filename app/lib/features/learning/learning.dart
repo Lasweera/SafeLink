@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/backup.dart';
 import '../../core/providers.dart';
 import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
@@ -103,7 +104,9 @@ class _LessonState extends ConsumerState<LessonScreen> {
               onChanged: (v) {
                 setState(() => _chosen = v);
                 if (v == lesson['answer']) {
-                  ref.read(storeProvider).completeLesson(widget.id);
+                  final store = ref.read(storeProvider);
+                  store.completeLesson(widget.id);
+                  backUpLesson(ref.read(apiProvider), store, widget.id);
                 }
               },
               child: Column(

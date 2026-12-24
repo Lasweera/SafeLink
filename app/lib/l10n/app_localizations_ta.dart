@@ -761,4 +761,11 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get eventLocked =>
       'தவறான கடவுச்சொற்கள் பலமுறை உள்ளிட்டதால் உள்நுழைவு நிறுத்தப்பட்டது';
+
+  @override
+  String get backupTitle => 'என் முன்னேற்றத்தைக் காப்புப்பிரதி எடு';
+
+  @override
+  String get backupNote =>
+      'முடித்த பாடங்களையும் குறித்த மீட்புப் படிகளையும் உங்கள் கணக்கில் சேமிக்கும். அணைத்தால் அந்தப் பிரதி நீக்கப்படும்.';
 }

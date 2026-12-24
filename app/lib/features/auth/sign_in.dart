@@ -36,6 +36,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
 
   Future<void> _signedIn() async {
     if (!mounted) return;
+    await ref.read(storeProvider).setBackup(false);
     await _offerLock();
     if (!mounted) return;
     ref.read(sessionProvider.notifier).changed();

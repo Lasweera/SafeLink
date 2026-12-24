@@ -14,13 +14,14 @@ import { NotificationsController } from './notifications/notifications.controlle
 import { ModerationController, ReportsController } from './reports/reports.controller';
 import { RetentionService } from './retention/retention.service';
 import { HealthController } from './common/health.controller';
+import { ContentController, ProgressController } from './progress/progress.controller';
 import { PrismaModule } from './prisma/prisma.service';
 import { ProtocolsController } from './protocols/protocols.controller';
 import { ThreatAnalysisController, ThreatAnalysisService } from './threat-analysis/threat-analysis.controller';
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ limit: 120, ttl: 60_000 }]), PrismaModule, AuthModule],
-  controllers: [ProtocolsController, AssessmentsController, DevicesController, ThreatAnalysisController, CirclesController, InvitationsController, ReviewsController, AccountController, PrivacyController, NotificationsController, ReportsController, ModerationController, HealthController],
+  controllers: [ProtocolsController, AssessmentsController, DevicesController, ThreatAnalysisController, CirclesController, InvitationsController, ReviewsController, AccountController, PrivacyController, NotificationsController, ReportsController, ModerationController, HealthController, ContentController, ProgressController],
   providers: [AssessmentsService, ThreatAnalysisService, CirclesService, ReviewsService, RetentionService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

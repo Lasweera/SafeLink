@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/backup.dart';
 import '../../core/providers.dart';
 import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
@@ -73,7 +74,15 @@ class _ChecklistState extends ConsumerState<ChecklistScreen> {
                   setState(
                     () => checked! ? _done.add('$i') : _done.remove('$i'),
                   );
-                  ref.read(storeProvider).setDoneSteps(widget.guideId, _done);
+                  final store = ref.read(storeProvider);
+                  store.setDoneSteps(widget.guideId, _done);
+                  backUpStep(
+                    ref.read(apiProvider),
+                    store,
+                    widget.guideId,
+                    i,
+                    checked!,
+                  );
                 },
               ),
             const Gap(),

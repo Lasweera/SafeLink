@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/backup.dart';
 import '../../core/providers.dart';
 import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
@@ -29,6 +30,21 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
     final next = [...muted.where((t) => t != type), if (!wanted) type];
     await attempt(context, () => ref.read(apiProvider).setMuted(next));
     ref.invalidate(mutedProvider);
+  }
+
+  Future<void> _backup(bool on) async {
+    final api = ref.read(apiProvider);
+    final store = ref.read(storeProvider);
+    final done = await attempt(context, () async {
+      if (on) {
+        final guides = await ref.read(guidesProvider.future);
+        await mergeProgress(api, store, [for (final g in guides) g.id]);
+      } else {
+        await api.deleteProgressBackup();
+      }
+    });
+    if (done) await store.setBackup(on);
+    if (mounted) setState(() {});
   }
 
   Future<void> _clear() async {
@@ -71,6 +87,12 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
                 onChanged: (wanted) => _toggle(muted, type, wanted),
               ),
           ],
+        ),
+        SwitchListTile(
+          title: Text(l.backupTitle),
+          subtitle: Text(l.backupNote),
+          value: ref.read(storeProvider).backup,
+          onChanged: _backup,
         ),
         Heading(l.onThisDevice),
         for (final (name, state) in features)

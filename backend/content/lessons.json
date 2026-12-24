@@ -1,0 +1,248 @@
+[
+ {
+  "id": "otp",
+  "title": {
+   "en": "The \"bank\" that needs your OTP",
+   "si": "ඔබේ OTP ඉල්ලන \"බැංකුව\"",
+   "ta": "உங்கள் OTP கேட்கும் \"வங்கி\""
+  },
+  "scenario": {
+   "en": "A caller says they are from your bank and your account is at risk. They ask you to read out the code just sent to your phone.",
+   "si": "ඇමතුම්කරුවෙක් බැංකුවෙන් කතා කරන බවත් ගිණුම අවදානමක ඇති බවත් කියයි. දැන් ලැබුණු කේතය කියවන්නැයි ඉල්ලයි.",
+   "ta": "அழைப்பவர் வங்கியிலிருந்து பேசுவதாகவும் கணக்கு ஆபத்தில் இருப்பதாகவும் சொல்கிறார். இப்போது வந்த குறியீட்டைப் படிக்கச் சொல்கிறார்."
+  },
+  "explanation": {
+   "en": "The code lets them act as you. No genuine organisation needs you to tell it to a person.",
+   "si": "එම කේතයෙන් ඔවුන්ට ඔබ ලෙස ක්‍රියා කළ හැක. සැබෑ ආයතනයකට එය පුද්ගලයෙකුට කීමට අවශ්‍ය නැත.",
+   "ta": "அந்தக் குறியீட்டால் அவர்கள் உங்களைப் போலச் செயல்பட முடியும். உண்மையான நிறுவனம் அதை ஒருவரிடம் சொல்லக் கேட்காது."
+  },
+  "question": {
+   "en": "What should you do?",
+   "si": "ඔබ කළ යුත්තේ කුමක්ද?",
+   "ta": "நீங்கள் என்ன செய்ய வேண்டும்?"
+  },
+  "options": [
+   {
+    "en": "Read the code quickly",
+    "si": "ඉක්මනින් කේතය කියවන්න",
+    "ta": "குறியீட்டை விரைவாகப் படிக்கவும்"
+   },
+   {
+    "en": "Hang up and call the number on your card",
+    "si": "ඇමතුම විසන්ධි කර කාඩ්පතේ අංකයට අමතන්න",
+    "ta": "துண்டித்து, அட்டையில் உள்ள எண்ணை அழைக்கவும்"
+   },
+   {
+    "en": "Ask the caller for their staff number",
+    "si": "ඇමතුම්කරුගේ සේවක අංකය අසන්න",
+    "ta": "அழைப்பவரின் பணியாளர் எண்ணைக் கேட்கவும்"
+   }
+  ],
+  "answer": 1
+ },
+ {
+  "id": "parcel",
+  "title": {
+   "en": "The small parcel fee",
+   "si": "කුඩා පාර්සල් ගාස්තුව",
+   "ta": "சிறிய பார்சல் கட்டணம்"
+  },
+  "scenario": {
+   "en": "A message says a parcel is held until you pay a small fee through a short link today.",
+   "si": "කෙටි ලින්ක් එකකින් අද කුඩා ගාස්තුවක් ගෙවන තුරු පාර්සලයක් රඳවා ඇති බව පණිවිඩයක් කියයි.",
+   "ta": "ஒரு குறுகிய இணைப்பு வழியாக இன்றே சிறு கட்டணம் செலுத்தும் வரை பார்சல் நிறுத்தப்பட்டுள்ளதாக செய்தி சொல்கிறது."
+  },
+  "explanation": {
+   "en": "The small amount lowers your guard. The page is built to collect your card details.",
+   "si": "කුඩා මුදල නිසා ඔබ සැලකිලිමත් නොවේ. පිටුව සාදා ඇත්තේ ඔබේ කාඩ්පත් විස්තර ගැනීමටයි.",
+   "ta": "சிறிய தொகை உங்களை அலட்சியமாக்குகிறது. அந்தப் பக்கம் உங்கள் அட்டை விவரங்களைப் பெற உருவாக்கப்பட்டது."
+  },
+  "question": {
+   "en": "What is the safest next step?",
+   "si": "ආරක්ෂිතම ඊළඟ පියවර කුමක්ද?",
+   "ta": "பாதுகாப்பான அடுத்த படி எது?"
+  },
+  "options": [
+   {
+    "en": "Check with the courier through its official website",
+    "si": "නිල වෙබ් අඩවිය හරහා කුරියර් සේවයෙන් විමසන්න",
+    "ta": "அதிகாரப்பூர்வ இணையதளம் மூலம் கூரியரிடம் விசாரிக்கவும்"
+   },
+   {
+    "en": "Pay, because it is a small amount",
+    "si": "කුඩා මුදලක් නිසා ගෙවන්න",
+    "ta": "சிறிய தொகை என்பதால் செலுத்தவும்"
+   },
+   {
+    "en": "Reply and ask if it is real",
+    "si": "එය සැබෑදැයි පිළිතුරු යවා අසන්න",
+    "ta": "இது உண்மையா என்று பதிலில் கேட்கவும்"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "remote",
+  "title": {
+   "en": "\"Install this so I can help\"",
+   "si": "\"මට උදව් කිරීමට මෙය ස්ථාපනය කරන්න\"",
+   "ta": "\"உதவ இதை நிறுவுங்கள்\""
+  },
+  "scenario": {
+   "en": "Someone offering support asks you to install an app that lets them see your screen.",
+   "si": "සහාය දෙන බව කියන කෙනෙක් ඔබේ තිරය බැලිය හැකි යෙදුමක් ස්ථාපනය කරන්නැයි ඉල්ලයි.",
+   "ta": "உதவுவதாகக் கூறும் ஒருவர் உங்கள் திரையைப் பார்க்கக்கூடிய செயலியை நிறுவச் சொல்கிறார்."
+  },
+  "explanation": {
+   "en": "With screen access they can read codes and watch you use your bank.",
+   "si": "තිර ප්‍රවේශයෙන් ඔවුන්ට කේත කියවිය හැකි අතර ඔබ බැංකු යෙදුම භාවිත කරන අයුරු බැලිය හැක.",
+   "ta": "திரை அணுகலால் அவர்கள் குறியீடுகளைப் படித்து, நீங்கள் வங்கியைப் பயன்படுத்துவதைப் பார்க்கலாம்."
+  },
+  "question": {
+   "en": "When is it reasonable to allow this?",
+   "si": "මෙයට ඉඩ දීම සාධාරණ කවදාද?",
+   "ta": "எப்போது இதை அனுமதிப்பது நியாயம்?"
+  },
+  "options": [
+   {
+    "en": "When the caller sounds professional",
+    "si": "ඇමතුම්කරු වෘත්තීය ලෙස කතා කරන විට",
+    "ta": "அழைப்பவர் தொழில்முறையாகப் பேசும்போது"
+   },
+   {
+    "en": "When they say it is urgent",
+    "si": "එය හදිසි යැයි කියන විට",
+    "ta": "அவசரம் என்று சொல்லும்போது"
+   },
+   {
+    "en": "Never for someone who contacted you unexpectedly",
+    "si": "අනපේක්ෂිතව සම්බන්ධ වූ කෙනෙකුට කිසිවිටෙක නොවේ",
+    "ta": "எதிர்பாராமல் தொடர்பு கொண்டவருக்கு ஒருபோதும் இல்லை"
+   }
+  ],
+  "answer": 2
+ },
+ {
+  "id": "family",
+  "title": {
+   "en": "The emergency from a \"relative\"",
+   "si": "\"ඥාතියෙකුගෙන්\" හදිසි අවස්ථාවක්",
+   "ta": "\"உறவினரிடமிருந்து\" அவசரம்"
+  },
+  "scenario": {
+   "en": "A new number messages you as a family member: they need money now and cannot talk.",
+   "si": "නව අංකයකින් පවුලේ අයෙකු ලෙස පණිවිඩයක් එයි: දැන්ම මුදල් අවශ්‍යයි, කතා කළ නොහැක.",
+   "ta": "புதிய எண்ணிலிருந்து குடும்ப உறுப்பினர் போல செய்தி: இப்போதே பணம் வேண்டும், பேச முடியாது."
+  },
+  "explanation": {
+   "en": "Urgency and \"I cannot talk\" stop you checking. Call the person on the number you already have.",
+   "si": "හදිසිය සහ \"කතා කරන්න බැහැ\" ඔබව පරීක්ෂා කිරීමෙන් වළක්වයි. ඔබ සතු අංකයට අමතන්න.",
+   "ta": "அவசரமும் \"பேச முடியாது\" என்பதும் சரிபார்ப்பதைத் தடுக்கின்றன. உங்களிடம் உள்ள எண்ணில் அழையுங்கள்."
+  },
+  "question": {
+   "en": "How do you check?",
+   "si": "ඔබ පරීක්ෂා කරන්නේ කෙසේද?",
+   "ta": "எப்படிச் சரிபார்ப்பீர்கள்?"
+  },
+  "options": [
+   {
+    "en": "Call their old number or another relative",
+    "si": "පැරණි අංකයට හෝ වෙනත් ඥාතියෙකුට අමතන්න",
+    "ta": "பழைய எண்ணை அல்லது வேறு உறவினரை அழைக்கவும்"
+   },
+   {
+    "en": "Ask a question by message",
+    "si": "පණිවිඩයකින් ප්‍රශ්නයක් අසන්න",
+    "ta": "செய்தியில் ஒரு கேள்வி கேட்கவும்"
+   },
+   {
+    "en": "Send a smaller amount first",
+    "si": "පළමුව අඩු මුදලක් යවන්න",
+    "ta": "முதலில் குறைந்த தொகை அனுப்பவும்"
+   }
+  ],
+  "answer": 0
+ },
+ {
+  "id": "job",
+  "title": {
+   "en": "The easy online job",
+   "si": "පහසු මාර්ගගත රැකියාව",
+   "ta": "எளிதான இணைய வேலை"
+  },
+  "scenario": {
+   "en": "A message offers good daily pay for simple tasks. After a few days you are asked to deposit money to unlock your earnings.",
+   "si": "සරල වැඩ සඳහා දිනපතා හොඳ ගෙවීමක් පොරොන්දු වන පණිවිඩයක් එයි. දින කිහිපයකට පසු ඔබේ ඉපැයීම් ලබාගැනීමට මුදල් තැන්පත් කරන්නැයි ඉල්ලයි.",
+   "ta": "எளிய பணிகளுக்கு நல்ல தினசரி ஊதியம் என்று செய்தி வருகிறது. சில நாட்களுக்குப் பிறகு வருமானத்தைப் பெற பணம் செலுத்தச் சொல்கிறார்கள்."
+  },
+  "explanation": {
+   "en": "Paying to receive your own pay is the trap. Each payment is followed by another.",
+   "si": "ඔබේම වැටුප ලැබීමට ගෙවීම උගුලයි. එක් ගෙවීමකට පසු තවත් එකක් එයි.",
+   "ta": "உங்கள் ஊதியத்தைப் பெற பணம் கட்டுவதே பொறி. ஒவ்வொரு கட்டணத்துக்குப் பின் இன்னொன்று வரும்."
+  },
+  "question": {
+   "en": "What is the warning sign?",
+   "si": "අනතුරු ලකුණ කුමක්ද?",
+   "ta": "எச்சரிக்கை அறிகுறி எது?"
+  },
+  "options": [
+   {
+    "en": "The work is done online",
+    "si": "වැඩ මාර්ගගතව කිරීම",
+    "ta": "வேலை இணையத்தில் செய்யப்படுவது"
+   },
+   {
+    "en": "You must pay before you are paid",
+    "si": "ගෙවීමක් ලැබීමට පෙර ඔබ ගෙවිය යුතු වීම",
+    "ta": "ஊதியம் பெறும் முன் நீங்கள் பணம் கட்ட வேண்டும்"
+   },
+   {
+    "en": "They send messages in the evening",
+    "si": "සවස පණිවිඩ එවීම",
+    "ta": "மாலையில் செய்தி அனுப்புவது"
+   }
+  ],
+  "answer": 1
+ },
+ {
+  "id": "investment",
+  "title": {
+   "en": "The guaranteed return",
+   "si": "සහතික ලාභය",
+   "ta": "உறுதியான லாபம்"
+  },
+  "scenario": {
+   "en": "A group chat shows members earning quickly. An organiser promises your money will double within a month.",
+   "si": "සමූහ කතාබහක සාමාජිකයන් ඉක්මනින් උපයන බව පෙන්වයි. මාසයක් ඇතුළත ඔබේ මුදල දෙගුණ වන බව සංවිධායකයෙක් පොරොන්දු වේ.",
+   "ta": "ஒரு குழு உரையாடலில் உறுப்பினர்கள் விரைவாக சம்பாதிப்பதாகக் காட்டுகிறார்கள். ஒரு மாதத்தில் பணம் இரட்டிப்பாகும் என ஒருங்கிணைப்பாளர் உறுதியளிக்கிறார்."
+  },
+  "explanation": {
+   "en": "No real investment can guarantee that. The screenshots and happy members can be faked.",
+   "si": "සැබෑ ආයෝජනයකට එසේ සහතික විය නොහැක. තිරරූ සහ සතුටු සාමාජිකයන් ව්‍යාජ විය හැක.",
+   "ta": "உண்மையான முதலீடு அப்படி உறுதியளிக்க முடியாது. திரைப்பிடிப்புகளும் மகிழ்ச்சியான உறுப்பினர்களும் போலியாக இருக்கலாம்."
+  },
+  "question": {
+   "en": "What should you do first?",
+   "si": "ඔබ මුලින්ම කළ යුත්තේ කුමක්ද?",
+   "ta": "முதலில் என்ன செய்ய வேண்டும்?"
+  },
+  "options": [
+   {
+    "en": "Invest a little to test it",
+    "si": "පරීක්ෂා කිරීමට ටිකක් ආයෝජනය කරන්න",
+    "ta": "சோதிக்கச் சிறிது முதலீடு செய்யவும்"
+   },
+   {
+    "en": "Ask the group members if it works",
+    "si": "එය ක්‍රියා කරන්නේදැයි සමූහයෙන් අසන්න",
+    "ta": "குழு உறுப்பினர்களிடம் கேட்கவும்"
+   },
+   {
+    "en": "Check with the official regulator that the company is authorised",
+    "si": "සමාගමට අවසර ඇත්දැයි නිල නියාමකයාගෙන් තහවුරු කරගන්න",
+    "ta": "நிறுவனம் அங்கீகரிக்கப்பட்டதா என அதிகாரப்பூர்வ ஒழுங்குமுறையாளரிடம் சரிபார்க்கவும்"
+   }
+  ],
+  "answer": 2
+ }
+]

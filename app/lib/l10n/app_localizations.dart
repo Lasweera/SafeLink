@@ -1458,6 +1458,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign-in paused after repeated wrong passwords'**
   String get eventLocked;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up my progress'**
+  String get backupTitle;
+
+  /// No description provided for @backupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves finished lessons and ticked recovery steps to your account. Switching it off deletes that copy.'**
+  String get backupNote;
 }
 
 class _AppLocalizationsDelegate

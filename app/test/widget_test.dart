@@ -49,6 +49,35 @@ class FakeApi extends Api {
   String role = 'user';
   final evidence = <(String, String)>[];
   List<String> muted = [];
+  final savedLessons = <String>{'otp'};
+  final savedSteps = <int>{};
+
+  @override
+  Future<List<Map<String, dynamic>>> recoveryCases() async => [
+    {'guideId': 'sent_money', 'doneSteps': savedSteps.toList()},
+  ];
+
+  @override
+  Future<String> openRecoveryCase(String guideId) async => 'c1';
+
+  @override
+  Future<void> setRecoveryStep(String caseId, int step, bool done) async =>
+      done ? savedSteps.add(step) : savedSteps.remove(step);
+
+  @override
+  Future<List<Map<String, dynamic>>> lessonProgress() async => [
+    for (final id in savedLessons) {'lessonId': id},
+  ];
+
+  @override
+  Future<void> saveLessonProgress(String lessonId) async =>
+      savedLessons.add(lessonId);
+
+  @override
+  Future<void> deleteProgressBackup() async {
+    savedLessons.clear();
+    savedSteps.clear();
+  }
 
   @override
   Future<Map<String, dynamic>> addEvidence(
@@ -512,6 +541,29 @@ void main() {
     await tap(tester, 'Settings and help');
     await tap(tester, 'Tell me when I receive advice');
     expect(api.muted, ['review_answered']);
+  });
+
+  testWidgets('progress is backed up only after switching it on', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, 'Get recovery steps');
+    await tap(tester, 'I sent money to a scammer');
+    await tester.tap(find.byType(CheckboxListTile).first);
+    await tester.pumpAndSettle();
+    expect(api.savedSteps, isEmpty);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tap(tester, 'Profile');
+    await tap(tester, 'Settings and help');
+    await tap(tester, 'Back up my progress');
+    expect(api.savedSteps, {0});
+    await tap(tester, 'Back up my progress');
+    expect(api.savedSteps, isEmpty);
+    expect(api.savedLessons, isEmpty);
   });
 
   testWidgets('main screens meet tap-target and label guidelines', (

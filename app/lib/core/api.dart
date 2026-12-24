@@ -324,6 +324,35 @@ class Api {
     await _clear();
   }
 
+  Future<List<Map<String, dynamic>>> recoveryCases() =>
+      _list('/recovery/cases');
+
+  Future<String> openRecoveryCase(String guideId) async {
+    final body = await _send(
+      'POST',
+      '/recovery/cases',
+      data: {'guideId': guideId},
+    );
+    return (body as Map)['id'] as String;
+  }
+
+  Future<void> setRecoveryStep(String caseId, int step, bool done) => _send(
+    'PATCH',
+    '/recovery/cases/$caseId/steps/$step',
+    data: {'done': done},
+  );
+
+  Future<List<Map<String, dynamic>>> lessonProgress() =>
+      _list('/learning/progress');
+
+  Future<void> saveLessonProgress(String lessonId) =>
+      _send('POST', '/learning/progress', data: {'lessonId': lessonId});
+
+  Future<void> deleteProgressBackup() async {
+    await _send('DELETE', '/recovery/cases');
+    await _send('DELETE', '/learning/progress');
+  }
+
   Future<List<Map<String, dynamic>>> securityEvents() =>
       _list('/security/events');
 

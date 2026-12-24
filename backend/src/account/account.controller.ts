@@ -64,7 +64,7 @@ export class PrivacyController {
   @Post('export')
   @HttpCode(200)
   async export(@CurrentUser() { userId }: Principal) {
-    const [account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports] = await Promise.all([
+    const [account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons] = await Promise.all([
       this.db.user.findUniqueOrThrow({ where: { id: userId }, select: { ...profile, createdAt: true } }),
       this.db.session.findMany({ where: { userId }, select: { deviceName: true, createdAt: true, lastUsedAt: true, revokedAt: true } }),
       this.db.sessionEvent.findMany({ where: { userId }, select: { type: true, createdAt: true } }),
@@ -77,8 +77,10 @@ export class PrivacyController {
       this.db.sharedReview.findMany({ where: { ownerId: userId }, select: { scope: true, content: true, createdAt: true, expiresAt: true, revokedAt: true } }),
       this.db.reviewResponse.findMany({ where: { authorId: userId }, select: { verdict: true, message: true, createdAt: true } }),
       this.db.threatReport.findMany({ where: { reporterId: userId }, select: { hostname: true, category: true, note: true, status: true, createdAt: true } }),
+      this.db.recoveryCase.findMany({ where: { ownerId: userId }, select: { guideId: true, doneSteps: true, updatedAt: true } }),
+      this.db.learningProgress.findMany({ where: { userId }, select: { lessonId: true, completedAt: true } }),
     ]);
-    return { exportedAt: new Date(), account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports };
+    return { exportedAt: new Date(), account, devices, securityEvents, assessments, messageChecks, circles, shares, advice, reports, recoveryCases, lessons };
   }
 
   /** Deletes the account at once. Circles this user organizes are deleted with it. */

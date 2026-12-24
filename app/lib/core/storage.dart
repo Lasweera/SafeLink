@@ -55,6 +55,11 @@ class LocalStore {
   bool get lockOffered => _prefs.getBool('lockOffered') ?? false;
   Future<void> setLockOffered() => _prefs.setBool('lockOffered', true);
 
+  /// Off unless the owner switches it on, and off again after each sign-in,
+  /// so one account never receives another's progress.
+  bool get backup => _prefs.getBool('backup') ?? false;
+  Future<void> setBackup(bool value) => _prefs.setBool('backup', value);
+
   Set<String> get doneLessons =>
       (_prefs.getStringList('lessons') ?? const []).toSet();
   Future<void> completeLesson(String id) =>
