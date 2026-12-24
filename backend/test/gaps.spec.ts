@@ -70,6 +70,7 @@ describe('Evidence, excerpts, recovery help, preferences and hardening', () => {
     await http().post(`/api/v1/assessments/${id}/evaluate`).set(bearer(user.token)).expect(200);
     const raised = await add(await analyse('Send your OTP to me now')).expect(200);
     expect(raised.body.result.band).toBe('critical');
+    expect(raised.body.result.limitations[0]).toContain('the message or link you added');
     expect((await add(benign).expect(200)).body.result.band).toBe('critical');
 
     const other = await signUp('evidence-other');

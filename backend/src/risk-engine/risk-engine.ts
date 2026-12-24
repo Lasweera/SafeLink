@@ -88,13 +88,14 @@ const VERIFY = t(
   'உங்கள் வங்கி அட்டை, பில், அதிகாரப்பூர்வ இணையதளம் அல்லது உங்கள் தொடர்புகளில் உள்ள எண்ணைப் பயன்படுத்தி நீங்களே அந்த நபரையோ நிறுவனத்தையோ தொடர்பு கொள்ளுங்கள்.',
 );
 const LIMIT_ANSWERS = t('This result is based only on your answers. SafeLink cannot see your calls, messages or other apps.', 'මෙම ප්‍රතිඵලය ඔබේ පිළිතුරු මත පමණක් පදනම් වේ. SafeLink හට ඔබේ ඇමතුම්, පණිවිඩ හෝ වෙනත් යෙදුම් දැකිය නොහැක.', 'இந்த முடிவு உங்கள் பதில்களை மட்டுமே அடிப்படையாகக் கொண்டது. SafeLink உங்கள் அழைப்புகள், செய்திகள் அல்லது பிற செயலிகளைப் பார்க்க முடியாது.');
+const LIMIT_WITH_MESSAGE = t('This result is based on your answers and the message or link you added. SafeLink cannot see your calls or other apps.', 'මෙම ප්‍රතිඵලය ඔබේ පිළිතුරු සහ ඔබ එක් කළ පණිවිඩය හෝ ලින්ක් එක මත පදනම් වේ. SafeLink හට ඔබේ ඇමතුම් හෝ වෙනත් යෙදුම් දැකිය නොහැක.', 'இந்த முடிவு உங்கள் பதில்களையும் நீங்கள் சேர்த்த செய்தி அல்லது இணைப்பையும் அடிப்படையாகக் கொண்டது. SafeLink உங்கள் அழைப்புகளையோ பிற செயலிகளையோ பார்க்க முடியாது.');
 const LIMIT_INCOMPLETE = t('Some answers were unknown, so the risk may be higher than shown.', 'සමහර පිළිතුරු නොදන්නා බැවින් අවදානම පෙන්වනවාට වඩා වැඩි විය හැක.', 'சில பதில்கள் தெரியாததால், ஆபத்து காட்டப்படுவதை விட அதிகமாக இருக்கலாம்.');
 
 export function explain(evaluation: Evaluation, language: Language) {
   const has = (...ids: SignalId[]) => ids.some((id) => evaluation.signals.includes(id));
   const doNot = [NEVER_SHARE, DO_NOT_THEIR_CONTACT];
   if (has('remote_access', 'coercive_remote_access')) doNot.push(DO_NOT_REMOTE);
-  const limitations = [LIMIT_ANSWERS];
+  const limitations = [evaluation.evidence ? LIMIT_WITH_MESSAGE : LIMIT_ANSWERS];
   if (evaluation.incomplete) limitations.push(LIMIT_INCOMPLETE);
 
   return {

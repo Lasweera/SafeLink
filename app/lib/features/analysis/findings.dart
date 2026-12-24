@@ -33,7 +33,10 @@ class _FindingsState extends ConsumerState<FindingsView> {
             ref.read(languageProvider),
           ),
     );
-    if (done && mounted) context.pushReplacement('/result/$checkId');
+    if (!done || !mounted) return;
+    // Leaves no older copy of the result to go back to.
+    context.go('/home');
+    context.push('/result/$checkId');
   }
 
   Future<void> _feedback(bool right) async {

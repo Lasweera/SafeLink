@@ -42,7 +42,7 @@
  "errorOffline": "Cannot reach SafeLink. Check your connection and try again.",
  "errorOutdated": "These questions have changed. Please update the app.",
  "whatHappened": "What happened?",
- "recoveryNote": "SafeLink cannot reverse a payment or guarantee recovery. Your progress stays on this phone.",
+ "recoveryNote": "SafeLink cannot reverse a payment or guarantee recovery. Your progress stays on this phone unless you switch on backup.",
  "language": "Language",
  "devices": "Signed-in devices",
  "thisDevice": "This device",

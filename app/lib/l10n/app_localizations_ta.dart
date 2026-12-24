@@ -148,7 +148,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get recoveryNote =>
-      'SafeLink ஒரு கட்டணத்தைத் திருப்பவோ மீட்பை உறுதி செய்யவோ முடியாது. உங்கள் முன்னேற்றம் இந்தத் தொலைபேசியிலேயே இருக்கும்.';
+      'SafeLink பணம் செலுத்துவதை மீட்கவோ மீட்சியை உறுதியளிக்கவோ முடியாது. காப்புப்பிரதியை இயக்காவிட்டால் உங்கள் முன்னேற்றம் இந்தத் தொலைபேசியிலேயே இருக்கும்.';
 
   @override
   String get language => 'மொழி';

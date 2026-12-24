@@ -50,9 +50,12 @@ class _SignInState extends ConsumerState<SignInScreen> {
     await store.setLockOffered();
     if (!mounted) return;
     final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     if (!await confirm(context, l.offerLock, l.turnOn) || !mounted) return;
     if (await ref.read(authenticatorProvider).authenticate(l.appLock)) {
       await store.setAppLock(true);
+    } else {
+      messenger.showSnackBar(SnackBar(content: Text(l.appLockUnavailable)));
     }
   }
 

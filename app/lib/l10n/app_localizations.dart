@@ -352,7 +352,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryNote.
   ///
   /// In en, this message translates to:
-  /// **'SafeLink cannot reverse a payment or guarantee recovery. Your progress stays on this phone.'**
+  /// **'SafeLink cannot reverse a payment or guarantee recovery. Your progress stays on this phone unless you switch on backup.'**
   String get recoveryNote;
 
   /// No description provided for @language.

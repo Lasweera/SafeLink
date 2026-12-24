@@ -15,6 +15,8 @@ abstract final class Tokens {
 
 ThemeData safeLinkTheme({bool highContrast = false}) {
   const minSize = Size.fromHeight(52);
+  // Keeps wrapped labels, such as Sinhala at large sizes, off the edges.
+  const padding = EdgeInsets.symmetric(horizontal: 24, vertical: 12);
   return ThemeData(
     colorScheme: ColorScheme.fromSeed(
       seedColor: Tokens.deepTeal,
@@ -29,10 +31,10 @@ ThemeData safeLinkTheme({bool highContrast = false}) {
     ),
     scaffoldBackgroundColor: highContrast ? Tokens.surface : Tokens.background,
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(minimumSize: minSize),
+      style: FilledButton.styleFrom(minimumSize: minSize, padding: padding),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(minimumSize: minSize),
+      style: OutlinedButton.styleFrom(minimumSize: minSize, padding: padding),
     ),
     cardTheme: const CardThemeData(color: Tokens.surface, elevation: 0.5),
     inputDecorationTheme: const InputDecorationTheme(

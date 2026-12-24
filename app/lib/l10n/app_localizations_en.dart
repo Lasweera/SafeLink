@@ -147,7 +147,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryNote =>
-      'SafeLink cannot reverse a payment or guarantee recovery. Your progress stays on this phone.';
+      'SafeLink cannot reverse a payment or guarantee recovery. Your progress stays on this phone unless you switch on backup.';
 
   @override
   String get language => 'Language';

@@ -147,7 +147,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get recoveryNote =>
-      'SafeLink හට ගෙවීමක් ආපසු හැරවීමට හෝ ප්‍රතිසාධනය සහතික කිරීමට නොහැක. ඔබේ ප්‍රගතිය මෙම දුරකථනයේ පමණක් රැඳේ.';
+      'SafeLink හට ගෙවීමක් ආපසු හැරවීමට හෝ ප්‍රතිසාධනය සහතික කිරීමට නොහැක. ඔබ උපස්ථය ක්‍රියාත්මක නොකළහොත් ඔබේ ප්‍රගතිය මෙම දුරකථනයේ පමණක් රැඳේ.';
 
   @override
   String get language => 'භාෂාව';

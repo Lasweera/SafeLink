@@ -531,6 +531,9 @@ void main() {
     await tap(tester, 'Add this to my check');
     expect(api.evidence, [('a1', '1')]);
     expect(find.textContaining('Updated.'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('What are you about to do?'), findsOneWidget);
   });
 
   testWidgets('help can be asked for from a recovery checklist', (
