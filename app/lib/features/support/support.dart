@@ -54,7 +54,7 @@ class _SupportState extends ConsumerState<SupportScreen> {
           onChanged: (v) => reply = v,
           maxLength: 1000,
           maxLines: 5,
-          decoration: InputDecoration(labelText: l.reply),
+          decoration: InputDecoration(labelText: l.replyField),
         ),
         actions: [
           TextButton(
@@ -63,7 +63,7 @@ class _SupportState extends ConsumerState<SupportScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(l.reply),
+            child: Text(l.sendReply),
           ),
         ],
       ),

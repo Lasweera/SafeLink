@@ -859,4 +859,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportMessage => 'Your question or problem';
+
+  @override
+  String get replyField => 'Your reply';
+
+  @override
+  String get sendReply => 'Send reply';
 }

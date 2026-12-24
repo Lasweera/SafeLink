@@ -872,4 +872,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get supportMessage => 'உங்கள் கேள்வி அல்லது சிக்கல்';
+
+  @override
+  String get replyField => 'உங்கள் பதில்';
+
+  @override
+  String get sendReply => 'பதிலை அனுப்பு';
 }

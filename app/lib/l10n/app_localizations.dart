@@ -1668,6 +1668,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your question or problem'**
   String get supportMessage;
+
+  /// No description provided for @replyField.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply'**
+  String get replyField;
+
+  /// No description provided for @sendReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reply'**
+  String get sendReply;
 }
 
 class _AppLocalizationsDelegate

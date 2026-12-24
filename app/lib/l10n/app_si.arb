@@ -268,5 +268,7 @@
   }
  },
  "sendRequest": "ඉල්ලීම යවන්න",
- "supportMessage": "ඔබේ ප්‍රශ්නය හෝ ගැටලුව"
+ "supportMessage": "ඔබේ ප්‍රශ්නය හෝ ගැටලුව",
+ "replyField": "ඔබේ පිළිතුර",
+ "sendReply": "පිළිතුර යවන්න"
 }

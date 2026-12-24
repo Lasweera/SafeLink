@@ -78,6 +78,16 @@ class FakeApi extends Api {
     for (final a in asked) {'message': a.$2, 'reply': null},
   ];
 
+  final replies = <String>[];
+  @override
+  Future<List<Map<String, dynamic>>> openSupport() async => [
+    {'id': 's1', 'topic': 'problem', 'message': 'No code came'},
+  ];
+
+  @override
+  Future<void> replySupport(String id, String reply) async =>
+      replies.add(reply);
+
   @override
   Future<void> addIndicator(String url, int days) async => listed.add(url);
   final savedLessons = <String>{'otp'};
@@ -672,6 +682,18 @@ void main() {
     await tester.enterText(find.byType(TextField), 'The code never arrived');
     await tap(tester, 'Send request');
     expect(api.asked, [('problem', 'The code never arrived')]);
+  });
+
+  testWidgets('support staff reply from the desk', (tester) async {
+    await pump(tester);
+    api.role = 'support';
+    await tap(tester, 'Profile');
+    await tap(tester, 'Settings and help');
+    await tap(tester, 'Help and support');
+    await tap(tester, 'No code came');
+    await tester.enterText(find.byType(TextField).last, 'Ask for a new one');
+    await tap(tester, 'Send reply');
+    expect(api.replies, ['Ask for a new one']);
   });
 
   testWidgets('a moderator lists a site only after confirming', (tester) async {

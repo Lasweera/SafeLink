@@ -860,4 +860,10 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get supportMessage => 'ඔබේ ප්‍රශ්නය හෝ ගැටලුව';
+
+  @override
+  String get replyField => 'ඔබේ පිළිතුර';
+
+  @override
+  String get sendReply => 'පිළිතුර යවන්න';
 }
