@@ -423,6 +423,25 @@ class Api {
     data: {'url': url, 'expiresInDays': days},
   );
 
+  Future<void> registerPush({
+    required String token,
+    required String language,
+    required (int, int)? quiet,
+    required int utcOffset,
+  }) => _send(
+    'PUT',
+    '/push/device',
+    data: {
+      'token': token,
+      'language': language,
+      if (quiet != null) 'quietFrom': quiet.$1,
+      if (quiet != null) 'quietTo': quiet.$2,
+      'utcOffset': utcOffset,
+    },
+  );
+
+  Future<void> removePush() => _send('DELETE', '/push/device');
+
   Future<List<Map<String, dynamic>>> _list(String path) async => [
     for (final item in await _send('GET', path) as List)
       item as Map<String, dynamic>,

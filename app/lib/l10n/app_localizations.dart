@@ -184,7 +184,7 @@ abstract class AppLocalizations {
   /// No description provided for @capabilityInactive.
   ///
   /// In en, this message translates to:
-  /// **'Not available: push notifications, call or SMS protection. SafeLink does not monitor your calls, messages or other apps.'**
+  /// **'Not available: call or SMS protection. SafeLink does not monitor your calls, messages or other apps.'**
   String get capabilityInactive;
 
   /// No description provided for @somethingHappened.
@@ -1258,7 +1258,7 @@ abstract class AppLocalizations {
   /// No description provided for @noNotifications.
   ///
   /// In en, this message translates to:
-  /// **'Your helper sees this in SafeLink, but their phone will not alert them. Tell them to open the app.'**
+  /// **'Your helper is only alerted on their phone if they switched notifications on in Settings. Otherwise they see it when they open SafeLink.'**
   String get noNotifications;
 
   /// No description provided for @moderation.
@@ -1680,6 +1680,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send reply'**
   String get sendReply;
+
+  /// No description provided for @pushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me on this phone'**
+  String get pushTitle;
+
+  /// No description provided for @pushNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Google delivers these. The message never says who or what it is about.'**
+  String get pushNote;
+
+  /// No description provided for @pushDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications could not be switched on. Allow them for SafeLink in the phone’s settings.'**
+  String get pushDenied;
+
+  /// No description provided for @quietTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get quietTitle;
+
+  /// No description provided for @quietFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get quietFrom;
+
+  /// No description provided for @quietTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get quietTo;
 }
 
 class _AppLocalizationsDelegate

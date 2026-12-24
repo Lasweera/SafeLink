@@ -8,6 +8,7 @@ import 'package:safelink/core/api.dart';
 import 'package:safelink/core/app_lock.dart';
 import 'package:safelink/core/content_safety.dart';
 import 'package:safelink/core/providers.dart';
+import 'package:safelink/core/push.dart';
 import 'package:safelink/core/screenshot.dart';
 import 'package:safelink/core/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -87,6 +88,20 @@ class FakeApi extends Api {
   @override
   Future<void> replySupport(String id, String reply) async =>
       replies.add(reply);
+
+  final phones = <(String, (int, int)?)>[];
+  bool phoneRemoved = false;
+
+  @override
+  Future<void> registerPush({
+    required String token,
+    required String language,
+    required (int, int)? quiet,
+    required int utcOffset,
+  }) async => phones.add((token, quiet));
+
+  @override
+  Future<void> removePush() async => phoneRemoved = true;
 
   @override
   Future<void> addIndicator(String url, int days) async => listed.add(url);
@@ -316,6 +331,18 @@ class FakeReader extends ScreenshotReader {
       Uint8List.fromList([0x89, 0x50, 0x4e, 0x47]);
 }
 
+class FakePush extends PushClient {
+  String? token = 'phone-token';
+  bool disabled = false;
+
+  @override
+  bool get supported => true;
+  @override
+  Future<String?> enable() async => token;
+  @override
+  Future<void> disable() async => disabled = true;
+}
+
 class _NoTokens implements TokenStore {
   @override
   Future<String?> read(String key) async => null;
@@ -327,6 +354,7 @@ void main() {
   late LocalStore store;
   late FakeApi api;
   late FakeAuthenticator authenticator;
+  late FakePush push;
 
   Future<void> pump(
     WidgetTester tester, {
@@ -354,6 +382,7 @@ void main() {
             authenticator = FakeAuthenticator(),
           ),
           screenshotReaderProvider.overrideWithValue(const FakeReader()),
+          pushProvider.overrideWithValue(push = FakePush()),
         ],
         child: const SafeLinkApp(),
       ),
@@ -682,6 +711,33 @@ void main() {
     await tester.enterText(find.byType(TextField), 'The code never arrived');
     await tap(tester, 'Send request');
     expect(api.asked, [('problem', 'The code never arrived')]);
+  });
+
+  testWidgets('push is off until switched on, then quiet hours apply', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(api.phones, isEmpty);
+    await tap(tester, 'Profile');
+    await tap(tester, 'Settings and help');
+    await tap(tester, 'Notify me on this phone');
+    expect(api.phones.last, ('phone-token', null));
+    await tap(tester, 'Quiet hours');
+    expect(api.phones.last.$2, (1320, 420));
+    await tap(tester, 'Notify me on this phone');
+    expect(api.phoneRemoved, isTrue);
+    expect(push.disabled, isTrue);
+  });
+
+  testWidgets('a refused permission leaves push off', (tester) async {
+    await pump(tester);
+    push.token = null;
+    await tap(tester, 'Profile');
+    await tap(tester, 'Settings and help');
+    await tap(tester, 'Notify me on this phone');
+    expect(api.phones, isEmpty);
+    expect(find.textContaining('could not be switched on'), findsOneWidget);
+    expect(store.push, isFalse);
   });
 
   testWidgets('support staff reply from the desk', (tester) async {

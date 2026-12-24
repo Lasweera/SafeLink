@@ -6,7 +6,8 @@
 - [ ] Android: create a keystore and `app/android/key.properties`
       (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); decide the final application id
 - [ ] iOS: a Mac, an Apple developer account, a share extension target in Xcode, device testing
-- [ ] Push notifications (needs a Firebase/APNs account); today notifications are in-app only
+- [ ] Push: give the production server its own Firebase key; test on real phones; disclose Google in the
+      Play data safety form. iOS still needs an APNs key
 - [ ] Appoint moderators (`npm run grant:moderator -- address`) and agree the review and appeal rules
 - [ ] A source for known harmful sites, with permission to use it
 - [ ] Native-speaker review of all Sinhala and Tamil text, including `recovery.json` and `lessons.json`

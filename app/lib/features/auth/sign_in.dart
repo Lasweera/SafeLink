@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/api.dart';
 import '../../core/app_lock.dart';
 import '../../core/providers.dart';
+import '../../core/push.dart';
 import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -37,6 +38,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
   Future<void> _signedIn() async {
     if (!mounted) return;
     await ref.read(storeProvider).setBackup(false);
+    await forgetPush(ref.read(storeProvider), ref.read(pushProvider));
     await _offerLock();
     if (!mounted) return;
     ref.read(sessionProvider.notifier).changed();

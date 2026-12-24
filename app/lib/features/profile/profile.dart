@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../core/push.dart';
 import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -51,6 +52,7 @@ class ProfileScreen extends ConsumerWidget {
         if (ref.watch(signedInProvider).value == true)
           OutlinedButton(
             onPressed: () async {
+              await forgetPush(ref.read(storeProvider), ref.read(pushProvider));
               await ref.read(apiProvider).logout();
               ref.read(sessionProvider.notifier).changed();
             },

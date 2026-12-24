@@ -45,6 +45,12 @@ fvm flutter run
 
 A physical phone needs `--dart-define=API_URL=...` pointing at a server it can reach.
 
+## Push notifications (optional)
+
+Needs a Firebase project. Put `google-services.json` in `app/android/app/`, save a service account key
+outside the project, and set `GOOGLE_APPLICATION_CREDENTIALS` in `backend/.env` to its path. Neither
+file is committed. Without them the app builds and notifications stay inside the app.
+
 ## Tests
 
 `npm test` in `backend/` (needs the database), `fvm flutter test` in `app/`.
@@ -68,6 +74,8 @@ Built:
 - Text excerpts with message checks, and asking the circle for help from a recovery checklist
 - Settings: notification choices, what works on this device, clearing data on the phone, limits
 - Lessons and recovery guides served by the API, with opt-in progress backup
+- Android push notifications through Firebase, off until switched on, with general lock-screen text and
+  quiet hours (see "Push notifications" below)
 - Text size and high contrast settings
 - A screenshot can be added to a share: checked, stripped of hidden details, on private disk, signed
   five-minute links, deleted on revoke or expiry
@@ -80,7 +88,7 @@ Built:
 - SMTP email (set `SMTP_URL`, `MAIL_FROM`), Android release signing, CI with a secret scan, backend Dockerfile
 
 Not built:
-- Push notifications (helpers see requests only inside the app)
+- Push notifications on iOS
 - iOS share extension; nothing has been built or run on iOS
 - An external threat-intelligence provider
 - Look-alike domain detection (needs a verified list of official domains)

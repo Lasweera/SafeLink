@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/backup.dart';
 import '../../core/providers.dart';
+import '../../core/push.dart';
 import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -33,6 +34,64 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
     ref.invalidate(mutedProvider);
   }
 
+  Future<void> _push(bool on) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final store = ref.read(storeProvider);
+    final push = ref.read(pushProvider);
+    final api = ref.read(apiProvider);
+    var allowed = true;
+    final done = await attempt(context, () async {
+      if (on) {
+        allowed = await registerPush(
+          api,
+          store,
+          push,
+          ref.read(languageProvider),
+        );
+      } else {
+        await api.removePush();
+        await push.disable();
+      }
+    });
+    if (done && allowed) await store.setPush(on);
+    if (!allowed) {
+      messenger.showSnackBar(SnackBar(content: Text(l.pushDenied)));
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _quiet({bool? on, int? from, int? to}) async {
+    final store = ref.read(storeProvider);
+    await store.setQuiet(on: on, from: from, to: to);
+    if (!mounted) return;
+    await attempt(
+      context,
+      () => registerPush(
+        ref.read(apiProvider),
+        store,
+        ref.read(pushProvider),
+        ref.read(languageProvider),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  Widget _time(String label, int minutes, ValueChanged<int> onPicked) {
+    final time = TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
+    return ListTile(
+      title: Text(label),
+      trailing: Text(time.format(context)),
+      onTap: () async {
+        final picked = await showTimePicker(
+          context: context,
+          initialTime: time,
+        );
+        if (picked != null) onPicked(picked.hour * 60 + picked.minute);
+      },
+    );
+  }
+
   Future<void> _backup(bool on) async {
     final api = ref.read(apiProvider);
     final store = ref.read(storeProvider);
@@ -52,7 +111,15 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     if (!await confirm(context, l.clearPhoneExplain, l.clearPhone)) return;
-    await ref.read(storeProvider).clearPersonal();
+    final store = ref.read(storeProvider);
+    if (store.push) {
+      // Signed out or offline: deleting the token below still stops delivery.
+      try {
+        await ref.read(apiProvider).removePush();
+      } catch (_) {}
+      await forgetPush(store, ref.read(pushProvider));
+    }
+    await store.clearPersonal();
     await ref.read(secretsProvider).write('familyPhrase', null);
     ref.invalidate(draftsProvider);
     messenger.showSnackBar(SnackBar(content: Text(l.saved)));
@@ -67,7 +134,14 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
       (l.featureShare, Platform.isAndroid ? l.stateActive : l.stateUnavailable),
       (l.featureScreenshot, screenshots ? l.stateActive : l.stateUnavailable),
       (l.appLock, ref.read(storeProvider).appLock ? l.stateActive : l.stateOff),
-      (l.featurePush, l.stateUnavailable),
+      (
+        l.featurePush,
+        !ref.read(pushProvider).supported
+            ? l.stateUnavailable
+            : ref.read(storeProvider).push
+            ? l.stateActive
+            : l.stateOff,
+      ),
       (l.featureCalls, l.stateUnavailable),
     ];
     final display = ref.watch(displayProvider);
@@ -111,6 +185,33 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
                 value: !muted.contains(type),
                 onChanged: (wanted) => _toggle(muted, type, wanted),
               ),
+            if (ref.read(pushProvider).supported) ...[
+              SwitchListTile(
+                title: Text(l.pushTitle),
+                subtitle: Text(l.pushNote),
+                value: ref.read(storeProvider).push,
+                onChanged: _push,
+              ),
+              if (ref.read(storeProvider).push) ...[
+                SwitchListTile(
+                  title: Text(l.quietTitle),
+                  value: ref.read(storeProvider).quiet,
+                  onChanged: (v) => _quiet(on: v),
+                ),
+                if (ref.read(storeProvider).quiet) ...[
+                  _time(
+                    l.quietFrom,
+                    ref.read(storeProvider).quietFrom,
+                    (v) => _quiet(from: v),
+                  ),
+                  _time(
+                    l.quietTo,
+                    ref.read(storeProvider).quietTo,
+                    (v) => _quiet(to: v),
+                  ),
+                ],
+              ],
+            ],
           ],
         ),
         SwitchListTile(

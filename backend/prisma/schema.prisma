@@ -60,6 +60,7 @@ model Session {
   revokedAt  DateTime?
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   tokens     RefreshToken[]
+  push       PushDevice?
 
   @@index([userId])
 }
@@ -341,4 +342,17 @@ model SupportRequest {
   owner      User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
 
   @@index([answeredAt, createdAt])
+}
+
+/** A phone that asked for push notifications. Tied to the sign-in, so revoking that stops them. */
+model PushDevice {
+  sessionId String   @id @db.Uuid
+  token     String   @unique
+  language  String
+  /// Minutes after local midnight; both null when there are no quiet hours.
+  quietFrom Int?
+  quietTo   Int?
+  utcOffset Int
+  updatedAt DateTime @updatedAt
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 }

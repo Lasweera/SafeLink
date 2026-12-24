@@ -11,4 +11,5 @@
 | Screenshot text (English letters only) | yes | expected, untested |
 | Share into SafeLink | text and links | no |
 | App lock | needs a screen lock | untested |
-| Push notifications, call or SMS protection | no | no |
+| Push notifications | yes, needs Google Play services | no |
+| Call or SMS protection | no | no |

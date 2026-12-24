@@ -2,6 +2,7 @@ import { Body, Controller, Get, HttpCode, NotFoundException, Param, ParseUUIDPip
 import { Throttle } from '@nestjs/throttler';
 import { IsIn, IsString, Length } from 'class-validator';
 import { AuthGuard, CurrentUser, Principal } from '../auth/auth.guard';
+import { Notifier } from '../push/notifier';
 import { RoleGuard } from '../common/roles';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -44,7 +45,7 @@ export class SupportController {
 @Controller('admin/support')
 @UseGuards(AuthGuard, RoleGuard('support'))
 export class SupportDeskController {
-  constructor(private readonly db: PrismaService) {}
+  constructor(private readonly db: PrismaService, private readonly notifier: Notifier) {}
 
   @Get()
   open() {
@@ -63,8 +64,8 @@ export class SupportDeskController {
     if (!request) throw new NotFoundException();
     await this.db.$transaction([
       this.db.supportRequest.update({ where: { id }, data: { reply: dto.reply, answeredAt: new Date() } }),
-      this.db.notification.create({ data: { userId: request.ownerId, type: 'support_answered', subjectId: id } }),
       this.db.auditEvent.create({ data: { actorId: user.userId, type: 'support.answered', subjectId: id } }),
     ]);
+    await this.notifier.notify([request.ownerId], 'support_answered', id);
   }
 }

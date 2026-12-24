@@ -14,6 +14,8 @@ import { CodeSender } from '../src/auth/code-sender';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { RetentionService } from '../src/retention/retention.service';
 import { configure } from '../src/setup';
+import { isQuiet, Notifier } from '../src/push/notifier';
+import { PushSender, Target } from '../src/push/push-sender';
 import { cleanImage } from '../src/uploads/images';
 import { UploadsService } from '../src/uploads/uploads.service';
 
@@ -42,6 +44,8 @@ describe('Attachments, alerts, support, metrics and contracts', () => {
   const codes = new Map<string, string>();
   const emails: string[] = [];
   const run = Date.now();
+  const pushed: Target[] = [];
+  const dead = new Set<string>();
   const password = 'a-long-test-password';
 
   const http = () => request(app.getHttpServer());
@@ -79,6 +83,13 @@ describe('Attachments, alerts, support, metrics and contracts', () => {
     const module = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(CodeSender)
       .useValue({ send: async (email: string, code: string) => void codes.set(email, code) })
+      .overrideProvider(PushSender)
+      .useValue({
+        send: async (targets: Target[]) => {
+          pushed.push(...targets);
+          return targets.filter((t) => dead.has(t.token)).map((t) => t.token);
+        },
+      })
       .overrideProvider(ThrottlerStorage)
       .useValue({ increment: async () => ({ totalHits: 1, timeToExpire: 60, isBlocked: false, timeToBlockExpire: 0 }) })
       .compile();
@@ -214,6 +225,50 @@ describe('Attachments, alerts, support, metrics and contracts', () => {
     await db.user.update({ where: { id: user.id }, data: { legalHold: false } });
     await retention.run();
     expect(await db.assessment.count({ where: { id: result.id } })).toBe(0);
+  });
+
+  it('pushes only to a signed-in phone that asked, outside quiet hours', async () => {
+    const owner = await signUp('push-owner');
+    const helper = await signUp('push-helper');
+    const circleId = await circle(owner, helper);
+    await http().put(`/api/v1/circles/${circleId}/alerts`).set(bearer(owner.token)).send({ recipientIds: [helper.id] }).expect(204);
+    const notifier = app.get(Notifier);
+    const alert = async () => {
+      pushed.length = 0;
+      await check(owner.token, 'share_code', { code_type: 'secret', initiator: 'them', urgency: 'yes', verification: 'no' });
+      await notifier.delivery;
+      return pushed.map((p) => p.token);
+    };
+
+    expect(await alert()).toEqual([]);
+    const phone = { token: `token-${run}`, language: 'si', utcOffset: 330 };
+    const register = (extra = {}) => http().put('/api/v1/push/device').set(bearer(helper.token)).send({ ...phone, ...extra }).expect(204);
+    await register();
+    expect(await alert()).toEqual([phone.token]);
+    const now = new Date();
+    const local = (now.getUTCHours() * 60 + now.getUTCMinutes() + 330) % 1440;
+    await register({ quietFrom: (local + 1430) % 1440, quietTo: (local + 10) % 1440 });
+    expect(await alert()).toEqual([]);
+    await register();
+
+    // Firebase no longer knows the phone, so it is forgotten.
+    dead.add(phone.token);
+    await alert();
+    expect(await db.pushDevice.count({ where: { token: phone.token } })).toBe(0);
+    dead.clear();
+
+    await register();
+    await http().post('/api/v1/auth/logout').set(bearer(helper.token)).expect(204);
+    expect(await alert()).toEqual([]);
+  });
+
+  it('reads quiet hours across midnight', () => {
+    const at = (time: string) => new Date(`2026-01-01T${time}:00Z`);
+    expect(isQuiet(1320, 420, 0, at('23:00'))).toBe(true);
+    expect(isQuiet(1320, 420, 0, at('06:59'))).toBe(true);
+    expect(isQuiet(1320, 420, 0, at('12:00'))).toBe(false);
+    expect(isQuiet(1320, 420, 330, at('17:00'))).toBe(true);
+    expect(isQuiet(null, null, 0, at('23:00'))).toBe(false);
   });
 
   it('documents every path the app calls', () => {

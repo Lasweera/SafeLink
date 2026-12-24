@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../core/push.dart';
 import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -188,6 +189,7 @@ class _DeleteAccountState extends ConsumerState<DeleteAccountScreen> {
               () => ref.read(apiProvider).deleteAccount(_password.text),
             );
             if (!done) return;
+            await forgetPush(ref.read(storeProvider), ref.read(pushProvider));
             await ref.read(storeProvider).clearPersonal();
             await ref.read(secretsProvider).write('familyPhrase', null);
             ref.invalidate(draftsProvider);

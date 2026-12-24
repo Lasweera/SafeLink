@@ -6,6 +6,7 @@ import { Evaluation } from '../risk-engine/risk-engine';
 import { RespondDto, ShareDto } from './circles.dto';
 import { CirclesService } from './circles.service';
 import { UploadsService } from '../uploads/uploads.service';
+import { Notifier } from '../push/notifier';
 import { person, personSelect } from './people';
 import { buildAnalysisContent, buildContent, buildRecoveryContent, isRecoveryGuide, renderContent, ShareContent } from './share-content';
 
@@ -29,6 +30,7 @@ export class ReviewsService {
     private readonly db: PrismaService,
     private readonly circles: CirclesService,
     private readonly uploads: UploadsService,
+    private readonly notifier: Notifier,
   ) {}
 
   async preview(ownerId: string, subject: Subject, dto: ShareDto, language: Language) {
@@ -65,7 +67,7 @@ export class ReviewsService {
     if (dto.attachmentId) {
       await this.db.attachment.updateMany({ where: { id: dto.attachmentId, ownerId, reviewId: null }, data: { reviewId: review.id } });
     }
-    await this.notify(recipients.map((r) => r.id), 'review_waiting', review.id);
+    await this.notifier.notify(recipients.map((r) => r.id), 'review_waiting', review.id);
     await this.audit(ownerId, 'share.created', review.id);
     return { id: review.id };
   }
@@ -105,7 +107,7 @@ export class ReviewsService {
       update: {},
       create: { reviewId: id, authorId: userId, requestKey, verdict: dto.verdict, message: hideNumbers(dto.message) },
     });
-    await this.notify([review.ownerId], 'review_answered', id);
+    await this.notifier.notify([review.ownerId], 'review_answered', id);
     await this.audit(userId, 'share.responded', id);
   }
 
@@ -197,14 +199,6 @@ export class ReviewsService {
   }
 
   /** People who switched a category off still see the review in their Circle. */
-  private async notify(userIds: string[], type: string, subjectId: string) {
-    const wanted = await this.db.user.findMany({
-      where: { id: { in: userIds }, NOT: { mutedNotifications: { has: type } } },
-      select: { id: true },
-    });
-    await this.db.notification.createMany({ data: wanted.map((u) => ({ userId: u.id, type, subjectId })) });
-  }
-
   private audit(actorId: string, type: string, subjectId: string) {
     return this.db.auditEvent.create({ data: { actorId, type, subjectId } });
   }

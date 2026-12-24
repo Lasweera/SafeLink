@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'core/app_lock.dart';
 import 'core/providers.dart';
+import 'core/push.dart';
 import 'core/share.dart';
 import 'core/theme.dart';
 import 'features/analysis/analyse.dart';
@@ -165,6 +166,28 @@ class _SafeLinkAppState extends ConsumerState<SafeLinkApp> {
   void initState() {
     super.initState();
     listenForSharedText(_receive);
+    _startPush();
+  }
+
+  /// Only after the user switched it on. Tokens change, so register each start.
+  Future<void> _startPush() async {
+    final store = ref.read(storeProvider);
+    final push = ref.read(pushProvider);
+    push.handle(
+      () => _routes.push('/notifications'),
+      () => ref.invalidate(notificationsProvider),
+    );
+    if (!store.push || !push.supported) return;
+    try {
+      await registerPush(
+        ref.read(apiProvider),
+        store,
+        push,
+        ref.read(languageProvider),
+      );
+    } catch (_) {
+      // Offline or signed out; tried again next time.
+    }
   }
 
   /// Shared content only fills the input. Nothing is sent without a preview.
@@ -185,7 +208,13 @@ class _SafeLinkAppState extends ConsumerState<SafeLinkApp> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp.router(
+  Widget build(BuildContext context) {
+    // Switching it on, or changing language, starts or refreshes delivery.
+    ref.listen(languageProvider, (_, _) => _startPush());
+    return _app(context);
+  }
+
+  Widget _app(BuildContext context) => MaterialApp.router(
     onGenerateTitle: (context) => AppLocalizations.of(context).appName,
     debugShowCheckedModeBanner: false,
     theme: safeLinkTheme(highContrast: ref.watch(displayProvider).highContrast),

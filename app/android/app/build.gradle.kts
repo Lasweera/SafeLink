@@ -6,6 +6,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Push needs google-services.json, which is not committed; builds work without it.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 // Release signing comes from android/key.properties, which is never committed.
 val keyFile = rootProject.file("key.properties")
 val keys = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use { load(it) } }

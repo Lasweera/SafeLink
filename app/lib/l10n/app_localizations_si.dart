@@ -55,7 +55,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get capabilityInactive =>
-      'නැත: push දැනුම්දීම්, ඇමතුම් හෝ SMS ආරක්ෂාව. SafeLink ඔබේ ඇමතුම්, පණිවිඩ හෝ වෙනත් යෙදුම් නිරීක්ෂණය නොකරයි.';
+      'ලබා ගත නොහැක: ඇමතුම් හෝ SMS ආරක්ෂාව. SafeLink ඔබේ ඇමතුම්, පණිවිඩ හෝ වෙනත් යෙදුම් නිරීක්ෂණය නොකරයි.';
 
   @override
   String get somethingHappened => 'දැනටමත් යමක් සිදු වී තිබේද?';
@@ -641,7 +641,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get noNotifications =>
-      'ඔබේ උදව්කරුට මෙය SafeLink තුළ පෙනේ, නමුත් ඔවුන්ගේ දුරකථනය ඇඟවීමක් නොදෙයි. යෙදුම විවෘත කරන්න යැයි ඔවුන්ට කියන්න.';
+      'ඔබේ සහායකයා සැකසුම් තුළ දැනුම්දීම් සක්‍රිය කර ඇත්නම් පමණක් ඔවුන්ගේ දුරකථනයට දැනුම් දෙනු ලැබේ. නැතිනම් SafeLink විවෘත කළ විට ඔවුන්ට පෙනේ.';
 
   @override
   String get moderation => 'පරිපාලනය';
@@ -866,4 +866,24 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get sendReply => 'පිළිතුර යවන්න';
+
+  @override
+  String get pushTitle => 'මෙම දුරකථනයට දන්වන්න';
+
+  @override
+  String get pushNote =>
+      'මේවා Google හරහා ලැබේ. පණිවිඩයේ කවුද හෝ කුමක් ගැනද යන්න කිසිවිට නොකියවේ.';
+
+  @override
+  String get pushDenied =>
+      'දැනුම්දීම් සක්‍රිය කළ නොහැකි විය. දුරකථන සැකසුම් තුළ SafeLink සඳහා ඒවාට අවසර දෙන්න.';
+
+  @override
+  String get quietTitle => 'නිහඬ වේලාව';
+
+  @override
+  String get quietFrom => 'සිට';
+
+  @override
+  String get quietTo => 'දක්වා';
 }

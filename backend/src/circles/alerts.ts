@@ -2,6 +2,7 @@ import { Body, Controller, Get, HttpCode, Injectable, BadRequestException, Param
 import { ArrayMaxSize, ArrayUnique, IsArray, IsUUID } from 'class-validator';
 import { AuthGuard, CurrentUser, Principal } from '../auth/auth.guard';
 import { PrismaService } from '../prisma/prisma.service';
+import { Notifier } from '../push/notifier';
 import { CirclesService } from './circles.service';
 
 export class AlertsDto {
@@ -12,7 +13,7 @@ export class AlertsDto {
 /** Off until the owner picks someone. The message says a check was high risk, nothing about it. */
 @Injectable()
 export class AlertsService {
-  constructor(private readonly db: PrismaService) {}
+  constructor(private readonly db: PrismaService, private readonly notifier: Notifier) {}
 
   async highRisk(ownerId: string, assessmentId: string) {
     const choices = await this.db.circleAlert.findMany({ where: { ownerId } });
@@ -32,9 +33,7 @@ export class AlertsService {
     }
     const sent = await this.db.notification.findMany({ where: { type: 'high_risk_alert', subjectId: assessmentId } });
     for (const earlier of sent) to.delete(earlier.userId);
-    await this.db.notification.createMany({
-      data: [...to].map((userId) => ({ userId, type: 'high_risk_alert', subjectId: assessmentId })),
-    });
+    await this.notifier.notify([...to], 'high_risk_alert', assessmentId);
   }
 }
 

@@ -14,7 +14,7 @@
  "prompt": "What are you about to do?",
  "capabilityTitle": "What SafeLink can do on this device",
  "capabilityActive": "Available: guided safety checks, message, link and screenshot checks, Trusted Circle, lessons and offline recovery steps.",
- "capabilityInactive": "Not available: push notifications, call or SMS protection. SafeLink does not monitor your calls, messages or other apps.",
+ "capabilityInactive": "Not available: call or SMS protection. SafeLink does not monitor your calls, messages or other apps.",
  "somethingHappened": "Something already happened?",
  "getRecoverySteps": "Get recovery steps",
  "drafts": "Not yet analysed",
@@ -247,7 +247,7 @@
    }
   }
  },
- "noNotifications": "Your helper sees this in SafeLink, but their phone will not alert them. Tell them to open the app.",
+ "noNotifications": "Your helper is only alerted on their phone if they switched notifications on in Settings. Otherwise they see it when they open SafeLink.",
  "moderation": "Moderation",
  "pendingReports": "Reports waiting for review",
  "listFor": "List this site for",
@@ -324,5 +324,11 @@
  "sendRequest": "Send request",
  "supportMessage": "Your question or problem",
  "replyField": "Your reply",
- "sendReply": "Send reply"
+ "sendReply": "Send reply",
+ "pushTitle": "Notify me on this phone",
+ "pushNote": "Google delivers these. The message never says who or what it is about.",
+ "pushDenied": "Notifications could not be switched on. Allow them for SafeLink in the phone’s settings.",
+ "quietTitle": "Quiet hours",
+ "quietFrom": "From",
+ "quietTo": "Until"
 }

@@ -5,3 +5,9 @@ dist/
 !.env.example
 coverage/
 backend/uploads/
+
+# Firebase settings and keys are never committed (public repository).
+google-services.json
+GoogleService-Info.plist
+*firebase-adminsdk*.json
+firebase-admin.json

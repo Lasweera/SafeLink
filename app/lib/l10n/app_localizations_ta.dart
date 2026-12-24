@@ -55,7 +55,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get capabilityInactive =>
-      'இல்லை: push அறிவிப்புகள், அழைப்பு அல்லது SMS பாதுகாப்பு. SafeLink உங்கள் அழைப்புகள், செய்திகள் அல்லது பிற செயலிகளைக் கண்காணிக்காது.';
+      'கிடைக்காதவை: அழைப்பு அல்லது SMS பாதுகாப்பு. SafeLink உங்கள் அழைப்புகள், செய்திகள் அல்லது பிற செயலிகளைக் கண்காணிப்பதில்லை.';
 
   @override
   String get somethingHappened => 'ஏற்கனவே ஏதாவது நடந்துவிட்டதா?';
@@ -650,7 +650,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get noNotifications =>
-      'உங்கள் உதவியாளர் இதை SafeLink இல் பார்ப்பார், ஆனால் அவர்களின் தொலைபேசி எச்சரிக்காது. செயலியைத் திறக்கச் சொல்லுங்கள்.';
+      'உங்கள் உதவியாளர் அமைப்புகளில் அறிவிப்புகளை இயக்கியிருந்தால் மட்டுமே அவரது தொலைபேசிக்குத் தெரிவிக்கப்படும். இல்லையெனில் SafeLink ஐத் திறக்கும்போது பார்ப்பார்.';
 
   @override
   String get moderation => 'மதிப்பீடு';
@@ -878,4 +878,24 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get sendReply => 'பதிலை அனுப்பு';
+
+  @override
+  String get pushTitle => 'இந்த தொலைபேசியில் தெரிவி';
+
+  @override
+  String get pushNote =>
+      'இவற்றை Google வழங்குகிறது. அது யாரைப் பற்றி அல்லது எதைப் பற்றி என்று செய்தி ஒருபோதும் சொல்லாது.';
+
+  @override
+  String get pushDenied =>
+      'அறிவிப்புகளை இயக்க முடியவில்லை. தொலைபேசி அமைப்புகளில் SafeLink க்கு அனுமதி அளியுங்கள்.';
+
+  @override
+  String get quietTitle => 'அமைதி நேரம்';
+
+  @override
+  String get quietFrom => 'இலிருந்து';
+
+  @override
+  String get quietTo => 'வரை';
 }

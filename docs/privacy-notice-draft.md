@@ -14,6 +14,7 @@ SafeLink is run by [legal entity and address]. Contact: [privacy contact].
 | Reports you submit: website name, category, note | Protecting others after review | [decide] |
 | Support requests and replies | Answering you | 90 days after the reply |
 | Who you chose to alert about high-risk checks | Telling them, only that it happened | Until you change it |
+| If you switch on phone notifications: a Firebase installation ID, language and quiet hours | Telling your phone that something is waiting | Until you switch off or sign out |
 | Audit records without content | Security | 1 year |
 
 A screenshot you check is read on your phone and not uploaded. A screenshot you choose to add to a
@@ -21,6 +22,9 @@ share is uploaded, stripped of location and other hidden details, and deleted wh
 or expires (after 15 minutes if you do not send it). The family phrase stays on your phone.
 
 You can copy your data and delete your account in the app. Backups clear within [period].
+
+Phone notifications are delivered by Google (Firebase Cloud Messaging), only if you switch them on. The
+message says only that something is waiting.
 
 Email is sent through [provider]. Data is hosted by [provider, country].
 [Legal basis, age limit, complaints process, international transfers.]

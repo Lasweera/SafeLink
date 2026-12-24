@@ -68,6 +68,21 @@ class LocalStore {
   bool get backup => _prefs.getBool('backup') ?? false;
   Future<void> setBackup(bool value) => _prefs.setBool('backup', value);
 
+  /// Push notifications: off until switched on, and off again after sign-in.
+  bool get push => _prefs.getBool('push') ?? false;
+  Future<void> setPush(bool value) => _prefs.setBool('push', value);
+
+  bool get quiet => _prefs.getBool('quiet') ?? false;
+
+  /// Minutes after midnight; 10 pm to 7 am unless changed.
+  int get quietFrom => _prefs.getInt('quietFrom') ?? 22 * 60;
+  int get quietTo => _prefs.getInt('quietTo') ?? 7 * 60;
+  Future<void> setQuiet({bool? on, int? from, int? to}) async {
+    if (on != null) await _prefs.setBool('quiet', on);
+    if (from != null) await _prefs.setInt('quietFrom', from);
+    if (to != null) await _prefs.setInt('quietTo', to);
+  }
+
   Set<String> get doneLessons =>
       (_prefs.getStringList('lessons') ?? const []).toSet();
   Future<void> completeLesson(String id) =>
