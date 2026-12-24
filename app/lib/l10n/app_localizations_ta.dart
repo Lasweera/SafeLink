@@ -786,4 +786,14 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get highContrast => 'அதிக நிற வேறுபாடு';
+
+  @override
+  String get catAppeal => 'தவறாகப் பட்டியலிடப்பட்டது';
+
+  @override
+  String get appealRequest =>
+      'இந்தத் தளத்தைப் பட்டியலிலிருந்து நீக்கக் கோருகிறது';
+
+  @override
+  String get appealConfirm => 'ஏற்று இந்தத் தளத்தைப் பட்டியலிலிருந்து நீக்கவா?';
 }

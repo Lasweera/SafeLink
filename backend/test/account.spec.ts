@@ -105,6 +105,27 @@ describe('Account, privacy, reports and retention', () => {
     expect((await analyse()).body.confirmed).toEqual([]);
   });
 
+  it('unlists a site when an appeal is accepted', async () => {
+    const reporter = await signUp('appeal-reporter');
+    const owner = await signUp('appeal-owner');
+    const moderator = await signUp('appeal-moderator');
+    await db.user.update({ where: { id: moderator.id }, data: { role: 'moderator' } });
+    const url = `https://appeal-${run}.example.com/`;
+    const send = async (token: string, category: string) =>
+      (await http().post('/api/v1/threat-reports').set(bearer(token)).send({ url, category, note: '', consent: true }).expect(201)).body.id;
+    const approve = (id: string) =>
+      http().post(`/api/v1/moderation/reports/${id}/decision`).set(bearer(moderator.token)).send({ decision: 'approve', expiresInDays: 30 }).expect(204);
+    const confirmed = async () =>
+      (await http().post('/api/v1/threat-analysis/url').set(bearer(owner.token)).send({ url }).expect(200)).body.confirmed;
+
+    await approve(await send(reporter.token, 'shopping'));
+    expect(await confirmed()).toHaveLength(1);
+    const appeal = await send(owner.token, 'appeal');
+    expect(await confirmed()).toHaveLength(1);
+    await approve(appeal);
+    expect(await confirmed()).toEqual([]);
+  });
+
   it('notifies a helper and purges data past retention', async () => {
     const owner = await signUp('notify-owner');
     const helper = await signUp('notify-helper');

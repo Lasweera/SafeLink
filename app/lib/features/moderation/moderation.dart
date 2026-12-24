@@ -67,6 +67,7 @@ class _ModerationState extends ConsumerState<ModerationScreen> {
                       r['hostname'] as String,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
+                    if (r['category'] == 'appeal') Text(l.appealRequest),
                     if ((r['note'] as String).isNotEmpty)
                       Text(r['note'] as String),
                     const Gap(8),
@@ -74,7 +75,9 @@ class _ModerationState extends ConsumerState<ModerationScreen> {
                       onPressed: () async {
                         if (!await confirm(
                           context,
-                          l.approveConfirm,
+                          r['category'] == 'appeal'
+                              ? l.appealConfirm
+                              : l.approveConfirm,
                           l.approve,
                         )) {
                           return;

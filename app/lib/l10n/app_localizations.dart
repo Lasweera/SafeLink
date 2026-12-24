@@ -1506,6 +1506,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Higher contrast'**
   String get highContrast;
+
+  /// No description provided for @catAppeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed by mistake'**
+  String get catAppeal;
+
+  /// No description provided for @appealRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks to remove this site from the list'**
+  String get appealRequest;
+
+  /// No description provided for @appealConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept and take this site off the list?'**
+  String get appealConfirm;
 }
 
 class _AppLocalizationsDelegate

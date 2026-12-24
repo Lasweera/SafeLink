@@ -64,6 +64,7 @@ class _ReportState extends ConsumerState<ReportScreen> {
       'investment': l.catInvestment,
       'shopping': l.catShopping,
       'other': l.catOther,
+      'appeal': l.catAppeal,
     };
     final statuses = {
       'pending': l.statusPending,

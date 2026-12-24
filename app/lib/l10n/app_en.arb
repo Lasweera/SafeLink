@@ -288,5 +288,8 @@
  "textNormal": "Normal",
  "textLarge": "Large",
  "textLarger": "Larger",
- "highContrast": "Higher contrast"
+ "highContrast": "Higher contrast",
+ "catAppeal": "Listed by mistake",
+ "appealRequest": "Asks to remove this site from the list",
+ "appealConfirm": "Accept and take this site off the list?"
 }

@@ -5,7 +5,8 @@ import { AuthGuard, CurrentUser, Principal } from '../auth/auth.guard';
 import { PrismaService } from '../prisma/prisma.service';
 import { hostnameOf, parseLink } from '../threat-analysis/detectors';
 
-export const CATEGORIES = ['bank_impersonation', 'delivery', 'job', 'investment', 'shopping', 'other'] as const;
+export const CATEGORIES = ['bank_impersonation', 'delivery', 'job', 'investment', 'shopping', 'other', 'appeal'] as const;
+/** 'appeal' asks for a listed site to be removed. Accepting it unlists the site. */
 const SOURCE = 'SafeLink reviewed reports';
 
 export class ReportDto {
@@ -91,7 +92,9 @@ export class ModerationController {
         where: { id },
         data: { status: dto.decision === 'approve' ? 'approved' : 'rejected', decidedAt: new Date(), decidedById: user.userId },
       });
-      if (dto.decision === 'approve') {
+      if (dto.decision === 'approve' && report.category === 'appeal') {
+        await tx.threatIndicator.deleteMany({ where: { hostname: report.hostname } });
+      } else if (dto.decision === 'approve') {
         const source = await tx.threatSource.upsert({ where: { name: SOURCE }, create: { name: SOURCE }, update: {} });
         const dates = { verifiedAt: new Date(), expiresAt: new Date(Date.now() + dto.expiresInDays * 24 * 60 * 60_000) };
         await tx.threatIndicator.upsert({
@@ -100,7 +103,7 @@ export class ModerationController {
           update: dates,
         });
       }
-      await tx.auditEvent.create({ data: { actorId: user.userId, type: `report.${dto.decision}`, subjectId: id } });
+      await tx.auditEvent.create({ data: { actorId: user.userId, type: `${report.category === 'appeal' ? 'appeal' : 'report'}.${dto.decision}`, subjectId: id } });
     });
   }
 

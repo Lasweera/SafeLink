@@ -775,4 +775,13 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get highContrast => 'වැඩි වර්ණ වෙනස';
+
+  @override
+  String get catAppeal => 'වැරදීමකින් ලැයිස්තුගත කර ඇත';
+
+  @override
+  String get appealRequest => 'මෙම අඩවිය ලැයිස්තුවෙන් ඉවත් කරන ලෙස ඉල්ලයි';
+
+  @override
+  String get appealConfirm => 'පිළිගෙන මෙම අඩවිය ලැයිස්තුවෙන් ඉවත් කරන්නද?';
 }

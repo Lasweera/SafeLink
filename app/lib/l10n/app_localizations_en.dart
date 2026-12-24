@@ -774,4 +774,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get highContrast => 'Higher contrast';
+
+  @override
+  String get catAppeal => 'Listed by mistake';
+
+  @override
+  String get appealRequest => 'Asks to remove this site from the list';
+
+  @override
+  String get appealConfirm => 'Accept and take this site off the list?';
 }
