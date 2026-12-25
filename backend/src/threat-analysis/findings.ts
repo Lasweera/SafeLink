@@ -54,6 +54,10 @@ export const FINDINGS = {
     weight: 30,
     reason: t('It offers a prize, easy job or guaranteed earnings.', 'එය ත්‍යාගයක්, පහසු රැකියාවක් හෝ සහතික ආදායමක් පොරොන්දු වේ.', 'பரிசு, எளிதான வேலை அல்லது உறுதியான வருமானம் தருவதாகக் கூறுகிறது.'),
   },
+  lookalike_domain: {
+    weight: 50,
+    reason: t('The website name looks like a well-known organisation, but it is not an address we know for it.', 'වෙබ් අඩවි නම ප්‍රසිද්ධ ආයතනයක නමට සමානය, නමුත් එය අප දන්නා එම ආයතනයේ ලිපිනයක් නොවේ.', 'இணையதளப் பெயர் நன்கு அறியப்பட்ட நிறுவனத்தைப் போலத் தெரிகிறது, ஆனால் அது அந்நிறுவனத்தின் நாங்கள் அறிந்த முகவரி அல்ல.'),
+  },
   urgency: {
     weight: 30,
     reason: t('It pressures you to act quickly.', 'ඉක්මනින් ක්‍රියා කිරීමට එය ඔබට පීඩනය කරයි.', 'விரைவாகச் செயல்பட உங்களை அழுத்துகிறது.'),

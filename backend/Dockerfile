@@ -15,8 +15,9 @@ COPY --from=build /srv/dist ./dist
 COPY --from=build /srv/prisma ./prisma
 COPY package.json ./
 COPY content ./content
+COPY data ./data
 COPY scripts ./scripts
-# Shared screenshots. Mount a volume here, or replace UploadsService with object storage.
+# Shared screenshots. Mount a volume here, or implement BlobStore for object storage.
 ENV UPLOAD_DIR=/srv/uploads
 RUN mkdir /srv/uploads && chown node /srv/uploads
 USER node

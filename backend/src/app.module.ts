@@ -23,6 +23,9 @@ import { UploadsService } from './uploads/uploads.service';
 import { Notifier } from './push/notifier';
 import { PushController } from './push/push.controller';
 import { PushSender } from './push/push-sender';
+import { CrashController } from './crash/crash.controller';
+import { JobsService } from './jobs/jobs.service';
+import { ThreatFeedService } from './threat-feed/threat-feed.service';
 import { PrismaModule } from './prisma/prisma.service';
 import { ProtocolsController } from './protocols/protocols.controller';
 import { ThreatAnalysisController, ThreatAnalysisService } from './threat-analysis/threat-analysis.controller';
@@ -30,7 +33,7 @@ import { ThreatAnalysisController, ThreatAnalysisService } from './threat-analys
 @Module({
   imports: [ThrottlerModule.forRoot([{ limit: 120, ttl: 60_000 }]), PrismaModule, AuthModule],
   controllers: [ProtocolsController, AssessmentsController, DevicesController, ThreatAnalysisController, CirclesController, InvitationsController, ReviewsController, AccountController, PrivacyController, NotificationsController, ReportsController, ModerationController, HealthController, ContentController, ProgressController,
-    UploadsController, AlertsController, SupportController, SupportDeskController, MetricsController, PushController],
-  providers: [Notifier, PushSender, UploadsService, AlertsService, AssessmentsService, ThreatAnalysisService, CirclesService, ReviewsService, RetentionService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
+    UploadsController, AlertsController, SupportController, SupportDeskController, MetricsController, PushController, CrashController],
+  providers: [JobsService, ThreatFeedService, Notifier, PushSender, UploadsService, AlertsService, AssessmentsService, ThreatAnalysisService, CirclesService, ReviewsService, RetentionService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

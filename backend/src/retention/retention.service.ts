@@ -1,26 +1,21 @@
-import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { JobsService } from '../jobs/jobs.service';
 import { PrismaService } from '../prisma/prisma.service';
 
 const DAY = 24 * 60 * 60_000;
 
 /**
  * Purges data past its proposed retention (spec 13.3; confirm with counsel).
- * Runs in the API process. Deleting twice is harmless, so several instances are safe.
+ * Scheduled through JobsService.
  */
 @Injectable()
-export class RetentionService implements OnModuleInit, OnModuleDestroy {
+export class RetentionService implements OnModuleInit {
   private readonly logger = new Logger('Retention');
-  private timer?: NodeJS.Timeout;
 
-  constructor(private readonly db: PrismaService) {}
+  constructor(private readonly db: PrismaService, private readonly jobs: JobsService) {}
 
   onModuleInit() {
-    this.timer = setInterval(() => void this.run().catch(() => this.logger.error('Cleanup failed')), 60 * 60_000);
-    this.timer.unref();
-  }
-
-  onModuleDestroy() {
-    clearInterval(this.timer);
+    this.jobs.register('retention', 60 * 60_000, () => this.run());
   }
 
   /** With dryRun the same deletions are counted and then rolled back. */
@@ -52,6 +47,7 @@ export class RetentionService implements OnModuleInit, OnModuleDestroy {
           notifications: () => tx.notification.deleteMany({ where: { createdAt: { lt: ago(30) } } }),
           support: () => tx.supportRequest.deleteMany({ where: { answeredAt: { lt: ago(90) }, ...free } }),
           sessionEvents: () => tx.sessionEvent.deleteMany({ where: { createdAt: { lt: ago(365) } } }),
+          crashReports: () => tx.crashReport.deleteMany({ where: { createdAt: { lt: ago(30) } } }),
           audit: () => tx.auditEvent.deleteMany({ where: { createdAt: { lt: ago(365) } } }),
         };
         for (const [name, job] of Object.entries(jobs)) counts[name] = (await job()).count;

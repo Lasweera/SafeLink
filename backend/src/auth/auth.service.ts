@@ -4,7 +4,7 @@ import * as argon2 from 'argon2';
 import { createHash, randomBytes, randomInt } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { LoginDto, RegisterDto, ResetDto, VerifyDto } from './auth.dto';
-import { CodeSender } from './code-sender';
+import { canSendTo, CodeSender } from './code-sender';
 import { base32, matchingStep, open, seal } from './totp';
 
 const CODE_TTL_MS = 10 * 60_000;
@@ -33,6 +33,7 @@ export class AuthService {
   /** Answers the same way whether or not the address is already registered. */
   async register(dto: RegisterDto): Promise<void> {
     const email = dto.email.toLowerCase();
+    if (!canSendTo(email)) throw new BadRequestException('Accounts cannot be created with this kind of address yet');
     const passwordHash = await argon2.hash(dto.password, { type: argon2.argon2id });
     const existing = await this.db.user.findUnique({ where: { email }, include: { verification: true } });
     if (existing?.verifiedAt) return;

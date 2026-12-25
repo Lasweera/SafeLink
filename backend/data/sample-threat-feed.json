@@ -1,0 +1,4 @@
+{
+  "source": "Sample feed (test data only)",
+  "indicators": [{ "hostname": "parcel-fee.example.test" }, { "hostname": "prize.example.test" }]
+}

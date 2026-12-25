@@ -39,7 +39,7 @@ export class UploadsController {
     const body: unknown = req.body;
     const image = Buffer.isBuffer(body) && req.headers['content-type'] === record.mime ? cleanImage(record.mime, body) : null;
     if (!image) throw new BadRequestException('Not a supported picture');
-    await this.uploads.save(id, image.data);
+    if (!(await this.uploads.save(id, image.data))) throw new BadRequestException('This file was rejected');
     await this.db.attachment.update({ where: { id }, data: { uploadedAt: new Date(), size: image.data.length } });
   }
 

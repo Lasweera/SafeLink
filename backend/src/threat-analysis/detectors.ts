@@ -1,5 +1,6 @@
 import { isIP } from 'net';
 import type { FindingId } from './findings';
+import { imitatesOfficial } from './lookalike';
 
 export interface Link {
   url: URL;
@@ -42,6 +43,7 @@ export function inspectLink(link: Link): FindingId[] {
   if (SHORTENERS.has(host.replace(/^www\./, ''))) found.push('shortened_link');
   if (/\.(apk|exe|msi|scr|bat|cmd|jar|dmg)$/i.test(url.pathname)) found.push('app_download');
   if (link.explicitHttp) found.push('insecure_link');
+  if (!isIP(host) && imitatesOfficial(host)) found.push('lookalike_domain');
   return found;
 }
 

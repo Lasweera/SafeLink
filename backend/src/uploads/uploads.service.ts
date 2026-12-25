@@ -1,33 +1,25 @@
-import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, OnModuleInit, ServiceUnavailableException } from '@nestjs/common';
 import { createHmac, timingSafeEqual } from 'crypto';
-import { mkdir, readdir, readFile, rm, stat, writeFile } from 'fs/promises';
-import { join, resolve } from 'path';
+import { JobsService } from '../jobs/jobs.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { LocalBlobStore, type BlobStore } from './blob-store';
+import { configuredScanner } from './scanner';
 
 export const MAX_BYTES = 5 * 1024 * 1024;
 const LINK_SECONDS = 5 * 60;
 /** An upload nobody attached to a share is removed after this long (spec 13.3). */
 const UNUSED_MS = 15 * 60_000;
 
-/**
- * Private local disk. Swap for object storage by replacing path(), save(), load() and sweep().
- * Every link is signed and short lived, and a download also needs the share to be live.
- */
+/** Private files behind signed, short-lived links; a download also needs the share to be live. */
 @Injectable()
-export class UploadsService implements OnModuleInit, OnModuleDestroy {
-  private readonly logger = new Logger('Uploads');
-  private readonly folder = resolve(process.env.UPLOAD_DIR ?? 'uploads');
-  private timer?: NodeJS.Timeout;
+export class UploadsService implements OnModuleInit {
+  private readonly store: BlobStore = new LocalBlobStore();
+  private readonly scan = configuredScanner();
 
-  constructor(private readonly db: PrismaService) {}
+  constructor(private readonly db: PrismaService, private readonly jobs: JobsService) {}
 
   onModuleInit() {
-    this.timer = setInterval(() => void this.sweep().catch(() => this.logger.error('Upload cleanup failed')), 5 * 60_000);
-    this.timer.unref();
-  }
-
-  onModuleDestroy() {
-    clearInterval(this.timer);
+    this.jobs.register('upload-cleanup', 5 * 60_000, () => this.sweep());
   }
 
   link(id: string, use: 'put' | 'get', now = Date.now()) {
@@ -42,21 +34,24 @@ export class UploadsService implements OnModuleInit, OnModuleDestroy {
     return given.length === expected.length && timingSafeEqual(given, expected);
   }
 
-  path(id: string) {
-    return join(this.folder, id);
-  }
-
-  async save(id: string, data: Buffer) {
-    await mkdir(this.folder, { recursive: true });
-    await writeFile(this.path(id), data);
+  /** False when the scanner rejects the file. An unreachable scanner refuses the upload. */
+  async save(id: string, data: Buffer): Promise<boolean> {
+    let clean: boolean;
+    try {
+      clean = await this.scan(data);
+    } catch {
+      throw new ServiceUnavailableException('Uploads are unavailable');
+    }
+    if (clean) await this.store.put(id, data);
+    return clean;
   }
 
   load(id: string) {
-    return readFile(this.path(id));
+    return this.store.get(id);
   }
 
   remove(id: string) {
-    return rm(this.path(id), { force: true });
+    return this.store.delete(id);
   }
 
   /** Removes unused and expired uploads, then any file that no longer has a record. */
@@ -69,14 +64,12 @@ export class UploadsService implements OnModuleInit, OnModuleDestroy {
         ],
       },
     });
-    const names = await readdir(this.folder).catch(() => [] as string[]);
-    if (!names.length) return;
+    const files = await this.store.list();
+    if (!files.length) return;
     const kept = new Set((await this.db.attachment.findMany({ select: { id: true } })).map((a) => a.id));
-    for (const name of names) {
-      if (kept.has(name)) continue;
+    for (const file of files) {
       // A file written a moment ago may belong to a record this query did not see yet.
-      const age = now.getTime() - (await stat(this.path(name))).mtimeMs;
-      if (age > 60_000) await this.remove(name);
+      if (!kept.has(file.id) && now.getTime() - file.modifiedAt > 60_000) await this.remove(file.id);
     }
   }
 

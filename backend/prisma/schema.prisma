@@ -8,39 +8,40 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(uuid()) @db.Uuid
-  email        String   @unique
+  id           String    @id @default(uuid()) @db.Uuid
+  /// The sign-in address: an email address, or a mobile number as +947XXXXXXXX.
+  email        String    @unique
   passwordHash String
-  language     String   @default("en")
+  language     String    @default("en")
   verifiedAt   DateTime?
-  createdAt    DateTime @default(now())
+  createdAt    DateTime  @default(now())
 
-  verification  VerificationCode?
-  sessions      Session[]
-  assessments   Assessment[]
-  sessionEvents SessionEvent[]
-  analyses      ThreatAnalysis[]
-  displayName   String?
-  memberships   CircleMembership[]
-  invitations   CircleInvitation[]
-  sharedReviews SharedReview[]
-  received      ReviewRecipient[]
-  responses     ReviewResponse[]
-  role           String         @default("user")
-  historyEnabled Boolean        @default(true)
-  mutedNotifications String[]   @default([])
-  failedLogins   Int            @default(0)
-  lockedUntil    DateTime?
-  passwordReset  PasswordReset?
-  notifications  Notification[]
-  reports        ThreatReport[]
-  recoveryCases  RecoveryCase[]
-  lessons        LearningProgress[]
-  legalHold      Boolean          @default(false)
-  attachments    Attachment[]
-  supportRequests SupportRequest[]
-  alertChoices   CircleAlert[]
-  twoStep        TwoStep?
+  verification       VerificationCode?
+  sessions           Session[]
+  assessments        Assessment[]
+  sessionEvents      SessionEvent[]
+  analyses           ThreatAnalysis[]
+  displayName        String?
+  memberships        CircleMembership[]
+  invitations        CircleInvitation[]
+  sharedReviews      SharedReview[]
+  received           ReviewRecipient[]
+  responses          ReviewResponse[]
+  role               String             @default("user")
+  historyEnabled     Boolean            @default(true)
+  mutedNotifications String[]           @default([])
+  failedLogins       Int                @default(0)
+  lockedUntil        DateTime?
+  passwordReset      PasswordReset?
+  notifications      Notification[]
+  reports            ThreatReport[]
+  recoveryCases      RecoveryCase[]
+  lessons            LearningProgress[]
+  legalHold          Boolean            @default(false)
+  attachments        Attachment[]
+  supportRequests    SupportRequest[]
+  alertChoices       CircleAlert[]
+  twoStep            TwoStep?
 }
 
 model TwoStep {
@@ -62,13 +63,13 @@ model VerificationCode {
 
 /// One signed-in device. Its refresh tokens form one token family.
 model Session {
-  id         String    @id @default(uuid()) @db.Uuid
-  userId     String    @db.Uuid
+  id         String         @id @default(uuid()) @db.Uuid
+  userId     String         @db.Uuid
   deviceName String
-  createdAt  DateTime  @default(now())
-  lastUsedAt DateTime  @default(now())
+  createdAt  DateTime       @default(now())
+  lastUsedAt DateTime       @default(now())
   revokedAt  DateTime?
-  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   tokens     RefreshToken[]
   push       PushDevice?
 
@@ -99,16 +100,16 @@ model SessionEvent {
 }
 
 model Assessment {
-  id              String    @id @default(uuid()) @db.Uuid
-  ownerId         String    @db.Uuid
+  id              String             @id @default(uuid()) @db.Uuid
+  ownerId         String             @db.Uuid
   action          String
   protocolVersion String
   engineVersion   String?
   band            String?
   result          Json?
-  createdAt       DateTime  @default(now())
+  createdAt       DateTime           @default(now())
   evaluatedAt     DateTime?
-  owner           User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  owner           User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   answers         AssessmentAnswer[]
   reviews         SharedReview[]
 
@@ -136,7 +137,7 @@ model ThreatAnalysis {
   createdAt     DateTime @default(now())
   owner         User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
 
-  shares        SharedReview[]
+  shares SharedReview[]
 
   @@index([ownerId, createdAt])
 }
@@ -217,10 +218,10 @@ model SharedReview {
   analysis     ThreatAnalysis?   @relation(fields: [analysisId], references: [id], onDelete: Cascade)
   recipients   ReviewRecipient[]
   responses    ReviewResponse[]
+  attachments  Attachment[]
 
   @@unique([ownerId, requestKey])
   @@index([expiresAt])
-  attachments Attachment[]
 }
 
 model ReviewRecipient {
@@ -316,7 +317,9 @@ model LearningProgress {
   @@id([userId, lessonId])
 }
 
-/** A screenshot the owner chose to share. The bytes are on private disk, under the id. */
+/**
+ * A screenshot the owner chose to share. The bytes are on private disk, under the id.
+ */
 model Attachment {
   id         String        @id @default(uuid()) @db.Uuid
   ownerId    String        @db.Uuid
@@ -331,7 +334,9 @@ model Attachment {
   @@index([reviewId, createdAt])
 }
 
-/** The owner's explicit choice of who hears that one of their checks was high risk. */
+/**
+ * The owner's explicit choice of who hears that one of their checks was high risk.
+ */
 model CircleAlert {
   ownerId     String @db.Uuid
   recipientId String @db.Uuid
@@ -354,7 +359,30 @@ model SupportRequest {
   @@index([answeredAt, createdAt])
 }
 
-/** A phone that asked for push notifications. Tied to the sign-in, so revoking that stops them. */
+/// When each scheduled job runs next, shared by every API process.
+model JobRun {
+  name        String    @id
+  nextRunAt   DateTime
+  lockedUntil DateTime?
+  lastRunAt   DateTime?
+  lastError   String?
+}
+
+/// From phones that opted in. Code locations only, with no link to an account.
+model CrashReport {
+  id         String   @id @default(uuid()) @db.Uuid
+  error      String
+  stack      String
+  appVersion String
+  platform   String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/**
+ * A phone that asked for push notifications. Tied to the sign-in, so revoking that stops them.
+ */
 model PushDevice {
   sessionId String   @id @db.Uuid
   token     String   @unique
