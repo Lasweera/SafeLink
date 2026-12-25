@@ -126,6 +126,9 @@ class Api {
     data: {'password': password, 'code': code},
   );
 
+  Future<void> reportCrash(Map<String, Object> report) =>
+      _send('POST', '/crash-reports', data: report, auth: false);
+
   Future<void> logout() async {
     try {
       await _send('POST', '/auth/logout');

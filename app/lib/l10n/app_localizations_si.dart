@@ -116,7 +116,7 @@ class AppLocalizationsSi extends AppLocalizations {
       'ඔබේ පිළිතුරු විශ්ලේෂණයට පිවිසෙන්න. ඔබේ පරීක්ෂාව සුරැකී ඇත.';
 
   @override
-  String get email => 'ඊමේල් ලිපිනය';
+  String get email => 'ඊමේල් ලිපිනය හෝ ජංගම දුරකථන අංකය';
 
   @override
   String get password => 'මුරපදය (අවම වශයෙන් අක්ෂර 10)';
@@ -129,7 +129,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get privacyNotice =>
-      'SafeLink ඔබේ ඊමේල් ලිපිනය සහ ඔබ යවන පරීක්ෂා පිළිතුරු දින 90ක් දක්වා ගබඩා කරයි. පණිවිඩ සහ ලින්ක් සඳහා ප්‍රතිඵලය සහ අනතුරු ලකුණු පමණක් තබා ගනී, පෙළ නොවේ. පැතිකඩ යටතේ ඔබේ දත්ත හෝ ගිණුම මැකිය හැක.';
+      'SafeLink ඔබේ ඊමේල් ලිපිනය හෝ දුරකථන අංකය සහ ඔබ යවන පරීක්ෂා පිළිතුරු දින 90ක් දක්වා ගබඩා කරයි. පණිවිඩ සහ ලින්ක් සඳහා ප්‍රතිඵලය සහ අනතුරු ලකුණු පමණක් තබා ගනී, පෙළ නොවේ. පැතිකඩ යටතේ ඔබේ දත්ත හෝ ගිණුම මැකිය හැක.';
 
   @override
   String get errorFields => 'විස්තර පරීක්ෂා කර නැවත උත්සාහ කරන්න.';
@@ -942,5 +942,17 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String backupCodesLeft(int count) {
     return 'ඉතිරි උපස්ථ කේත: $count';
+  }
+
+  @override
+  String get crashTitle => 'බිඳවැටීම් වාර්තා යවන්න';
+
+  @override
+  String get crashNote =>
+      'යෙදුම අසාර්ථක වුවහොත්, දෝෂයේ වර්ගය සහ එය කේතයේ සිදු වූ තැන යවයි. ඔබ ටයිප් කළ කිසිවක් හෝ ඔබේ ගිණුමට සම්බන්ධ කිසිවක් නොයවයි.';
+
+  @override
+  String verifiedOn(String date) {
+    return 'පරීක්ෂා කළ දිනය $date';
   }
 }

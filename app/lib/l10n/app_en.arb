@@ -33,11 +33,11 @@
  "createAccount": "Create account",
  "signOut": "Sign out",
  "signInToAnalyse": "Sign in to analyse your answers. Your check is saved.",
- "email": "Email address",
+ "email": "Email or mobile number",
  "password": "Password (at least 10 characters)",
  "verificationCode": "6-digit code from your email",
  "verify": "Verify",
- "privacyNotice": "SafeLink stores your email address and the answers to checks you send, for up to 90 days. For messages and links it keeps only the result and warning signs, not the text. You can delete your data or account under Profile.",
+ "privacyNotice": "SafeLink stores your email address or mobile number and the answers to checks you send, for up to 90 days. For messages and links it keeps only the result and warning signs, not the text. You can delete your data or account under Profile.",
  "errorFields": "Check the details and try again.",
  "errorOffline": "Cannot reach SafeLink. Check your connection and try again.",
  "errorOutdated": "These questions have changed. Please update the app.",
@@ -354,5 +354,9 @@
     "type": "int"
    }
   }
- }
+ },
+  "crashTitle": "Send crash reports",
+  "crashNote": "If the app fails, send the kind of error and where in the code it happened. Nothing you typed, and nothing linked to your account.",
+  "verifiedOn": "Checked on {date}",
+  "@verifiedOn": {"placeholders": {"date": {"type": "String"}}}
 }

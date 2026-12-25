@@ -116,7 +116,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign in to analyse your answers. Your check is saved.';
 
   @override
-  String get email => 'Email address';
+  String get email => 'Email or mobile number';
 
   @override
   String get password => 'Password (at least 10 characters)';
@@ -129,7 +129,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNotice =>
-      'SafeLink stores your email address and the answers to checks you send, for up to 90 days. For messages and links it keeps only the result and warning signs, not the text. You can delete your data or account under Profile.';
+      'SafeLink stores your email address or mobile number and the answers to checks you send, for up to 90 days. For messages and links it keeps only the result and warning signs, not the text. You can delete your data or account under Profile.';
 
   @override
   String get errorFields => 'Check the details and try again.';
@@ -941,5 +941,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String backupCodesLeft(int count) {
     return 'Backup codes left: $count';
+  }
+
+  @override
+  String get crashTitle => 'Send crash reports';
+
+  @override
+  String get crashNote =>
+      'If the app fails, send the kind of error and where in the code it happened. Nothing you typed, and nothing linked to your account.';
+
+  @override
+  String verifiedOn(String date) {
+    return 'Checked on $date';
   }
 }

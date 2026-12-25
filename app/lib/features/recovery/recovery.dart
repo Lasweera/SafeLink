@@ -90,16 +90,7 @@ class _ChecklistState extends ConsumerState<ChecklistScreen> {
             const Gap(),
             Text(AppLocalizations.of(context).evidenceKeep),
             Heading(AppLocalizations.of(context).officialSites),
-            for (final site in officialSites.entries)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(site.key),
-                subtitle: SelectableText(site.value),
-              ),
-            Text(
-              AppLocalizations.of(context).notVerifiedYet,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            const OfficialContacts(),
             const Gap(),
             OutlinedButton.icon(
               onPressed: () async {

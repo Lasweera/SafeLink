@@ -72,6 +72,11 @@ class LocalStore {
   bool get push => _prefs.getBool('push') ?? false;
   Future<void> setPush(bool value) => _prefs.setBool('push', value);
 
+  /// Off unless the person agrees.
+  bool get crashReports => _prefs.getBool('crashReports') ?? false;
+  Future<void> setCrashReports(bool value) =>
+      _prefs.setBool('crashReports', value);
+
   bool get quiet => _prefs.getBool('quiet') ?? false;
 
   /// Minutes after midnight; 10 pm to 7 am unless changed.

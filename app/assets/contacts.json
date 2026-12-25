@@ -1,0 +1,7 @@
+{
+  "note": "Replace with contacts that have been independently checked. A telephone number is shown only when its entry has a verifiedOn date.",
+  "contacts": [
+    { "name": "Sri Lanka CERT", "url": "https://cert.gov.lk/", "phone": null, "verifiedOn": null },
+    { "name": "Central Bank of Sri Lanka", "url": "https://www.cbsl.gov.lk/", "phone": null, "verifiedOn": null }
+  ]
+}

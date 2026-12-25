@@ -298,7 +298,7 @@ abstract class AppLocalizations {
   /// No description provided for @email.
   ///
   /// In en, this message translates to:
-  /// **'Email address'**
+  /// **'Email or mobile number'**
   String get email;
 
   /// No description provided for @password.
@@ -322,7 +322,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyNotice.
   ///
   /// In en, this message translates to:
-  /// **'SafeLink stores your email address and the answers to checks you send, for up to 90 days. For messages and links it keeps only the result and warning signs, not the text. You can delete your data or account under Profile.'**
+  /// **'SafeLink stores your email address or mobile number and the answers to checks you send, for up to 90 days. For messages and links it keeps only the result and warning signs, not the text. You can delete your data or account under Profile.'**
   String get privacyNotice;
 
   /// No description provided for @errorFields.
@@ -1818,6 +1818,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backup codes left: {count}'**
   String backupCodesLeft(int count);
+
+  /// No description provided for @crashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get crashTitle;
+
+  /// No description provided for @crashNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If the app fails, send the kind of error and where in the code it happened. Nothing you typed, and nothing linked to your account.'**
+  String get crashNote;
+
+  /// No description provided for @verifiedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked on {date}'**
+  String verifiedOn(String date);
 }
 
 class _AppLocalizationsDelegate

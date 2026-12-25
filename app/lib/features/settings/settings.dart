@@ -220,6 +220,15 @@ class _SettingsState extends ConsumerState<SettingsScreen> {
           value: ref.read(storeProvider).backup,
           onChanged: _backup,
         ),
+        SwitchListTile(
+          title: Text(l.crashTitle),
+          subtitle: Text(l.crashNote),
+          value: ref.read(storeProvider).crashReports,
+          onChanged: (v) async {
+            await ref.read(storeProvider).setCrashReports(v);
+            if (mounted) setState(() {});
+          },
+        ),
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.support_agent),

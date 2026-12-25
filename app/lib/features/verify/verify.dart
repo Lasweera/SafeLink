@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,12 +9,60 @@ import '../../core/signed_in.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Addresses come from the specification (20.3). No telephone numbers are
-/// listed until each has been independently verified and dated.
-const officialSites = {
-  'Sri Lanka CERT': 'https://cert.gov.lk/',
-  'Central Bank of Sri Lanka': 'https://www.cbsl.gov.lk/',
-};
+class Contact {
+  const Contact(this.name, this.url, this.phone, this.verifiedOn);
+  final String name;
+  final String url;
+  final String? phone;
+  final String? verifiedOn;
+}
+
+/// A number that has not been checked and dated is dropped, never shown.
+List<Contact> parseContacts(String json) => [
+  for (final c in (jsonDecode(json) as Map)['contacts'] as List)
+    Contact(
+      c['name'] as String,
+      c['url'] as String,
+      c['verifiedOn'] == null ? null : c['phone'] as String?,
+      c['verifiedOn'] as String?,
+    ),
+];
+
+final contactsProvider = FutureProvider(
+  (ref) async =>
+      parseContacts(await rootBundle.loadString('assets/contacts.json')),
+);
+
+/// The list from assets/contacts.json, with a note while any entry is unchecked.
+class OfficialContacts extends ConsumerWidget {
+  const OfficialContacts({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final contacts = ref.watch(contactsProvider).value ?? const <Contact>[];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final contact in contacts)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(contact.name),
+            subtitle: SelectableText(
+              [
+                contact.url,
+                ?contact.phone,
+                if (contact.verifiedOn != null)
+                  l.verifiedOn(contact.verifiedOn!),
+              ].join('\n'),
+            ),
+          ),
+        if (contacts.any((c) => c.verifiedOn == null))
+          Text(l.notVerifiedYet, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
+  }
+}
 
 /// Out-of-band verification guidance and the optional family phrase.
 class VerifyScreen extends ConsumerStatefulWidget {
@@ -47,9 +98,7 @@ class _VerifyState extends ConsumerState<VerifyScreen> {
       children: [
         Text(l.verifyExplain),
         Heading(l.officialSites),
-        for (final site in officialSites.entries)
-          ListTile(title: Text(site.key), subtitle: SelectableText(site.value)),
-        Text(l.notVerifiedYet, style: Theme.of(context).textTheme.bodySmall),
+        const OfficialContacts(),
         Heading(l.familyPhrase),
         Text(l.familyPhraseExplain),
         const Gap(),
