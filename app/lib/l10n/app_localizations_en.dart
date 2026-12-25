@@ -122,7 +122,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password (at least 10 characters)';
 
   @override
-  String get verificationCode => '6-digit code from your email';
+  String get verificationCode => '6-digit code we sent you';
 
   @override
   String get verify => 'Verify';

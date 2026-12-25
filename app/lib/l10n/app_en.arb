@@ -35,7 +35,7 @@
  "signInToAnalyse": "Sign in to analyse your answers. Your check is saved.",
  "email": "Email or mobile number",
  "password": "Password (at least 10 characters)",
- "verificationCode": "6-digit code from your email",
+ "verificationCode": "6-digit code we sent you",
  "verify": "Verify",
  "privacyNotice": "SafeLink stores your email address or mobile number and the answers to checks you send, for up to 90 days. For messages and links it keeps only the result and warning signs, not the text. You can delete your data or account under Profile.",
  "errorFields": "Check the details and try again.",

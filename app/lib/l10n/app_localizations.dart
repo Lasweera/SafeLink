@@ -310,7 +310,7 @@ abstract class AppLocalizations {
   /// No description provided for @verificationCode.
   ///
   /// In en, this message translates to:
-  /// **'6-digit code from your email'**
+  /// **'6-digit code we sent you'**
   String get verificationCode;
 
   /// No description provided for @verify.

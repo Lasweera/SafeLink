@@ -122,7 +122,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get password => 'මුරපදය (අවම වශයෙන් අක්ෂර 10)';
 
   @override
-  String get verificationCode => 'ඔබේ ඊමේල් වෙත ආ ඉලක්කම් 6 කේතය';
+  String get verificationCode => 'අප එවූ ඉලක්කම් 6 කේතය';
 
   @override
   String get verify => 'තහවුරු කරන්න';

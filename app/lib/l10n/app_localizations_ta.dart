@@ -122,8 +122,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get password => 'கடவுச்சொல் (குறைந்தது 10 எழுத்துகள்)';
 
   @override
-  String get verificationCode =>
-      'உங்கள் மின்னஞ்சலுக்கு வந்த 6 இலக்கக் குறியீடு';
+  String get verificationCode => 'நாங்கள் அனுப்பிய 6 இலக்கக் குறியீடு';
 
   @override
   String get verify => 'சரிபார்';
