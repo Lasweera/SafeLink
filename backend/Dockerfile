@@ -17,7 +17,7 @@ COPY package.json ./
 COPY content ./content
 COPY data ./data
 COPY scripts ./scripts
-# Shared screenshots. Mount a volume here, or implement BlobStore for object storage.
+# Shared screenshots. Mount a volume here, or set S3_BUCKET to use object storage.
 ENV UPLOAD_DIR=/srv/uploads
 RUN mkdir /srv/uploads && chown node /srv/uploads
 USER node

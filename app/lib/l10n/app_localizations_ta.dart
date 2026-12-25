@@ -966,4 +966,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String verifiedOn(String date) {
     return 'சரிபார்த்த தேதி $date';
   }
+
+  @override
+  String get crashReports => 'செயலிழப்பு அறிக்கைகள்';
+
+  @override
+  String get noCrashReports => 'இன்னும் செயலிழப்பு அறிக்கைகள் இல்லை.';
 }

@@ -7,6 +7,7 @@ import 'core/providers.dart';
 import 'core/push.dart';
 import 'core/share.dart';
 import 'core/theme.dart';
+import 'features/admin/crash_reports.dart';
 import 'features/analysis/analyse.dart';
 import 'features/auth/sign_in.dart';
 import 'features/check/assessment.dart';
@@ -97,6 +98,10 @@ GoRouter _router(bool onboarded) {
       ),
       GoRoute(path: '/report', builder: (_, _) => const ReportScreen()),
       GoRoute(path: '/moderation', builder: (_, _) => const ModerationScreen()),
+      GoRoute(
+        path: '/crash-reports',
+        builder: (_, _) => const CrashReportsScreen(),
+      ),
       GoRoute(path: '/two-step', builder: (_, _) => const TwoStepScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),

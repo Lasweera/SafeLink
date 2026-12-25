@@ -76,4 +76,7 @@ pg_restore --clean --if-exists --no-owner --dbname="$RESTORE_URL" safelink.dump
 - `THREAT_FEED` entries expire after `THREAT_FEED_DAYS` (7) if the feed stops answering. A feed cannot
   list an official domain or a site whose appeal was accepted.
 - With `CLAMAV_HOST` set, uploads are refused while the scanner cannot be reached.
-- Administrators read crash reports at `GET /api/v1/admin/crash-reports`. They are kept 30 days.
+- Administrators read crash reports in the app under Profile, or at `GET /api/v1/admin/crash-reports`.
+  They are kept 30 days.
+- With `S3_BUCKET` set, screenshots go to that bucket under `S3_PREFIX`. Block public access, turn on
+  encryption, and give each environment its own prefix: cleanup deletes files its database does not know.

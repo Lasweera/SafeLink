@@ -955,4 +955,10 @@ class AppLocalizationsSi extends AppLocalizations {
   String verifiedOn(String date) {
     return 'පරීක්ෂා කළ දිනය $date';
   }
+
+  @override
+  String get crashReports => 'බිඳවැටීම් වාර්තා';
+
+  @override
+  String get noCrashReports => 'තවම බිඳවැටීම් වාර්තා නැත.';
 }

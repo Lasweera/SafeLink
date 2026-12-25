@@ -1836,6 +1836,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checked on {date}'**
   String verifiedOn(String date);
+
+  /// No description provided for @crashReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get crashReports;
+
+  /// No description provided for @noCrashReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No crash reports yet.'**
+  String get noCrashReports;
 }
 
 class _AppLocalizationsDelegate

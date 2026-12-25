@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import { JobsService } from '../jobs/jobs.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { LocalBlobStore, type BlobStore } from './blob-store';
+import { S3BlobStore } from './s3-blob-store';
 import { configuredScanner } from './scanner';
 
 export const MAX_BYTES = 5 * 1024 * 1024;
@@ -13,7 +14,9 @@ const UNUSED_MS = 15 * 60_000;
 /** Private files behind signed, short-lived links; a download also needs the share to be live. */
 @Injectable()
 export class UploadsService implements OnModuleInit {
-  private readonly store: BlobStore = new LocalBlobStore();
+  private readonly store: BlobStore = process.env.S3_BUCKET
+    ? new S3BlobStore(process.env.S3_BUCKET)
+    : new LocalBlobStore();
   private readonly scan = configuredScanner();
 
   constructor(private readonly db: PrismaService, private readonly jobs: JobsService) {}

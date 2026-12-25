@@ -358,5 +358,7 @@
   "crashTitle": "Send crash reports",
   "crashNote": "If the app fails, send the kind of error and where in the code it happened. Nothing you typed, and nothing linked to your account.",
   "verifiedOn": "Checked on {date}",
-  "@verifiedOn": {"placeholders": {"date": {"type": "String"}}}
+  "@verifiedOn": {"placeholders": {"date": {"type": "String"}}},
+  "crashReports": "Crash reports",
+  "noCrashReports": "No crash reports yet."
 }

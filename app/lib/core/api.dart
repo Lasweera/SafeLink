@@ -126,6 +126,9 @@ class Api {
     data: {'password': password, 'code': code},
   );
 
+  Future<List<Map<String, dynamic>>> crashReports() =>
+      _list('/admin/crash-reports');
+
   Future<void> reportCrash(Map<String, Object> report) =>
       _send('POST', '/crash-reports', data: report, auth: false);
 

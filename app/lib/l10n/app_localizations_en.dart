@@ -954,4 +954,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String verifiedOn(String date) {
     return 'Checked on $date';
   }
+
+  @override
+  String get crashReports => 'Crash reports';
+
+  @override
+  String get noCrashReports => 'No crash reports yet.';
 }

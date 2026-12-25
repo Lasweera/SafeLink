@@ -96,7 +96,7 @@ Stand-ins to replace before launch:
 | Official domains, for look-alike checks | `backend/data/official-domains.json`, unverified draft | A verified list (`OFFICIAL_DOMAINS_FILE`) |
 | Harmful sites feed | Off; `backend/data/sample-threat-feed.json` shows the shape | A licensed provider (`THREAT_FEED`) |
 | SMS codes | Printed in the development log | A gateway behind `SMS_WEBHOOK_URL` |
-| Upload storage | Local disk (`LocalBlobStore`) | Object storage implementing `BlobStore` |
+| Upload storage | Local disk | A private bucket (`S3_BUCKET`; `S3_ENDPOINT` for S3-compatible servers) |
 | Malware scan | Off | ClamAV (`CLAMAV_HOST`) |
 | Contacts | `app/assets/contacts.json`, unverified, no numbers | Checked and dated entries |
 
