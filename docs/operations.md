@@ -69,3 +69,11 @@ pg_restore --clean --if-exists --no-owner --dbname="$RESTORE_URL" safelink.dump
 - Restore into an empty database first, run `npx prisma migrate status`, then sign in and run a check.
 - After any restore, run the retention cleanup before serving users, so deleted data does not return.
   Accounts deleted after the backup must be deleted again: keep a list of deleted ids outside the database.
+
+## Jobs, feed, scanner and crash reports
+
+- Cleanup and the threat feed are scheduled in the `JobRun` table; `lastError` shows a failing job.
+- `THREAT_FEED` entries expire after `THREAT_FEED_DAYS` (7) if the feed stops answering. A feed cannot
+  list an official domain or a site whose appeal was accepted.
+- With `CLAMAV_HOST` set, uploads are refused while the scanner cannot be reached.
+- Administrators read crash reports at `GET /api/v1/admin/crash-reports`. They are kept 30 days.

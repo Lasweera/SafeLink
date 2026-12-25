@@ -29,3 +29,9 @@ message says only that something is waiting.
 
 Email is sent through [provider]. Data is hosted by [provider, country].
 [Legal basis, age limit, complaints process, international transfers.]
+
+## Mobile numbers and crash reports
+
+- A mobile number can be used to sign in instead of an email address. Name the SMS provider here once chosen.
+- Crash reports are sent only if switched on in Settings: the kind of error, code locations, app version
+  and platform. They carry no account, message text or typed input, and are deleted after 30 days.

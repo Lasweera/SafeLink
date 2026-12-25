@@ -9,7 +9,10 @@
 - [ ] Push: give the production server its own Firebase key; test on real phones; disclose Google in the
       Play data safety form. iOS still needs an APNs key
 - [ ] Appoint moderators (`npm run grant:moderator -- address`) and agree the review and appeal rules
-- [ ] A source for known harmful sites, with permission to use it
+- [ ] A source for known harmful sites, with permission to use it (`THREAT_FEED`)
+- [ ] An SMS gateway behind `SMS_WEBHOOK_URL`, with per-number limits, if phone sign-up is offered
+- [ ] Verify `backend/data/official-domains.json`
+- [ ] A ClamAV service (`CLAMAV_HOST`)
 - [ ] Native-speaker review of all Sinhala and Tamil text, including `recovery.json` and `lessons.json`
 - [ ] Verify and date recovery steps, official websites and any telephone numbers
 - [ ] A scenario corpus to tune detection and risk weights

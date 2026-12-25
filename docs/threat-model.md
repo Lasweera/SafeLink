@@ -26,3 +26,11 @@ the family phrase (device only) and submitted reports.
 
 ## Not yet covered
 Hosting, network, secrets management, incident response, dependency and supply chain review.
+
+## Added services
+
+- SMS codes can be used to run up gateway costs or to flood a number. Sign-up is rate limited per
+  address of the caller; add per-number limits and spend alerts with the real gateway.
+- Phone numbers can be reassigned or SIM-swapped, so encourage two-step sign-in for them.
+- The crash report endpoint needs no account. It is rate limited and stores only code locations.
+- The threat feed is trusted input from the operator's provider; official domains are excluded.

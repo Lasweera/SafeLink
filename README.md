@@ -89,14 +89,24 @@ Built:
 - Sign-in pause after repeated wrong passwords, `/api/v1/health`, request ids, one error shape
 - SMTP email (set `SMTP_URL`, `MAIL_FROM`), Android release signing, CI with a secret scan, backend Dockerfile
 
+Stand-ins to replace before launch:
+
+| Part | Now | Replace with |
+| --- | --- | --- |
+| Official domains, for look-alike checks | `backend/data/official-domains.json`, unverified draft | A verified list (`OFFICIAL_DOMAINS_FILE`) |
+| Harmful sites feed | Off; `backend/data/sample-threat-feed.json` shows the shape | A licensed provider (`THREAT_FEED`) |
+| SMS codes | Printed in the development log | A gateway behind `SMS_WEBHOOK_URL` |
+| Upload storage | Local disk (`LocalBlobStore`) | Object storage implementing `BlobStore` |
+| Malware scan | Off | ClamAV (`CLAMAV_HOST`) |
+| Contacts | `app/assets/contacts.json`, unverified, no numbers | Checked and dated entries |
+
+Scheduled jobs are claimed through the database. Crash reports are off until the person switches them on.
+
 Not built:
 - Push notifications on iOS
 - iOS share extension; nothing has been built or run on iOS
-- An external threat-intelligence provider
-- Look-alike domain detection (needs a verified list of official domains)
-- Object storage and malware scanning for attachments (they are on local disk)
-- A job queue: cleanup runs on timers in the API process
-- Crash reporting, phone-number registration or passkeys
+- A real threat-intelligence provider, SMS gateway or object store (see the stand-ins below)
+- Passkeys: they need the app's real web domain
 - Official telephone numbers (none are listed until verified)
 - Android call and SMS features (spec: later phase)
 
